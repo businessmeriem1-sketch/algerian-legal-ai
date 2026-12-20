@@ -1,0 +1,597 @@
+{
+ "manifest_rows": 10241,
+ "cols": [
+  "path",
+  "size",
+  "sha",
+  "download_url"
+ ],
+ "by_lang": {
+  "arabe": 5034,
+  "francais": 5207
+ },
+ "size_GB": {
+  "arabe": 4.08,
+  "francais": 4.82
+ },
+ "year_range": [
+  "1962",
+  "2025"
+ ],
+ "n_years": 64,
+ "per_year": {
+  "1962": {
+   "ar": 0,
+   "fr": 31
+  },
+  "1963": {
+   "ar": 0,
+   "fr": 99
+  },
+  "1964": {
+   "ar": 64,
+   "fr": 107
+  },
+  "1965": {
+   "ar": 108,
+   "fr": 108
+  },
+  "1966": {
+   "ar": 111,
+   "fr": 111
+  },
+  "1967": {
+   "ar": 107,
+   "fr": 107
+  },
+  "1968": {
+   "ar": 106,
+   "fr": 106
+  },
+  "1969": {
+   "ar": 110,
+   "fr": 110
+  },
+  "1970": {
+   "ar": 109,
+   "fr": 109
+  },
+  "1971": {
+   "ar": 108,
+   "fr": 108
+  },
+  "1972": {
+   "ar": 104,
+   "fr": 104
+  },
+  "1973": {
+   "ar": 104,
+   "fr": 104
+  },
+  "1974": {
+   "ar": 105,
+   "fr": 105
+  },
+  "1975": {
+   "ar": 105,
+   "fr": 105
+  },
+  "1976": {
+   "ar": 106,
+   "fr": 106
+  },
+  "1977": {
+   "ar": 83,
+   "fr": 83
+  },
+  "1978": {
+   "ar": 55,
+   "fr": 55
+  },
+  "1979": {
+   "ar": 53,
+   "fr": 53
+  },
+  "1980": {
+   "ar": 54,
+   "fr": 54
+  },
+  "1981": {
+   "ar": 53,
+   "fr": 53
+  },
+  "1982": {
+   "ar": 57,
+   "fr": 57
+  },
+  "1983": {
+   "ar": 56,
+   "fr": 56
+  },
+  "1984": {
+   "ar": 72,
+   "fr": 72
+  },
+  "1985": {
+   "ar": 57,
+   "fr": 57
+  },
+  "1986": {
+   "ar": 56,
+   "fr": 56
+  },
+  "1987": {
+   "ar": 55,
+   "fr": 55
+  },
+  "1988": {
+   "ar": 54,
+   "fr": 54
+  },
+  "1989": {
+   "ar": 55,
+   "fr": 55
+  },
+  "1990": {
+   "ar": 57,
+   "fr": 57
+  },
+  "1991": {
+   "ar": 70,
+   "fr": 70
+  },
+  "1992": {
+   "ar": 93,
+   "fr": 93
+  },
+  "1993": {
+   "ar": 88,
+   "fr": 88
+  },
+  "1994": {
+   "ar": 87,
+   "fr": 87
+  },
+  "1995": {
+   "ar": 82,
+   "fr": 82
+  },
+  "1996": {
+   "ar": 85,
+   "fr": 85
+  },
+  "1997": {
+   "ar": 89,
+   "fr": 89
+  },
+  "1998": {
+   "ar": 98,
+   "fr": 98
+  },
+  "1999": {
+   "ar": 94,
+   "fr": 94
+  },
+  "2000": {
+   "ar": 82,
+   "fr": 82
+  },
+  "2001": {
+   "ar": 82,
+   "fr": 82
+  },
+  "2002": {
+   "ar": 89,
+   "fr": 89
+  },
+  "2003": {
+   "ar": 84,
+   "fr": 84
+  },
+  "2004": {
+   "ar": 85,
+   "fr": 85
+  },
+  "2005": {
+   "ar": 85,
+   "fr": 85
+  },
+  "2006": {
+   "ar": 85,
+   "fr": 85
+  },
+  "2007": {
+   "ar": 82,
+   "fr": 82
+  },
+  "2008": {
+   "ar": 74,
+   "fr": 74
+  },
+  "2009": {
+   "ar": 78,
+   "fr": 78
+  },
+  "2010": {
+   "ar": 80,
+   "fr": 80
+  },
+  "2011": {
+   "ar": 72,
+   "fr": 72
+  },
+  "2012": {
+   "ar": 72,
+   "fr": 72
+  },
+  "2013": {
+   "ar": 68,
+   "fr": 68
+  },
+  "2014": {
+   "ar": 78,
+   "fr": 78
+  },
+  "2015": {
+   "ar": 72,
+   "fr": 72
+  },
+  "2016": {
+   "ar": 78,
+   "fr": 78
+  },
+  "2017": {
+   "ar": 77,
+   "fr": 77
+  },
+  "2018": {
+   "ar": 79,
+   "fr": 79
+  },
+  "2019": {
+   "ar": 82,
+   "fr": 82
+  },
+  "2020": {
+   "ar": 83,
+   "fr": 83
+  },
+  "2021": {
+   "ar": 100,
+   "fr": 100
+  },
+  "2022": {
+   "ar": 90,
+   "fr": 90
+  },
+  "2023": {
+   "ar": 86,
+   "fr": 86
+  },
+  "2024": {
+   "ar": 88,
+   "fr": 88
+  },
+  "2025": {
+   "ar": 53,
+   "fr": 53
+  }
+ },
+ "year_imbalance": [
+  "1962",
+  "1963",
+  "1964"
+ ],
+ "dup_sha_groups": [
+  [
+   "joradp/arabe/2021/JORADP_100.pdf",
+   "joradp/francais/1973/JORADP_075.pdf",
+   "joradp/francais/2021/JORADP_100.pdf",
+   "joradp/francais/2022/JORADP_40.pdf",
+   "joradp/francais/2022/JORADP_41.pdf",
+   "joradp/francais/2022/JORADP_42.pdf",
+   "joradp/francais/2022/JORADP_43.pdf",
+   "joradp/francais/2022/JORADP_44.pdf",
+   "joradp/francais/2022/JORADP_45.pdf",
+   "joradp/francais/2022/JORADP_46.pdf",
+   "joradp/francais/2022/JORADP_47.pdf"
+  ]
+ ],
+ "odd_paths": [],
+ "size_stats": {
+  "min": 0,
+  "median": 592806,
+  "max": 94483286,
+  "lt50KB": 11
+ },
+ "largest": [
+  [
+   "joradp/arabe/2010/JORADP_61.pdf",
+   94.5
+  ],
+  [
+   "joradp/francais/2010/JORADP_61.pdf",
+   53.9
+  ],
+  [
+   "joradp/francais/1968/JORADP_044.pdf",
+   23.9
+  ],
+  [
+   "joradp/francais/1997/JORADP_76.pdf",
+   19.9
+  ],
+  [
+   "joradp/arabe/1968/JORADP_044.pdf",
+   17.6
+  ]
+ ],
+ "processed_pdfs": 50,
+ "coverage_pct": 0.49,
+ "downstream": {
+  "canonical_documents_ar_v1.jsonl": {
+   "n": 103,
+   "keys": [
+    "document_body",
+    "document_id",
+    "document_title",
+    "document_type",
+    "extraction_method",
+    "language",
+    "page",
+    "source",
+    "validation_status"
+   ]
+  },
+  "canonical_documents_ar_v2.jsonl": {
+   "n": 103,
+   "keys": [
+    "classification_method",
+    "document_body",
+    "document_id",
+    "document_title",
+    "document_type",
+    "extraction_method",
+    "language",
+    "page",
+    "source",
+    "validation_status"
+   ]
+  },
+  "chunks_JORADP_01_v1.jsonl": {
+   "n": 37,
+   "keys": [
+    "char_count",
+    "chunk_id",
+    "chunk_index",
+    "chunk_text",
+    "classification_method",
+    "document_id",
+    "document_title",
+    "document_type",
+    "language",
+    "source"
+   ]
+  },
+  "document_candidates_v1.jsonl": {
+   "n": 230,
+   "keys": [
+    "context_before",
+    "document_type",
+    "language",
+    "page",
+    "position",
+    "source",
+    "status",
+    "title_context"
+   ]
+  },
+  "document_candidates_v2.jsonl": {
+   "n": 0,
+   "keys": []
+  },
+  "document_candidates_v3.jsonl": {
+   "n": 103,
+   "keys": [
+    "after",
+    "before",
+    "candidate_id",
+    "candidate_status",
+    "page",
+    "source",
+    "title"
+   ]
+  },
+  "document_candidates_v3_split_test.jsonl": {
+   "n": 103,
+   "keys": [
+    "after",
+    "before",
+    "candidate_id",
+    "candidate_status",
+    "document_body",
+    "document_title",
+    "page",
+    "source",
+    "split_status",
+    "title"
+   ]
+  },
+  "document_extraction_test_25_95.jsonl": {
+   "n": 1,
+   "keys": [
+    "document_body",
+    "document_title",
+    "end_page",
+    "extraction_method",
+    "language",
+    "source",
+    "start_page"
+   ]
+  },
+  "document_extraction_test_25_95_clean.jsonl": {
+   "n": 1,
+   "keys": [
+    "document_body",
+    "document_title",
+    "end_page",
+    "extraction_method",
+    "language",
+    "source",
+    "start_page",
+    "validation_status"
+   ]
+  },
+  "document_extraction_test_decision_clean.jsonl": {
+   "n": 1,
+   "keys": [
+    "document_body",
+    "document_id",
+    "document_title",
+    "document_type",
+    "end_page",
+    "extraction_method",
+    "language",
+    "source",
+    "start_page",
+    "validation_status"
+   ]
+  },
+  "document_starts_v1.jsonl": {
+   "n": 107,
+   "keys": [
+    "detection_method",
+    "distance_to_opening",
+    "opening_position",
+    "opening_text",
+    "page",
+    "source",
+    "start_position",
+    "title_text"
+   ]
+  },
+  "documents_test.jsonl": {
+   "n": 9,
+   "keys": [
+    "column",
+    "document_id",
+    "document_type",
+    "language",
+    "page",
+    "rag_status",
+    "source",
+    "text"
+   ]
+  },
+  "documents_test_all.jsonl": {
+   "n": 16,
+   "keys": [
+    "column",
+    "document_id",
+    "document_type",
+    "language",
+    "page",
+    "rag_status",
+    "source",
+    "text"
+   ]
+  },
+  "documents_test_p6.jsonl": {
+   "n": 7,
+   "keys": [
+    "document_id",
+    "document_type",
+    "language",
+    "page",
+    "rag_status",
+    "source",
+    "text"
+   ]
+  },
+  "embeddings_JORADP_01_v1.npz": {
+   "size_KB": 51.6
+  },
+  "embeddings_metadata_JORADP_01_v1.jsonl": {
+   "n": 37,
+   "keys": [
+    "chunk_id",
+    "chunk_index",
+    "document_id",
+    "document_title",
+    "document_type",
+    "language",
+    "source"
+   ]
+  },
+  "extracted_JORADP_01_clean_v1.jsonl": {
+   "n": 13,
+   "keys": [
+    "cleaned_char_count",
+    "cleaning_status",
+    "document_id",
+    "document_text_cleaned",
+    "document_text_original",
+    "original_char_count",
+    "page_header_count_removed",
+    "source"
+   ]
+  },
+  "extracted_JORADP_01_clean_v2.jsonl": {
+   "n": 13,
+   "keys": [
+    "cleaned_char_count",
+    "cleaning_status",
+    "document_id",
+    "document_text_cleaned",
+    "document_text_cleaned_v2",
+    "document_text_cleaned_v3",
+    "document_text_final",
+    "document_text_original",
+    "document_type",
+    "final_char_count",
+    "non_legal_content",
+    "original_char_count",
+    "page_footer_removed",
+    "page_header_count_removed"
+   ]
+  },
+  "extracted_JORADP_01_test_v1.jsonl": {
+   "n": 10,
+   "keys": [
+    "document_body",
+    "document_id",
+    "document_title",
+    "end_page",
+    "extraction_method",
+    "source",
+    "start_page",
+    "validation_status"
+   ]
+  },
+  "legal_graph_v1.graphml": {
+   "size_KB": 7.5
+  },
+  "legal_references_v1.jsonl": {
+   "n": 54,
+   "keys": [
+    "relation",
+    "source_document",
+    "target_reference"
+   ]
+  }
+ },
+ "sample_canonical_documents_ar_v2.jsonl": "{\"document_id\": 3, \"source\": \"raw_pdfs/joradp/arabe/2025/JORADP_01.pdf\", \"page\": 6, \"language\": \"ar\", \"document_type\": \"presidential_decree\", \"document_title\": \"مرسوم رئاسي رقم 24 - 434 مؤرخ في 29 جمادى الثانية عام 1446 الموافق 31 ديسمبر سنة 2024 ، يتضمن تحويل اعتماد بعنوان ميزانية الدولة، يوضع تحت تصرف وزير الدولة، وزير الطاقة والمناجم والطاقات المتجددة.\", \"document_body\": \"إن رئيس الجمهورية،\\n– بناء على التقرير المشترك بين وزير المالية ووزير\\nالدولة، وزير الطاقة والمناجم والطاقات المتجددة،\\n– وبناء على الدستور، لا سيما الماد\", \"extraction_method\": \"candidate_v3_title_body_split\", \"validation",
+ "types_canonical_documents_ar_v2.jsonl": {
+  "presidential_decree": 53,
+  "executive_decree": 49,
+  "law": 1
+ },
+ "sample_chunks_JORADP_01_v1.jsonl": "{\"chunk_id\": \"JORADP_01_DEC_001_CHUNK_003\", \"document_id\": \"JORADP_01_DEC_001\", \"source\": \"raw_pdfs/joradp/arabe/2025/JORADP_01.pdf\", \"language\": \"ar\", \"chunk_index\": 3, \"chunk_text\": \"29 رجب عام 1430 الموافق 22 يوليو سنة 2009 والمتضمن القانون الأساسي الخاص بالموظفين المنتمين للأسلاك التقنية الخاصة بالإدارة المكل فة بالسكن والعمران، – وبمقتضى المرسوم التنفيذي رقم 09 – 308 المؤرخ في 4 شوال عام 1430 الموافق 23 سبتمبر سنة 2009 والمتضمن القانون الأساسي الخاص بالموظفين المنتمين للأسلاك الخاصة بالإدارة المكلفة بالصناعة وترقية الاستثمارات، 14 – وبمقتضى المرسوم التنفيذي رقم 09 – 393 المؤرخ في 7 ذي الح",
+ "types_chunks_JORADP_01_v1.jsonl": {
+  "order": 37
+ },
+ "sample_legal_references_v1.jsonl": "{\"source_document\": \"JORADP_01_DEC_001\", \"relation\": \"cites\", \"target_reference\": \"08-04\"}",
+ "types_legal_references_v1.jsonl": {
+  "null": 54
+ }
+}

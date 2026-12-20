@@ -1,0 +1,21 @@
+{
+  "version": "legal_aware_v4_1",
+  "documents": 1173,
+  "chunks": 5315,
+  "languages": {
+    "AR": 3054,
+    "FR": 2261
+  },
+  "unit_types": {
+    "PREAMBLE": 468,
+    "ARTICLE": 3984,
+    "BODY": 863
+  },
+  "page_verification": {
+    "verified": 5315
+  },
+  "max_chunk_chars": 1800,
+  "oversized_chunks": 0,
+  "duplicate_ids": 0,
+  "output": "/Users/sa/projects/algerian_legal_ai/artifacts_mvp/chunking_v4_1/legal_chunks_v4_1.jsonl"
+}

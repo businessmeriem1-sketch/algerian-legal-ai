@@ -1,0 +1,10 @@
+# Initial environment notes
+# Core pipeline scripts currently rely mainly on Python standard library.
+# Experimental notebooks use additional packages.
+numpy
+pandas
+scikit-learn
+sentence-transformers
+transformers
+torch
+streamlit

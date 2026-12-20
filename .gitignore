@@ -1,0 +1,84 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+temp/
+tmp/
+
+# Large source archives
+*.pdf
+
+# Local model and embedding binaries
+*.npz
+*.faiss
+*.pt
+*.pth
+*.onnx
+
+# Local caches
+.cache/
+models/
+
+
+# Old and superseded intermediate datasets
+extracted_text/pages.jsonl
+cleaned_text/cleaned_pages.jsonl
+cleaned_text/pages_cleaned_v1.jsonl
+cleaned_text/pages_cleaned_v2.jsonl
+quality_reports/page_classification.jsonl
+quality_reports/page_classification_v2.jsonl
+
+# Local test downloads and run logs
+logs/
+
+# Local experiments and backups
+artifacts_final/backups/
+artifacts_mvp/chunking_v4/
+extracted_text/
+cleaned_text/
+ocr_pipeline_test/
+pipeline_runs/
+
+# Superseded and experimental processed data
+processed_documents/canonical_documents_ar_v1.jsonl
+processed_documents/canonical_documents_ar_v2.jsonl
+processed_documents/chunks_JORADP_01_v1.jsonl
+processed_documents/document_candidates_v1.jsonl
+processed_documents/document_candidates_v2.jsonl
+processed_documents/document_candidates_v3.jsonl
+processed_documents/document_candidates_v3_split_test.jsonl
+processed_documents/document_extraction_test_*.jsonl
+processed_documents/document_starts_v1.jsonl
+processed_documents/documents_test*.jsonl
+processed_documents/embeddings_metadata_JORADP_01_v1.jsonl
+processed_documents/extracted_JORADP_01_*.jsonl
+processed_documents/legal_references_v1.jsonl
+processed_documents/legal_graph_v1.graphml
+
+# Keep only current quality report
+quality_reports/*
+!quality_reports/audit_v3_report.md
+!quality_reports/page_classification_v3.jsonl
+
+# System files
+.DS_Store
+artifacts_final/cleaning/repair_review_sample_100.jsonl

@@ -1,0 +1,63 @@
+{
+ "templates_learned": 308,
+ "number_joins": 2391,
+ "header_lines": 9428,
+ "footer_lines": 480,
+ "paren_swapped_lines": 4940,
+ "pages": 1501,
+ "raw_chars": 5236465,
+ "clean_chars": 4424736,
+ "page_type": {
+  "COVER": 50,
+  "TOC": 113,
+  "LEGAL_TEXT": 1101,
+  "TABLE": 148,
+  "ANNEX": 39,
+  "UNKNOWN": 50
+ },
+ "rag_status": {
+  "EXCLUDE": 50,
+  "METADATA_ONLY": 113,
+  "INCLUDE": 1071,
+  "REVIEW": 267
+ },
+ "by_lang_rag": {
+  "AR|EXCLUDE": 33,
+  "AR|METADATA_ONLY": 74,
+  "AR|INCLUDE": 702,
+  "AR|REVIEW": 230,
+  "FR|EXCLUDE": 17,
+  "FR|METADATA_ONLY": 39,
+  "FR|INCLUDE": 369,
+  "FR|REVIEW": 37
+ },
+ "agree_with_v3": 937,
+ "confusion_prev_vs_new": {
+  "LEGAL_TEXT->LEGAL_TEXT": 707,
+  "UNKNOWN->LEGAL_TEXT": 215,
+  "ANNEX->LEGAL_TEXT": 100,
+  "TOC->TOC": 92,
+  "TABLE->LEGAL_TEXT": 76,
+  "LEGAL_TEXT->TABLE": 69,
+  "COVER->COVER": 50,
+  "TABLE->TABLE": 42,
+  "ANNEX->ANNEX": 35,
+  "ANNEX->TABLE": 28,
+  "ANNEX->UNKNOWN": 21,
+  "TABLE->UNKNOWN": 17,
+  "LEGAL_TEXT->TOC": 11,
+  "UNKNOWN->UNKNOWN": 11,
+  "UNKNOWN->TABLE": 9,
+  "ANNEX->TOC": 7,
+  "LEGAL_TEXT->ANNEX": 4,
+  "TABLE->TOC": 2,
+  "COVER->LEGAL_TEXT": 2,
+  "TOC->LEGAL_TEXT": 1,
+  "COVER->TOC": 1,
+  "LEGAL_TEXT->UNKNOWN": 1
+ },
+ "ar_ta_initial_mean": 0.00649,
+ "ar_reversed_phrases_total": 0,
+ "short_pages_lt300": 2,
+ "pages_no_header_removed": 7
+}

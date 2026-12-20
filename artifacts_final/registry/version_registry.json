@@ -1,0 +1,897 @@
+{
+ "created": "2026-12-20 19:33:38",
+ "project": "/Users/sa/projects/algerian_legal_ai",
+ "files": [
+  {
+   "path": "analysis/arabic_page_scores.json",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 231086,
+   "mtime": "2026-12-20 14:36:23",
+   "records": null,
+   "sha256": "e2ef82a02cd15847041bf49dee3e3631dcbec38b3c710aa05d519ba1c9e86aba"
+  },
+  {
+   "path": "analysis/clean_v3_run.log",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 5694,
+   "mtime": "2026-12-20 14:42:44",
+   "records": null,
+   "sha256": "25a47affdbf4b23ec2c86a230fe085cbaab85a7489a81d0c0033306529a1c530"
+  },
+  {
+   "path": "analysis/clean_v3_stats.json",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 1309,
+   "mtime": "2026-12-20 14:42:44",
+   "records": null,
+   "sha256": "623b158dda2805232a0faa5038c67e69d1b25c71394d1e4dbc53fa5d5bd35a61"
+  },
+  {
+   "path": "analysis/compare_extractions.py",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 2514,
+   "mtime": "2026-12-20 14:36:57",
+   "records": null,
+   "sha256": "cd5d207d082f9ac2abcf87d0a608367509b4c447fa8f5fb8707f28bc91349771"
+  },
+  {
+   "path": "analysis/manifest_downstream.json",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 10713,
+   "mtime": "2026-12-20 14:36:39",
+   "records": null,
+   "sha256": "6f36835beda4703c691afbe398de9cfed7b8ff1d87c3b9b0bbe44a53d47e06af"
+  },
+  {
+   "path": "analysis/profile_arabic_quality.py",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 3028,
+   "mtime": "2026-12-20 14:36:22",
+   "records": null,
+   "sha256": "cda8f990cdc1ffccbfd3629d397b4421e5a78c08159b3cb2d0c92bff6060bef3"
+  },
+  {
+   "path": "analysis/profile_manifest_and_downstream.py",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 2526,
+   "mtime": "2026-12-20 14:36:35",
+   "records": null,
+   "sha256": "3609e1f0ad2e9eba41e7d899a57c5ca1e1093bde0805a1e134b23ab027e3533b"
+  },
+  {
+   "path": "analysis/profile_pages.json",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 10522,
+   "mtime": "2026-12-20 14:36:02",
+   "records": null,
+   "sha256": "bbaa55f9aa1d5d406c96a8614bb276d31e8f69034553a96d5527b69b1204911c"
+  },
+  {
+   "path": "analysis/profile_pages.py",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 6039,
+   "mtime": "2026-12-20 14:35:59",
+   "records": null,
+   "sha256": "bc02d56f2420cb4534e1b4298447b8cde04a22f2ec48c900f648344eac55e2a9"
+  },
+  {
+   "path": "analysis/segment_v3_run.log",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 631,
+   "mtime": "2026-12-20 14:42:45",
+   "records": null,
+   "sha256": "0b775de80984e3621bb923ca4e63fe077b8126baaf41aafe63f2ed94d177bc2b"
+  },
+  {
+   "path": "analysis/segment_v3_stats.json",
+   "role": "REPORT",
+   "reason": "Phase-0 analysis scripts/stats (profile, comparison of extractions, clean/segment stats).",
+   "size": 2193,
+   "mtime": "2026-12-20 14:42:45",
+   "records": null,
+   "sha256": "1eacb7d15fc89e2026e1168abdb1c3373fbbd53e7ecd57b66db73fbf821b5d0f"
+  },
+  {
+   "path": "artifacts_mvp/chunking_v4/chunking_v4_report.json",
+   "role": "SUPERSEDED",
+   "reason": "Replaced by V4.1 (adds source_pages); report unit_types counts only part 1.",
+   "size": 444,
+   "mtime": "2026-12-20 16:13:13",
+   "records": null,
+   "sha256": "e21d5d1894d2f6dfb7db9e0445f49300dda8a2aa6470def68fcfa3afc17b8152"
+  },
+  {
+   "path": "artifacts_mvp/chunking_v4/legal_chunks_v4.jsonl",
+   "role": "SUPERSEDED",
+   "reason": "Replaced by V4.1 (adds source_pages); report unit_types counts only part 1.",
+   "size": 8971949,
+   "mtime": "2026-12-20 16:13:13",
+   "records": 5371,
+   "sha256": "1941e222b93e4a37d10e4da90d550b24e9a68c44c1ae4d9592de7d7cc804646b"
+  },
+  {
+   "path": "artifacts_mvp/chunking_v4_1/chunking_v4_1_report.json",
+   "role": "BASELINE_CANDIDATE",
+   "reason": "Legal-aware chunks with exact source pages; fails table separation, lacks 4 required fields; generated only by notebook cell 53 (+cell 50 helpers).",
+   "size": 437,
+   "mtime": "2026-12-20 16:15:12",
+   "records": null,
+   "sha256": "1aa3f059ebe54740a8efe2b2eb8cc01c7bfc9f6477090e75d90887e2cbb1dc80"
+  },
+  {
+   "path": "artifacts_mvp/chunking_v4_1/legal_chunks_v4_1.jsonl",
+   "role": "BASELINE_CANDIDATE",
+   "reason": "Legal-aware chunks with exact source pages; fails table separation, lacks 4 required fields; generated only by notebook cell 53 (+cell 50 helpers).",
+   "size": 9070052,
+   "mtime": "2026-12-20 16:15:12",
+   "records": 5315,
+   "sha256": "c99408b87796a8290a2c5a2e91805e9b4f48fc2fd1b7658f74d1f5ea0de85020"
+  },
+  {
+   "path": "artifacts_mvp/retrieval_v1/chunks_metadata_v1.jsonl",
+   "role": "VALID_FOR_CHUNKS_V3_ONLY",
+   "reason": "MiniLM embeddings (5091x384) + metadata; IDs/order/text equal chunks_v3_all; 0 overlap with V4.1. Never combine with another chunk version. Encoder truncates at 128 tokens.",
+   "size": 9005227,
+   "mtime": "2026-12-20 15:45:41",
+   "records": 5091,
+   "sha256": "1c8539de133720235f12b5c63433b92f9640cfefca9d78c7546c14b7661e4ec8"
+  },
+  {
+   "path": "artifacts_mvp/retrieval_v1/dense_embeddings_v1.npz",
+   "role": "VALID_FOR_CHUNKS_V3_ONLY",
+   "reason": "MiniLM embeddings (5091x384) + metadata; IDs/order/text equal chunks_v3_all; 0 overlap with V4.1. Never combine with another chunk version. Encoder truncates at 128 tokens.",
+   "size": 7209636,
+   "mtime": "2026-12-20 15:45:41",
+   "records": null,
+   "sha256": "77ab2c1b4160cdb7e0be3d2cd1c03d06a7072899c023319c6fc304de0b446fe2"
+  },
+  {
+   "path": "cleaned_text/cleaned_pages.jsonl",
+   "role": "INVALID_REVERSED_ARABIC",
+   "reason": "Derived from reversed extraction extracted_text/pages.jsonl.",
+   "size": 36307556,
+   "mtime": "2026-12-18 12:32:08",
+   "records": 1501,
+   "sha256": "892ee55f26c5cfe2585cc0662e50be7bbbcd0bf2607ff2929eeef010dfcda927"
+  },
+  {
+   "path": "cleaned_text/pages_cleaned_v1.jsonl",
+   "role": "INVALID_REVERSED_ARABIC",
+   "reason": "Derived from reversed extraction extracted_text/pages.jsonl.",
+   "size": 20601574,
+   "mtime": "2026-12-18 12:32:08",
+   "records": 1501,
+   "sha256": "31911888cb430bb40922ac273a7fec39a9d8ca18a170fc7c2779ed2ff6aed050"
+  },
+  {
+   "path": "cleaned_text/pages_cleaned_v2.jsonl",
+   "role": "INVALID_REVERSED_ARABIC",
+   "reason": "Derived from reversed extraction extracted_text/pages.jsonl.",
+   "size": 20604503,
+   "mtime": "2026-12-18 12:32:08",
+   "records": 1501,
+   "sha256": "0c594f8c22d48a92204de28ed67b4ecb8c6aeb977ff01848281c446629731fbb"
+  },
+  {
+   "path": "cleaned_text/pages_cleaned_v3.jsonl",
+   "role": "AUTHORITATIVE",
+   "reason": "Reproduced byte-identical by pipeline/clean_v3.py from batch_50_v1.",
+   "size": 14845244,
+   "mtime": "2026-12-20 14:42:44",
+   "records": 1501,
+   "sha256": "7ade6ffcc18f53204c3c5a607906abc59813d6344318aae579a0749ce44fce8e"
+  },
+  {
+   "path": "config.py",
+   "role": "CODE_NEW",
+   "reason": "Central configuration.",
+   "size": 2524,
+   "mtime": "2026-12-20 19:33:36",
+   "records": null,
+   "sha256": "5fb7c220e3557946e41b60a02932364c03a47a0dae18220f0f2ebeafe92e6277"
+  },
+  {
+   "path": "extracted_text/all_pages_v1.jsonl",
+   "role": "SECONDARY_VALID",
+   "reason": "Correct order (all_pages_v1: 0.4% reversed phrases) but batch_50_v1 is preferred (has original_text, file).",
+   "size": 7055893,
+   "mtime": "2026-12-18 12:32:08",
+   "records": 1501,
+   "sha256": "6a1cc68d172b83e05a0071420df087face4f5afa664260b23b1b40915bd67c95"
+  },
+  {
+   "path": "extracted_text/arabic_pages_v1.jsonl",
+   "role": "SECONDARY_VALID",
+   "reason": "Correct order (all_pages_v1: 0.4% reversed phrases) but batch_50_v1 is preferred (has original_text, file).",
+   "size": 4888847,
+   "mtime": "2026-12-18 12:32:08",
+   "records": 1039,
+   "sha256": "dc9fbd761980098dc5620489e467d5c26c6aef878c63c29e0916df6581779449"
+  },
+  {
+   "path": "extracted_text/batch_50_v1.jsonl",
+   "role": "AUTHORITATIVE",
+   "reason": "Raw extraction in logical order; 0 reversed phrases (Phase 1). Produced by Colab notebook (not in project).",
+   "size": 17550418,
+   "mtime": "2026-12-18 12:32:08",
+   "records": 1501,
+   "sha256": "7de356cf995c11f172fe9528289658579c86450a2a8f97a5b732d82823f1d67a"
+  },
+  {
+   "path": "extracted_text/french_pages_v1.jsonl",
+   "role": "SECONDARY_VALID",
+   "reason": "Correct order (all_pages_v1: 0.4% reversed phrases) but batch_50_v1 is preferred (has original_text, file).",
+   "size": 2167046,
+   "mtime": "2026-12-18 12:32:08",
+   "records": 462,
+   "sha256": "ed7d6dd05c60222515535fa3ef7b537fa34a36894e098e8c7762fe0abda7a340"
+  },
+  {
+   "path": "extracted_text/pages.jsonl",
+   "role": "INVALID_REVERSED_ARABIC",
+   "reason": "95.1% reversed Arabic phrases; source of cleaned_text v1/v2.",
+   "size": 13669260,
+   "mtime": "2026-12-18 12:32:08",
+   "records": 1501,
+   "sha256": "96d245ca88014414a46b54c3ea0fbc47b82f4956bec7165b35d02330c86201de"
+  },
+  {
+   "path": "extracted_text/test_extraction_v1.jsonl",
+   "role": "SECONDARY_VALID",
+   "reason": "Correct order (all_pages_v1: 0.4% reversed phrases) but batch_50_v1 is preferred (has original_text, file).",
+   "size": 518655,
+   "mtime": "2026-12-18 12:32:08",
+   "records": 42,
+   "sha256": "f7c25980a28996d66bced3cfef220836a13051493d9e143e088d4c1fc89268c6"
+  },
+  {
+   "path": "joradp_manifest.csv",
+   "role": "AUTHORITATIVE",
+   "reason": "Corpus manifest, 10,241 rows.",
+   "size": 1852168,
+   "mtime": "2026-12-18 12:32:08",
+   "records": 10241,
+   "sha256": "119ee74aa79302f4975d395ed73320364398a42d6474d00cddddf79e34cf7954"
+  },
+  {
+   "path": "logs/download_test/JORADP_001.pdf",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 669528,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "2aff3b92c5059c1a3e1f8ea6cf778bd4ac74bc9c886aec3131cdba52b71928b2"
+  },
+  {
+   "path": "logs/download_test/JORADP_01.pdf",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 249454,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "fe7f26b66dff658a42021520b17e030409be5ab9a8940c6b3fc3624fc6b10c37"
+  },
+  {
+   "path": "logs/download_test/arabe_1964_JORADP_01.pdf",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 594761,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "a8f61dd14c703263dc3a65853ca5735f441e37d5ddaed53b3da630f160c00245"
+  },
+  {
+   "path": "logs/download_test/arabe_1964_JORADP_01.pdf_ara.png",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 461037,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "899107f61dc10874412b8068c7a94810464bb530cf94364d4ccb98c74018e1e9"
+  },
+  {
+   "path": "logs/download_test/arabe_2025_JORADP_01.pdf",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 369833,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "829dee6b257a7810a4709fdde1385dce915ffec63197833f0c039b2d877bdcc2"
+  },
+  {
+   "path": "logs/download_test/arabic_page_03.png",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 507283,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "8cf62938d638200c6668760c37a92c46144171203402df185daa43c8ae480d0f"
+  },
+  {
+   "path": "logs/download_test/arabic_page_04.png",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 623497,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "fcf9cadb890ba72e6dc29331503c0a9f80a9cb65f687b20cc97b47644822acbb"
+  },
+  {
+   "path": "logs/download_test/arabic_page_04_annotated.png",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 775433,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "bb5dd3f954362307105600a85672a4fb60bf5e8c0704d284cd5a174e7da0dcf2"
+  },
+  {
+   "path": "logs/download_test/arabic_preprocessed.png",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 696513,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "3666fb3f8ca060d24766368f38a423fa25f3ee099bf6b6e495cf30f934b8eaa5"
+  },
+  {
+   "path": "logs/download_test/arabic_test_300dpi.png",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 696513,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "3666fb3f8ca060d24766368f38a423fa25f3ee099bf6b6e495cf30f934b8eaa5"
+  },
+  {
+   "path": "logs/download_test/francais_1964_JORADP_001.pdf",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 669528,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "2aff3b92c5059c1a3e1f8ea6cf778bd4ac74bc9c886aec3131cdba52b71928b2"
+  },
+  {
+   "path": "logs/download_test/francais_1964_JORADP_001.pdf_fra.png",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 438270,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "adf08c0a2465a7be47978663aa11078fd0b2ef8fe42e4bc35fc8fd967d129297"
+  },
+  {
+   "path": "logs/download_test/francais_2025_JORADP_01.pdf",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 249454,
+   "mtime": "2026-12-18 12:32:09",
+   "records": null,
+   "sha256": "fe7f26b66dff658a42021520b17e030409be5ab9a8940c6b3fc3624fc6b10c37"
+  },
+  {
+   "path": "logs/github_pdf_inventory.jsonl",
+   "role": "DATA_LOG",
+   "reason": "Download inventory and 10 sample PDFs/PNGs (only PDFs available locally).",
+   "size": 2318366,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 10241,
+   "sha256": "b4cdcd44d22b309c4c774b4079ab2f29cc532b4867ff8aa37f3beb9ca1f3fdfd"
+  },
+  {
+   "path": "ocr_pipeline_test/ocr_pipeline_test.jsonl",
+   "role": "TEST_ASSET",
+   "reason": "OCR preprocessing / PSM comparison tests; reusable for the future OCR stage.",
+   "size": 17063,
+   "mtime": "2026-12-19 20:54:45",
+   "records": 6,
+   "sha256": "5e05c72ae2c308dadcf627f3b47ad3d955ea21a141d65fa65ca25b2707b09a8d"
+  },
+  {
+   "path": "ocr_pipeline_test/ocr_pipeline_test_summary.csv",
+   "role": "TEST_ASSET",
+   "reason": "OCR preprocessing / PSM comparison tests; reusable for the future OCR stage.",
+   "size": 413,
+   "mtime": "2026-12-19 20:54:45",
+   "records": 6,
+   "sha256": "5f3e32d18946bc7d79694837c915107215c285850aa83d0964c0e9ee2f08063e"
+  },
+  {
+   "path": "ocr_pipeline_test/ocr_quality_report.csv",
+   "role": "TEST_ASSET",
+   "reason": "OCR preprocessing / PSM comparison tests; reusable for the future OCR stage.",
+   "size": 383,
+   "mtime": "2026-12-19 20:56:42",
+   "records": 6,
+   "sha256": "4b5f222cb4044415a54cca2af556022d49e422a447d9ea0936373748b3e8d92e"
+  },
+  {
+   "path": "ocr_pipeline_test/psm_comparison.csv",
+   "role": "TEST_ASSET",
+   "reason": "OCR preprocessing / PSM comparison tests; reusable for the future OCR stage.",
+   "size": 155,
+   "mtime": "2026-12-19 20:58:03",
+   "records": 6,
+   "sha256": "917d6321ff6347df69c15a7a91e5c5238b831fc84da5d15fbb2111b7be5c7176"
+  },
+  {
+   "path": "ocr_pipeline_test/psm_comparison.jsonl",
+   "role": "TEST_ASSET",
+   "reason": "OCR preprocessing / PSM comparison tests; reusable for the future OCR stage.",
+   "size": 16674,
+   "mtime": "2026-12-19 20:58:03",
+   "records": 6,
+   "sha256": "668b41cec3abf3b539bf59726855c8577fbb2d819b5a311622716fd3e9638d4b"
+  },
+  {
+   "path": "pipeline/README.md",
+   "role": "DOC",
+   "reason": "Pipeline readme.",
+   "size": 420,
+   "mtime": "2026-12-20 19:21:09",
+   "records": null,
+   "sha256": "71a8cdd514661f3852454fd2fe09b9743886fa8baec3d87b6bce6a910298b701"
+  },
+  {
+   "path": "pipeline/clean_v3.py",
+   "role": "AUTHORITATIVE_CODE",
+   "reason": "Implementation that regenerates the V3 baseline (verified by md5).",
+   "size": 12948,
+   "mtime": "2026-12-20 14:42:41",
+   "records": null,
+   "sha256": "ce30bda849755fa634c5a8684b725ee4d47172d9fc0a0f8af47d25753ee5cd6e"
+  },
+  {
+   "path": "pipeline/registry.py",
+   "role": "CODE_NEW",
+   "reason": "Phase 2 tooling.",
+   "size": 7650,
+   "mtime": "2026-12-20 19:33:36",
+   "records": null,
+   "sha256": "1fdf89c110ab9a55f6df8ec0ab76d1497c79471f217ba837bf81b5e79870e9c1"
+  },
+  {
+   "path": "pipeline/segment_v3.py",
+   "role": "AUTHORITATIVE_CODE",
+   "reason": "Implementation that regenerates the V3 baseline (verified by md5).",
+   "size": 8756,
+   "mtime": "2026-12-20 14:41:14",
+   "records": null,
+   "sha256": "39300f11c4d3831074970b7133e7cee75659052935ccb60fa1cc68a102f28d41"
+  },
+  {
+   "path": "pipeline_runs/document_detection_v2/boundary_candidates_v1.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Boundary-detection experiments on JORADP_01 pages 10-20 (12-19); not consumed by V3.",
+   "size": 232424,
+   "mtime": "2026-12-19 21:28:09",
+   "records": 11,
+   "sha256": "8a0dce58977d19e1478aafc665c131ee6ab46ab5ef49214eb0b57eccb1bca96b"
+  },
+  {
+   "path": "pipeline_runs/document_detection_v2/boundary_review_report_v1.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Boundary-detection experiments on JORADP_01 pages 10-20 (12-19); not consumed by V3.",
+   "size": 50426,
+   "mtime": "2026-12-19 21:54:26",
+   "records": 11,
+   "sha256": "4c94fdd9ffffd24c5302fec09a58007aa5e42d64a1fd1d8aa6ca330882be929d"
+  },
+  {
+   "path": "pipeline_runs/document_detection_v2/boundary_signals_pages_10_20.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Boundary-detection experiments on JORADP_01 pages 10-20 (12-19); not consumed by V3.",
+   "size": 2651,
+   "mtime": "2026-12-19 21:27:19",
+   "records": 11,
+   "sha256": "cff8a891a1da1ce04635e2e4e11efd2e1b64deb9c9d5ec30d1b63a0a98a530a2"
+  },
+  {
+   "path": "pipeline_runs/document_detection_v2/joradp_01_pages_10_20_snapshot.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Boundary-detection experiments on JORADP_01 pages 10-20 (12-19); not consumed by V3.",
+   "size": 62766,
+   "mtime": "2026-12-19 21:27:19",
+   "records": 11,
+   "sha256": "08dbc2b9204f571aafe08919606f3a4c84c73347e101f2382d1aee17fbcb51c5"
+  },
+  {
+   "path": "processed_documents/alignment_ar_fr_v3.jsonl",
+   "role": "AUTHORITATIVE",
+   "reason": "Reproduced byte-identical; 22 pairs only.",
+   "size": 2024,
+   "mtime": "2026-12-20 14:42:45",
+   "records": 22,
+   "sha256": "ff3f31a4fd943ec81518d4d91d5b8441159b8560e4563de64b492e1714b3ca76"
+  },
+  {
+   "path": "processed_documents/canonical_documents_ar_v1.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 91687,
+   "mtime": "2026-12-18 13:38:18",
+   "records": 103,
+   "sha256": "4bd9cbf8e6118b6cac1453fa4f047b72987ab787d10c802612423fd2191eea52"
+  },
+  {
+   "path": "processed_documents/canonical_documents_ar_v2.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 99352,
+   "mtime": "2026-12-18 13:39:36",
+   "records": 103,
+   "sha256": "14b37ddd203050333463f34901a900389d57f3d5296213733f8acfaed1463578"
+  },
+  {
+   "path": "processed_documents/chunks_JORADP_01_v1.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 72607,
+   "mtime": "2026-12-18 20:32:46",
+   "records": 37,
+   "sha256": "75382d77d7fea965d1e13d74daecba7f6e1d3e6c64af1d235a74e9502f996bb2"
+  },
+  {
+   "path": "processed_documents/chunks_v3_all.jsonl",
+   "role": "VALID_BASELINE_V3_ONLY",
+   "reason": "Naive char-window chunks (5,091). Matches retrieval_v1 exactly; no article/page-exact metadata.",
+   "size": 8498977,
+   "mtime": "2026-12-20 14:42:45",
+   "records": 5091,
+   "sha256": "9da42ca3e67373ef44d740aeb9131f0c0d07b8189f72128b48014a792afd58cf"
+  },
+  {
+   "path": "processed_documents/document_candidates_v1.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 232520,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 230,
+   "sha256": "7338a24152b8fe262ba6fe30f9e9a59ac90b103a834c635a79b08423e321d31b"
+  },
+  {
+   "path": "processed_documents/document_candidates_v2.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 0,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "processed_documents/document_candidates_v3.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 107908,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 103,
+   "sha256": "6e5c62f89c0eba9cf54a0e11be2e46c1fe268f6f36cf376bfb5a09622bba9d6c"
+  },
+  {
+   "path": "processed_documents/document_candidates_v3_split_test.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 177625,
+   "mtime": "2026-12-18 13:36:29",
+   "records": 103,
+   "sha256": "3e0a269b236a7f4136542be0a4ced083226affe53e0cdc98cfa0f0b0e28479c9"
+  },
+  {
+   "path": "processed_documents/document_extraction_test_25_95.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 10344,
+   "mtime": "2026-12-18 13:57:19",
+   "records": 1,
+   "sha256": "40e7d7a762a8fb53cf20570201143ad27241cfb0c5acc1db36e2ffd66195edec"
+  },
+  {
+   "path": "processed_documents/document_extraction_test_25_95_clean.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 10388,
+   "mtime": "2026-12-18 14:00:00",
+   "records": 1,
+   "sha256": "b17a23cfea04c8c2dec95ffe6df52bbdf7130fa1be77a93cd98702ac47e3231a"
+  },
+  {
+   "path": "processed_documents/document_extraction_test_decision_clean.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 5846,
+   "mtime": "2026-12-18 14:47:10",
+   "records": 1,
+   "sha256": "5b03f3ca1ff5640d5ef32c187a301d7de705d4bec873c99fe01c1a8d35755d12"
+  },
+  {
+   "path": "processed_documents/document_starts_v1.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 31623,
+   "mtime": "2026-12-18 14:49:16",
+   "records": 107,
+   "sha256": "157dba8d36a514eb9f4c9fea674e8d5621d41889b9bb573263fbb4134b75a6e0"
+  },
+  {
+   "path": "processed_documents/documents_test.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 5644,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 9,
+   "sha256": "3dae4680287b93b6c45fad1bd0dd70ec818641d575f703686e0148d974194eaf"
+  },
+  {
+   "path": "processed_documents/documents_test_all.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 10599,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 16,
+   "sha256": "22cddb52e15d855237787e58caaea8f18c9a887ff79a86e68fd6f8ec44a30332"
+  },
+  {
+   "path": "processed_documents/documents_test_p6.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 4955,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 7,
+   "sha256": "689a48b5045fc2352569081dce334f683e25fd4e561dc2aee20f1d03c2e3bf03"
+  },
+  {
+   "path": "processed_documents/documents_v3.jsonl",
+   "role": "AUTHORITATIVE",
+   "reason": "Reproduced byte-identical by pipeline/segment_v3.py. All AUTO_PENDING (not manually reviewed).",
+   "size": 5675689,
+   "mtime": "2026-12-20 14:42:45",
+   "records": 1173,
+   "sha256": "9d755f0524f44fc331d7473ad1ec1d01dc82c25fb7a534ac9b4cae92519e9fca"
+  },
+  {
+   "path": "processed_documents/embeddings_JORADP_01_v1.npz",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 52857,
+   "mtime": "2026-12-18 20:38:12",
+   "records": null,
+   "sha256": "7b2eb3d29b197b8478020ebd1b76a8c5fee24ac0bdd4803019f02bd25be968d4"
+  },
+  {
+   "path": "processed_documents/embeddings_metadata_JORADP_01_v1.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 18295,
+   "mtime": "2026-12-18 20:38:12",
+   "records": 37,
+   "sha256": "3ccbd21b166024eb44bc536f96640f4646a2b8e1840e4fea943dcf78bdf3e757"
+  },
+  {
+   "path": "processed_documents/extracted_JORADP_01_clean_v1.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 111928,
+   "mtime": "2026-12-18 15:00:54",
+   "records": 13,
+   "sha256": "5cc4a135e623cced5b6db65e5e75fd99c5032edf0357af48bb04793f9932ccb7"
+  },
+  {
+   "path": "processed_documents/extracted_JORADP_01_clean_v2.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 233411,
+   "mtime": "2026-12-18 19:52:40",
+   "records": 13,
+   "sha256": "5062f872ae9396d758d06514c1cda161ab21938aabfe87cf75e3c6550f97b4aa"
+  },
+  {
+   "path": "processed_documents/extracted_JORADP_01_test_v1.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 108579,
+   "mtime": "2026-12-18 14:51:03",
+   "records": 10,
+   "sha256": "a76237a1ee846fa1f1005b94ed32e309392f45b197039d25f136cc000f169d7b"
+  },
+  {
+   "path": "processed_documents/legal_graph_v1.graphml",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 7688,
+   "mtime": "2026-12-18 20:56:58",
+   "records": null,
+   "sha256": "57cdc91e1dfec0e483e3749271fe24bb4eb7fd1234e9945da764fed9cecff6c0"
+  },
+  {
+   "path": "processed_documents/legal_references_v1.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Pre-V3 experiments (12-18), superseded by V3+; not consumed downstream. document_candidates_v2 is empty.",
+   "size": 4945,
+   "mtime": "2026-12-18 20:51:06",
+   "records": 54,
+   "sha256": "2482b108739ed682b315352378e4708e9879694598dc33de1f2b33c7a7de9438"
+  },
+  {
+   "path": "processed_documents/legal_references_v3.jsonl",
+   "role": "AUTHORITATIVE",
+   "reason": "Reproduced byte-identical by segment_v3.py. Only 160/2577 resolved inside the 50-PDF sample.",
+   "size": 550344,
+   "mtime": "2026-12-20 14:42:45",
+   "records": 2577,
+   "sha256": "714179bb7807d13ad65a9f731fd3c5fea15152621126a8d857f23b8e75cc797b"
+  },
+  {
+   "path": "quality_reports/all_pages_classified_v1.jsonl",
+   "role": "INVALID_REVERSED_ARABIC",
+   "reason": "Classification computed on reversed Arabic text.",
+   "size": 7091917,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 1501,
+   "sha256": "4f39ef9ba6df09b532e29665a8284d7b8b8f90c3df2f99742062a17289efd172"
+  },
+  {
+   "path": "quality_reports/all_pages_classified_v2.jsonl",
+   "role": "INVALID_REVERSED_ARABIC",
+   "reason": "Classification computed on reversed Arabic text.",
+   "size": 7093159,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 1501,
+   "sha256": "baebb397ac0df6e2761df35fd01926876bb58b38b4c798977a317d7e584f23d4"
+  },
+  {
+   "path": "quality_reports/arabic_layout_test_page03.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Layout/linking experiments on 1964 scans.",
+   "size": 13737,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 13,
+   "sha256": "e7f808630ef116c3540c3a62c2cee5f6377caecda15f3799e6180f047c8fb5f2"
+  },
+  {
+   "path": "quality_reports/arabic_layout_test_page04.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Layout/linking experiments on 1964 scans.",
+   "size": 15918,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 25,
+   "sha256": "5b2fc89bdd1fafcd637450e15a3338cc4ad084dbe80e8e4a107385d694139bb1"
+  },
+  {
+   "path": "quality_reports/audit_v3_report.md",
+   "role": "REPORT",
+   "reason": "Audit/quality reports. Older ones (<= v2) predate V3; data_audit_v2 is partial.",
+   "size": 8861,
+   "mtime": "2026-12-20 19:22:14",
+   "records": null,
+   "sha256": "f421b977a7d5ea5c72f9c37ffddf9096f0eabc6008c4df9af8b9897c5d48dae1"
+  },
+  {
+   "path": "quality_reports/data_audit_v1.json",
+   "role": "REPORT",
+   "reason": "Audit/quality reports. Older ones (<= v2) predate V3; data_audit_v2 is partial.",
+   "size": 70833,
+   "mtime": "2026-12-18 13:24:28",
+   "records": null,
+   "sha256": "e21c4e5bd5e9c1ebd1d147b8c67bf746ba1c5d5ab8ceb8fe722a079c4340dc0b"
+  },
+  {
+   "path": "quality_reports/data_audit_v1.md",
+   "role": "REPORT",
+   "reason": "Audit/quality reports. Older ones (<= v2) predate V3; data_audit_v2 is partial.",
+   "size": 16004,
+   "mtime": "2026-12-18 13:24:28",
+   "records": null,
+   "sha256": "58677673e156809f2b39e1ef7c6c2acd7b66c5e9179d866a191d6696c66b2c8c"
+  },
+  {
+   "path": "quality_reports/data_audit_v2.json",
+   "role": "REPORT",
+   "reason": "Audit/quality reports. Older ones (<= v2) predate V3; data_audit_v2 is partial.",
+   "size": 38951,
+   "mtime": "2026-12-19 20:09:03",
+   "records": null,
+   "sha256": "3facdf3180bedd6e8218c5921eaca2094af01096e3d75a12bfe118ef3a4e8b4e"
+  },
+  {
+   "path": "quality_reports/data_audit_v2.md",
+   "role": "REPORT",
+   "reason": "Audit/quality reports. Older ones (<= v2) predate V3; data_audit_v2 is partial.",
+   "size": 1360,
+   "mtime": "2026-12-19 20:09:03",
+   "records": null,
+   "sha256": "3fb7fe94f19d29ef7cb88c0c81ee2ed456b298e64f8e2a23cb5d2377d734c1e9"
+  },
+  {
+   "path": "quality_reports/document_groups_page03.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Layout/linking experiments on 1964 scans.",
+   "size": 4627,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 3,
+   "sha256": "989799239415d0a6a2b1e7a350bc3bdce581b9b0db0d95ad0c721f95cbd925f8"
+  },
+  {
+   "path": "quality_reports/document_link_candidates.jsonl",
+   "role": "LEGACY_EXPERIMENT",
+   "reason": "Layout/linking experiments on 1964 scans.",
+   "size": 32421,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 28,
+   "sha256": "99272e2322345c7be02f86861603118b13d06c0ce4abc09c19713591ffc3f74d"
+  },
+  {
+   "path": "quality_reports/extraction_report.json",
+   "role": "REPORT",
+   "reason": "Audit/quality reports. Older ones (<= v2) predate V3; data_audit_v2 is partial.",
+   "size": 140,
+   "mtime": "2026-12-18 12:32:08",
+   "records": null,
+   "sha256": "d427f999296ac0c9865e535fffbafa62411f02d029afdd835ff5321fbb3705b1"
+  },
+  {
+   "path": "quality_reports/page_classification.jsonl",
+   "role": "INVALID_REVERSED_ARABIC",
+   "reason": "Classification computed on reversed Arabic text.",
+   "size": 13704784,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 1501,
+   "sha256": "f75a10c259197c05f54c5c05f7614df05148c154fa9e12a5a34d6699415721ca"
+  },
+  {
+   "path": "quality_reports/page_classification_v2.jsonl",
+   "role": "INVALID_REVERSED_ARABIC",
+   "reason": "Classification computed on reversed Arabic text.",
+   "size": 13709870,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 1501,
+   "sha256": "44a2431b943d854248f580120851a76988988e0f8a2aac60cd933dba18269d1a"
+  },
+  {
+   "path": "quality_reports/page_classification_v3.jsonl",
+   "role": "INVALID_REVERSED_ARABIC",
+   "reason": "Classification computed on reversed Arabic text.",
+   "size": 13751639,
+   "mtime": "2026-12-18 12:32:09",
+   "records": 1501,
+   "sha256": "81480313b6fe49a531132e8f7bda5ca980997c205b5d32a69056344b1b05374a"
+  },
+  {
+   "path": "quality_reports/project_audit_local_v1.md",
+   "role": "REPORT",
+   "reason": "Audit/quality reports. Older ones (<= v2) predate V3; data_audit_v2 is partial.",
+   "size": 165,
+   "mtime": "2026-12-18 12:31:28",
+   "records": null,
+   "sha256": "4ae6f8c40391ee1205014ba0bdd6d21aceb4d32f44825183a4d4f33b8bcc4320"
+  },
+  {
+   "path": "quality_reports/project_audit_local_v2.md",
+   "role": "REPORT",
+   "reason": "Audit/quality reports. Older ones (<= v2) predate V3; data_audit_v2 is partial.",
+   "size": 13387,
+   "mtime": "2026-12-18 12:32:35",
+   "records": null,
+   "sha256": "381ccb4d5df11132a3efc6b5585b6fd9e116ab609979b30f19e2d68711309c35"
+  },
+  {
+   "path": "reports_mvp/mvp_notebook_status.json",
+   "role": "STALE_STATUS",
+   "reason": "Notebook status written 15:38; lists pre-V3 files only, pages_loaded=0.",
+   "size": 2316,
+   "mtime": "2026-12-20 15:38:43",
+   "records": null,
+   "sha256": "3a3d5d28eb7ff4822643048dd94cd772c3768a8fdbf8be65215e298e82c13fbf"
+  }
+ ]
+}

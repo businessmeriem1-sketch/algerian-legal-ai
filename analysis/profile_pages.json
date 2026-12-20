@@ -1,0 +1,440 @@
+{
+ "extracted_text/pages.jsonl": {
+  "records": 1501,
+  "bad_lines": 0,
+  "unique_sources": 50,
+  "keys": [
+   "char_count",
+   "needs_ocr",
+   "page",
+   "source",
+   "text"
+  ],
+  "normalized_sources_sample": [
+   "arabe/2025/JORADP_01",
+   "arabe/2025/JORADP_02",
+   "arabe/2025/JORADP_08",
+   "arabe/2025/JORADP_09",
+   "arabe/2025/JORADP_10"
+  ],
+  "normalized_unique": 50
+ },
+ "extracted_text/all_pages_v1.jsonl": {
+  "records": 1501,
+  "bad_lines": 0,
+  "unique_sources": 50,
+  "keys": [
+   "char_count",
+   "language",
+   "page",
+   "source",
+   "text"
+  ],
+  "normalized_sources_sample": [
+   "arabe/2025/JORADP_01",
+   "arabe/2025/JORADP_02",
+   "arabe/2025/JORADP_08",
+   "arabe/2025/JORADP_09",
+   "arabe/2025/JORADP_10"
+  ],
+  "normalized_unique": 50
+ },
+ "extracted_text/batch_50_v1.jsonl": {
+  "records": 1501,
+  "bad_lines": 0,
+  "unique_sources": 50,
+  "keys": [
+   "char_count",
+   "file",
+   "needs_ocr",
+   "original_text",
+   "page",
+   "source",
+   "text"
+  ],
+  "normalized_sources_sample": [
+   "arabe/2025/JORADP_01",
+   "arabe/2025/JORADP_02",
+   "arabe/2025/JORADP_08",
+   "arabe/2025/JORADP_09",
+   "arabe/2025/JORADP_10"
+  ],
+  "normalized_unique": 50
+ },
+ "cleaned_text/cleaned_pages.jsonl": {
+  "records": 1501,
+  "bad_lines": 0,
+  "unique_sources": 50,
+  "keys": [
+   "char_count",
+   "cleaned_text",
+   "cleaning_version",
+   "language",
+   "needs_ocr",
+   "original_text",
+   "page",
+   "source",
+   "text"
+  ],
+  "normalized_sources_sample": [
+   "arabe/2025/JORADP_01",
+   "arabe/2025/JORADP_02",
+   "arabe/2025/JORADP_08",
+   "arabe/2025/JORADP_09",
+   "arabe/2025/JORADP_10"
+  ],
+  "normalized_unique": 50
+ },
+ "cleaned_text/pages_cleaned_v1.jsonl": {
+  "records": 1501,
+  "bad_lines": 0,
+  "unique_sources": 50,
+  "keys": [
+   "cleaned_text",
+   "language",
+   "needs_ocr",
+   "original_text",
+   "page",
+   "page_type",
+   "rag_status",
+   "source"
+  ],
+  "normalized_sources_sample": [
+   "arabe/2025/JORADP_01",
+   "arabe/2025/JORADP_02",
+   "arabe/2025/JORADP_08",
+   "arabe/2025/JORADP_09",
+   "arabe/2025/JORADP_10"
+  ],
+  "normalized_unique": 50
+ },
+ "cleaned_text/pages_cleaned_v2.jsonl": {
+  "records": 1501,
+  "bad_lines": 0,
+  "unique_sources": 50,
+  "keys": [
+   "cleaned_text",
+   "language",
+   "needs_ocr",
+   "original_text",
+   "page",
+   "page_type",
+   "rag_status",
+   "source"
+  ],
+  "normalized_sources_sample": [
+   "arabe/2025/JORADP_01",
+   "arabe/2025/JORADP_02",
+   "arabe/2025/JORADP_08",
+   "arabe/2025/JORADP_09",
+   "arabe/2025/JORADP_10"
+  ],
+  "normalized_unique": 50
+ },
+ "quality_reports/page_classification_v3.jsonl": {
+  "records": 1501,
+  "bad_lines": 0,
+  "unique_sources": 50,
+  "keys": [
+   "char_count",
+   "needs_ocr",
+   "page",
+   "page_type_v2",
+   "page_type_v3",
+   "source",
+   "text"
+  ],
+  "normalized_sources_sample": [
+   "arabe/2025/JORADP_01",
+   "arabe/2025/JORADP_02",
+   "arabe/2025/JORADP_08",
+   "arabe/2025/JORADP_09",
+   "arabe/2025/JORADP_10"
+  ],
+  "normalized_unique": 50
+ },
+ "v2_language": {
+  "AR": 1039,
+  "FR": 462
+ },
+ "v2_page_type": {
+  "COVER": 53,
+  "TOC": 93,
+  "LEGAL_TEXT": 792,
+  "ANNEX": 191,
+  "UNKNOWN": 235,
+  "TABLE": 137
+ },
+ "v2_rag_status": {
+  "EXCLUDE": 53,
+  "METADATA_ONLY": 93,
+  "INCLUDE": 983,
+  "REVIEW": 372
+ },
+ "v1_rag_status": {
+  "REVIEW": 1501
+ },
+ "v1_page_type": {
+  "UNKNOWN": 1501
+ },
+ "v3_page_type_v3": {
+  "COVER": 53,
+  "TOC": 93,
+  "LEGAL_TEXT": 792,
+  "ANNEX": 191,
+  "UNKNOWN": 235,
+  "TABLE": 137
+ },
+ "v3_page_type_v2": {
+  "COVER": 53,
+  "TOC": 93,
+  "LEGAL_TEXT": 559,
+  "ANNEX": 412,
+  "TABLE": 146,
+  "UNKNOWN": 238
+ },
+ "v2_type_x_rag": {
+  "COVER|EXCLUDE": 53,
+  "TOC|METADATA_ONLY": 93,
+  "LEGAL_TEXT|INCLUDE": 792,
+  "ANNEX|INCLUDE": 191,
+  "UNKNOWN|REVIEW": 235,
+  "TABLE|REVIEW": 137
+ },
+ "v2_lang_x_rag": {
+  "AR|EXCLUDE": 34,
+  "AR|METADATA_ONLY": 65,
+  "AR|INCLUDE": 779,
+  "AR|REVIEW": 161,
+  "FR|EXCLUDE": 19,
+  "FR|METADATA_ONLY": 28,
+  "FR|REVIEW": 211,
+  "FR|INCLUDE": 204
+ },
+ "v1_vs_v2": {
+  "text_differs": 0,
+  "type_differs": 1266
+ },
+ "len_original": {
+  "min": 215,
+  "median": 6064,
+  "mean": 6248.1,
+  "max": 130287,
+  "lt50": 0,
+  "lt200": 0,
+  "empty": 0
+ },
+ "len_cleaned": {
+  "min": 112,
+  "median": 3135,
+  "mean": 3131.7,
+  "max": 7050,
+  "lt50": 0,
+  "lt200": 2,
+  "empty": 0
+ },
+ "total_chars": {
+  "original": 9378383,
+  "cleaned": 4700716,
+  "ratio": 0.501
+ },
+ "arabic_pages": {
+  "n": 1039,
+  "pres_forms_pages_original": 1039,
+  "pres_forms_pages_cleaned": 0,
+  "pres_chars_original": 1711243,
+  "pres_chars_cleaned": 0,
+  "replacement_char_pages": 0,
+  "ctrl_char_pages": 0,
+  "avg_latin_ratio": 0.0029,
+  "pages_arabic_ratio_lt_0.3": 24
+ },
+ "french_pages": {
+  "n": 462,
+  "arabic_chars_pages": 9,
+  "pages_with_mojibake": 0
+ },
+ "duplicate_pages": {
+  "groups": 0,
+  "pages_in_groups": 0,
+  "examples": []
+ },
+ "top_repeated_lines": [
+  [
+   "––––––––––––",
+   159
+  ],
+  [
+   "م 2025 سنة جانفي 9",
+   107
+  ],
+  [
+   "ه 1446 عام رجب 9",
+   107
+  ],
+  [
+   ": يأتي ما يرسم",
+   101
+  ],
+  [
+   "م 2025 سنة مارس 26",
+   89
+  ],
+  [
+   "ه 1446 عام رمضان 26",
+   89
+  ],
+  [
+   "————",
+   70
+  ],
+  [
+   ".2025 سنة",
+   61
+  ],
+  [
+   "، المالية وزير تقرير على ءبنا –",
+   53
+  ],
+  [
+   "ةفردي مراسيم",
+   51
+  ],
+  [
+   "23 janvier 2025",
+   47
+  ],
+  [
+   "23 Rajab 1446",
+   47
+  ],
+  [
+   "،لالأو الوزيرإن",
+   46
+  ],
+  [
+   "ة.الش ّعبي ةيمقراطيالد ةالجزائري ةللجمهوري",
+   43
+  ],
+  [
+   "ه 1446 عام شعبان 14",
+   42
+  ],
+  [
+   "م 2025 سنة فبراير 13",
+   42
+  ],
+  [
+   "ةتنظيمي مراسيم",
+   41
+  ],
+  [
+   "ه 1447 عام محر ّم 24",
+   39
+  ],
+  [
+   "م 2025 سنة يوليو 20",
+   39
+  ],
+  [
+   "————H————",
+   39
+  ],
+  [
+   ")تابع( الثاني الملحق",
+   38
+  ],
+  [
+   ")تابع( الملحق",
+   36
+  ],
+  [
+   "م 2025 سنة يوليو 15",
+   35
+  ],
+  [
+   "هرحم1447ماع م 19",
+   35
+  ],
+  [
+   "م 2025 سنة مارس 12",
+   35
+  ]
+ ],
+ "dup_source_page_keys": 0,
+ "sources": {
+  "n": 50,
+  "pages_per_source_min": 20,
+  "max": 108,
+  "list": [
+   "arabe/2025/JORADP_01",
+   "arabe/2025/JORADP_02",
+   "arabe/2025/JORADP_08",
+   "arabe/2025/JORADP_09",
+   "arabe/2025/JORADP_10",
+   "arabe/2025/JORADP_14",
+   "arabe/2025/JORADP_15",
+   "arabe/2025/JORADP_16",
+   "arabe/2025/JORADP_17",
+   "arabe/2025/JORADP_18",
+   "arabe/2025/JORADP_19",
+   "arabe/2025/JORADP_20",
+   "arabe/2025/JORADP_21",
+   "arabe/2025/JORADP_22",
+   "arabe/2025/JORADP_23",
+   "arabe/2025/JORADP_24",
+   "arabe/2025/JORADP_25",
+   "arabe/2025/JORADP_26",
+   "arabe/2025/JORADP_29",
+   "arabe/2025/JORADP_32",
+   "arabe/2025/JORADP_33",
+   "arabe/2025/JORADP_34",
+   "arabe/2025/JORADP_35",
+   "arabe/2025/JORADP_36",
+   "arabe/2025/JORADP_37",
+   "arabe/2025/JORADP_38",
+   "arabe/2025/JORADP_39",
+   "arabe/2025/JORADP_40",
+   "arabe/2025/JORADP_43",
+   "arabe/2025/JORADP_44",
+   "arabe/2025/JORADP_45",
+   "arabe/2025/JORADP_46",
+   "arabe/2025/JORADP_53",
+   "francais/2025/JORADP_03",
+   "francais/2025/JORADP_04",
+   "francais/2025/JORADP_05",
+   "francais/2025/JORADP_07",
+   "francais/2025/JORADP_14",
+   "francais/2025/JORADP_28",
+   "francais/2025/JORADP_29",
+   "francais/2025/JORADP_37",
+   "francais/2025/JORADP_45",
+   "francais/2025/JORADP_46",
+   "francais/2025/JORADP_47",
+   "francais/2025/JORADP_48",
+   "francais/2025/JORADP_49",
+   "francais/2025/JORADP_50",
+   "francais/2025/JORADP_51",
+   "francais/2025/JORADP_52",
+   "francais/2025/JORADP_53"
+  ]
+ },
+ "years": {
+  "2025": 50
+ },
+ "langdir": {
+  "arabe": 33,
+  "francais": 17
+ },
+ "lang_vs_dir_mismatch": 0,
+ "sample_cleaned": [
+  "ه 1446 عام الحجة ذو 23 الخميس 38 العدد\n\nم 2025 سنة يونيو 19 الموافق والستون الثانية السنة\n\nوالت ّحرير الإدارة الجزائر\nومةللحك ةالعام الأمانة تونس\nدول خارج بلدان الاشتراك المغرب\nالعربي المغرب WWW.JORADP.DZ سنوي\nليبيا\n\nوالاشتراك الط ّبع موريتانيا\n\nةسميالر المطبعة\n\nحطةم - الجزائر - 376 ص.ب ،رايس مراد ب",
+  "ه 1446 عام الحجة ذو 23\n11 38 العدد / ةالجزائري ةللجمهوري ةالرسمي الجريدة\nم 2025 سنة يونيو 19\n\nأو ة المنتج للأفلام ة والمالي ة المعنوي وق الحق ر تسيي – الأول الفصل\n،بالاشتراك المنتجة عامة أحكام\n\nوالتظاهرات الفعاليات مختلف تنظيم في المساهمة – ةمؤسس االسينم رلتطوي ريالجزائ ز المرك : 2 ةالماد\nسوق وترقية",
+  "ه 1446 عام الحجة ذو 14\n35 العدد / ةالجزائري ةللجمهوري ةالرسمي الجريدة 20\nم 2025 سنة يونيو 10\n\nءآرا ،مقررات ،قرارات\n\nالمؤرخ ٤٢١تقبمو-٠١ م قر يذ يفنتلا موسرلما ى ض – الريفية والتنمية الفلاحة وزارة\n٠١٠٢ ة نس ل يربأ ٨٢ ق فاولما ١٣٤١ ما ع لىولأا ىدامج ٣١في\nمينالمنت فين بالموظ الخاص يالأساس ون القان ن وال",
+  "ه 1446 عام الحجة ذو 19\n17 37 العدد / ةالجزائري ةللجمهوري ةالرسمي الجريدة\nم 2025 سنة يونيو 15\n\n)تابع( غليزان ولاية\n\nوالمساحة الحدود الدائرة البلدية التسمية\n\n(WGS 84) الجغرافية إحداثياتها نقاطا يربط الذي الوهمي الخط : شرقا\n\nشمالا 35° 35’ 0 ,“23 = ع ،شرقا 0° 36’ 1 ,“40 = س : 12 ن\n\nشمالا 35° 34’ 58 ,“01"
+ ],
+ "sample_fr": [
+  "N° 05 Dimanche 26 Rajab 1446\n\n64ème ANNEE Correspondant au 26 janvier 2025\n\nJOURNAL OFFICIEL\n\nDE LA REPUBLIQUE ALGERIENNE DEMOCRATIQUE ET POPULAIRE\nCONVENTIONS ET ACCORDS INTERNATIONAUX - LOIS ET DECRETS\nARRETES, DECISIONS, AVIS, COMMUNICATIONS ET ANNONCES\n(TRADUCTION FRANÇAISE)\n\nAlgérie ETRANGER DI",
+  "23 Rajab 1446\nJOURNAL OFFICIEL DE LA REPUBLIQUE ALGERIENNE N° 04 33\n23 janvier 2025\n\nArt. 238. – Outre les tâches dévolues aux intendants, les Paragraphe 1\nintendants principaux participent aux commissions de\nredressement et de mise à jour des écritures comptables des Définition des tâches\nétablisse"
+ ]
+}

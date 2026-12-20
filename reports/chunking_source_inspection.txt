@@ -1,0 +1,2058 @@
+
+================================================================================
+CELL INDEX: 20
+================================================================================
+SYSTEM_PROMPT = """أنت مساعد بحث قانوني مختص بالوثائق القانونية الجزائرية.
+أجب اعتمادًا حصريًا على المقاطع المسترجعة المقدمة لك.
+- لا تخترع قانونًا أو مادة أو رقمًا أو تاريخًا.
+- أرفق لكل ادعاء قانوني مصدرًا واضحًا: اسم الوثيقة، رقم المادة إن توفر، ورقم الصفحة.
+- إذا كانت المقاطع لا تكفي للإجابة، صرّح بأن المصدر المتاح لا يكفي.
+- ميّز بين النص القانوني الحرفي والتفسير المبسط.
+- أجب بلغة سؤال المستخدم: العربية أو الفرنسية.
+- لا تعتبر نص OCR غير الموثوق اقتباسًا حرفيًا دون تنبيه.
+"""
+
+def build_rag_prompt(question, retrieved_chunks):
+    context_blocks = []
+    for i, item in enumerate(retrieved_chunks, 1):
+        text_value = item.get("text") or item.get("chunk_text") or ""
+        source = item.get("source") or item.get("document_id") or "Source inconnue"
+        page = item.get("page", "غير محددة")
+        article = item.get("article_number") or item.get("article") or "غير محددة"
+        context_blocks.append(
+            f"[{i}] Source: {source} | Article: {article} | Page: {page}\n{text_value}"
+        )
+    context = "\n\n".join(context_blocks)
+    return f"{SYSTEM_PROMPT}\n\nالسؤال: {question}\n\nالمصادر المسترجعة:\n{context}"
+
+print("RAG prompt template ready.")
+
+
+================================================================================
+CELL INDEX: 22
+================================================================================
+def source_catalog(retrieved_chunks):
+    catalog = []
+    for item in retrieved_chunks:
+        catalog.append({
+            "document_id": item.get("document_id") or item.get("source"),
+            "page": item.get("page"),
+            "article": item.get("article_number") or item.get("article")
+        })
+    return catalog
+
+def evidence_is_sufficient(retrieved_chunks, min_chunks=1):
+    usable = [c for c in retrieved_chunks
+              if (c.get("text") or c.get("chunk_text") or "").strip()]
+    return len(usable) >= min_chunks
+
+# مثال استخدام لاحق:
+# if not evidence_is_sufficient(retrieved):
+#     answer = "المصادر المتاحة لا تكفي للإجابة بثقة."
+
+
+
+================================================================================
+CELL INDEX: 31
+================================================================================
+
+from collections import Counter
+import json
+import pandas as pd
+
+DOCS_PATH = PROJECT_DIR / "processed_documents/documents_v3.jsonl"
+CHUNKS_PATH = PROJECT_DIR / "processed_documents/chunks_v3_all.jsonl"
+PAGES_PATH = PROJECT_DIR / "cleaned_text/pages_cleaned_v3.jsonl"
+REFS_PATH = PROJECT_DIR / "processed_documents/legal_references_v3.jsonl"
+
+def stream_jsonl(path):
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                yield json.loads(line)
+
+# 1. Documents audit
+doc_count = 0
+doc_languages = Counter()
+doc_types = Counter()
+doc_status = Counter()
+doc_ids = set()
+doc_pdf_ids = set()
+doc_missing_body = 0
+
+for d in stream_jsonl(DOCS_PATH):
+    doc_count += 1
+    doc_ids.add(d.get("document_id"))
+    doc_pdf_ids.add(d.get("pdf_id"))
+    doc_languages[d.get("language")] += 1
+    doc_types[d.get("document_type")] += 1
+    doc_status[d.get("validation_status")] += 1
+
+    if not str(d.get("document_body") or "").strip():
+        doc_missing_body += 1
+
+print("=" * 65)
+print("DOCUMENTS AUDIT")
+print("Total:", doc_count)
+print("Languages:", doc_languages)
+print("Document types:", doc_types)
+print("Validation:", doc_status)
+print("Unique PDFs:", len(doc_pdf_ids))
+print("Missing bodies:", doc_missing_body)
+
+# 2. Chunks audit
+chunk_count = 0
+chunk_languages = Counter()
+chunk_types = Counter()
+chunk_missing_text = 0
+chunk_missing_ids = 0
+chunk_document_ids = set()
+chunk_id_duplicates = 0
+seen_chunk_ids = set()
+
+for c in stream_jsonl(CHUNKS_PATH):
+    chunk_count += 1
+    chunk_languages[c.get("language")] += 1
+    chunk_types[c.get("document_type")] += 1
+
+    if not str(c.get("chunk_text") or "").strip():
+        chunk_missing_text += 1
+
+    if not c.get("document_id"):
+        chunk_missing_ids += 1
+    else:
+        chunk_document_ids.add(c["document_id"])
+
+    cid = c.get("chunk_id")
+    if cid in seen_chunk_ids:
+        chunk_id_duplicates += 1
+    seen_chunk_ids.add(cid)
+
+print("\n" + "=" * 65)
+print("CHUNKS AUDIT")
+print("Total:", chunk_count)
+print("Languages:", chunk_languages)
+print("Types:", chunk_types)
+print("Missing text:", chunk_missing_text)
+print("Missing document IDs:", chunk_missing_ids)
+print("Duplicate chunk IDs:", chunk_id_duplicates)
+
+# 3. Document-chunk integrity
+orphan_chunks = chunk_document_ids - doc_ids
+documents_without_chunks = doc_ids - chunk_document_ids
+
+print("\n" + "=" * 65)
+print("DOCUMENT-CHUNK INTEGRITY")
+print("Orphan chunk document IDs:", len(orphan_chunks))
+print("Documents without chunks:", len(documents_without_chunks))
+print("Orphan examples:", list(orphan_chunks)[:10])
+print("Documents without chunks examples:",
+      list(documents_without_chunks)[:10])
+
+# 4. Page metadata audit
+page_count = 0
+page_types = Counter()
+rag_statuses = Counter()
+page_languages = Counter()
+
+for p in stream_jsonl(PAGES_PATH):
+    page_count += 1
+    page_types[p.get("page_type")] += 1
+    rag_statuses[p.get("rag_status")] += 1
+    page_languages[p.get("language")] += 1
+
+print("\n" + "=" * 65)
+print("PAGES AUDIT")
+print("Total:", page_count)
+print("Page types:", page_types)
+print("RAG statuses:", rag_statuses)
+print("Languages:", page_languages)
+
+# 5. Legal references audit
+ref_count = 0
+resolved_count = 0
+reference_languages = Counter()
+relations = Counter()
+
+for r in stream_jsonl(REFS_PATH):
+    ref_count += 1
+    reference_languages[r.get("language")] += 1
+    relations[r.get("relation")] += 1
+    if r.get("resolved_in_corpus"):
+        resolved_count += 1
+
+print("\n" + "=" * 65)
+print("LEGAL REFERENCES AUDIT")
+print("Total:", ref_count)
+print("Languages:", reference_languages)
+print("Relations:", relations)
+print("Resolved in corpus:", resolved_count)
+print("Unresolved:", ref_count - resolved_count)
+
+
+
+================================================================================
+CELL INDEX: 32
+================================================================================
+
+import json
+import re
+import numpy as np
+from pathlib import Path
+from collections import Counter
+from sentence_transformers import SentenceTransformer
+
+# --------------------------------------------------
+# 1. Paths and source data
+# --------------------------------------------------
+
+DOCS_PATH = PROJECT_DIR / "processed_documents/documents_v3.jsonl"
+CHUNKS_PATH = PROJECT_DIR / "processed_documents/chunks_v3_all.jsonl"
+
+INDEX_DIR = PROJECT_DIR / "artifacts_mvp/retrieval_v1"
+INDEX_DIR.mkdir(parents=True, exist_ok=True)
+
+def load_jsonl(path):
+    with open(path, "r", encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+documents = load_jsonl(DOCS_PATH)
+chunks = load_jsonl(CHUNKS_PATH)
+
+doc_map = {d["document_id"]: d for d in documents}
+
+print("Documents:", len(documents))
+print("Chunks:", len(chunks))
+
+# --------------------------------------------------
+# 2. Enrich chunks with document metadata
+# --------------------------------------------------
+
+records = []
+
+for chunk in chunks:
+    doc = doc_map.get(chunk["document_id"])
+
+    if doc is None:
+        continue
+
+    records.append({
+        **chunk,
+        "document_title": doc.get("title") or chunk.get("document_title"),
+        "document_type": doc.get("document_type"),
+        "document_number": doc.get("number"),
+        "language": doc.get("language"),
+        "pdf_id": doc.get("pdf_id"),
+        "start_page": doc.get("start_page"),
+        "end_page": doc.get("end_page"),
+        "validation_status": doc.get("validation_status")
+    })
+
+assert len(records) == len(chunks), "Some chunks could not be linked!"
+
+print("Enriched chunks:", len(records))
+
+# --------------------------------------------------
+# 3. Dense embeddings
+# --------------------------------------------------
+
+MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+model = SentenceTransformer(MODEL_NAME, device="cpu")
+
+texts = [r["chunk_text"] for r in records]
+
+embedding_file = INDEX_DIR / "dense_embeddings_v1.npz"
+metadata_file = INDEX_DIR / "chunks_metadata_v1.jsonl"
+
+if embedding_file.exists() and metadata_file.exists():
+    print("Existing dense index found.")
+    print("For safety, this cell will not overwrite it.")
+    raise FileExistsError(
+        f"Index already exists: {embedding_file}. "
+        "Use a new version name if rebuilding."
+    )
+
+embeddings = model.encode(
+    texts,
+    batch_size=32,
+    show_progress_bar=True,
+    convert_to_numpy=True,
+    normalize_embeddings=True
+)
+
+np.savez_compressed(
+    embedding_file,
+    embeddings=embeddings.astype("float32")
+)
+
+with open(metadata_file, "w", encoding="utf-8") as f:
+    for record in records:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+print("Embedding shape:", embeddings.shape)
+print("Saved:", embedding_file)
+print("Saved:", metadata_file)
+
+# --------------------------------------------------
+# 4. BM25 implementation (no extra package needed)
+# --------------------------------------------------
+
+def tokenize(text):
+    return re.findall(
+        r"[a-zA-ZÀ-ÿ0-9\u0600-\u06FF]+",
+        str(text).lower()
+    )
+
+tokenized_corpus = [
+    tokenize(r["chunk_text"]) for r in records
+]
+
+N = len(tokenized_corpus)
+avgdl = sum(map(len, tokenized_corpus)) / max(N, 1)
+
+document_frequency = Counter()
+
+for tokens in tokenized_corpus:
+    document_frequency.update(set(tokens))
+
+k1 = 1.5
+b = 0.75
+
+def bm25_search(query, top_k=10):
+    query_tokens = tokenize(query)
+    scores = np.zeros(N, dtype=np.float32)
+
+    for term in query_tokens:
+        df = document_frequency.get(term, 0)
+
+        if df == 0:
+            continue
+
+        idf = np.log(
+            1 + (N - df + 0.5) / (df + 0.5)
+        )
+
+        for i, tokens in enumerate(tokenized_corpus):
+            tf = tokens.count(term)
+
+            if tf == 0:
+                continue
+
+            dl = len(tokens)
+            denominator = tf + k1 * (
+                1 - b + b * dl / avgdl
+            )
+
+            scores[i] += (
+                idf * tf * (k1 + 1) / denominator
+            )
+
+    indices = np.argsort(scores)[::-1][:top_k]
+
+    return [
+        {"index": int(i), "score": float(scores[i])}
+        for i in indices if scores[i] > 0
+    ]
+
+# --------------------------------------------------
+# 5. Dense search
+# --------------------------------------------------
+
+def dense_search(query, top_k=10):
+    query_embedding = model.encode(
+        [query],
+        convert_to_numpy=True,
+        normalize_embeddings=True
+    )[0]
+
+    scores = embeddings @ query_embedding
+    indices = np.argsort(scores)[::-1][:top_k]
+
+    return [
+        {"index": int(i), "score": float(scores[i])}
+        for i in indices
+    ]
+
+# --------------------------------------------------
+# 6. Hybrid search using Reciprocal Rank Fusion
+# --------------------------------------------------
+
+
+import re
+import numpy as np
+from collections import Counter
+
+# ==========================================
+# HYBRID RETRIEVAL V2
+# ==========================================
+
+def detect_language(query):
+    if re.search(r'[\u0600-\u06FF]', query):
+        return "AR"
+    return "FR"
+
+
+def hybrid_search_v2(query, top_k=5, candidate_k=60,
+                     language_filter=True):
+
+    query_language = detect_language(query)
+
+    # Dense retrieval
+    dense_results = dense_search(query, candidate_k)
+
+    # BM25 retrieval
+    lexical_results = bm25_search(query, candidate_k)
+
+    # Rank fusion
+    fused = {}
+
+    for rank, result in enumerate(dense_results, start=1):
+        idx = result["index"]
+        fused[idx] = fused.get(idx, 0) + 1 / (60 + rank)
+
+    for rank, result in enumerate(lexical_results, start=1):
+        idx = result["index"]
+        fused[idx] = fused.get(idx, 0) + 1 / (60 + rank)
+
+    # Apply language filter and aggregate at document level
+    document_scores = {}
+
+    for idx, score in fused.items():
+
+        record = records[idx]
+
+        if language_filter and record.get("language") != query_language:
+            continue
+
+        doc_id = record["document_id"]
+
+        if doc_id not in document_scores:
+            document_scores[doc_id] = {
+                "score": score,
+                "index": idx
+            }
+        elif score > document_scores[doc_id]["score"]:
+            document_scores[doc_id] = {
+                "score": score,
+                "index": idx
+            }
+
+    ranked_docs = sorted(
+        document_scores.items(),
+        key=lambda x: x[1]["score"],
+        reverse=True
+    )[:top_k]
+
+    output = []
+
+    for doc_id, item in ranked_docs:
+
+        idx = item["index"]
+        r = records[idx]
+
+        output.append({
+            "chunk_id": r["chunk_id"],
+            "document_id": doc_id,
+            "title": r["document_title"],
+            "document_type": r["document_type"],
+            "number": r["document_number"],
+            "language": r["language"],
+            "pdf_id": r["pdf_id"],
+            "start_page": r["start_page"],
+            "end_page": r["end_page"],
+            "chunk_text": r["chunk_text"],
+            "hybrid_score": item["score"]
+        })
+
+    return output
+
+
+# ==========================================
+# TEST V2
+# ==========================================
+
+queries = [
+    "ما هي شروط تحويل الاعتمادات بعنوان ميزانية الدولة؟",
+    "ما هي الأحكام المتعلقة بالاعتمادات المالية غير المخصصة؟",
+    "Quelles sont les dispositions relatives au transfert des crédits du budget de l'État ?",
+    "Quels sont les décrets relatifs au transfert des crédits budgétaires en 2025 ?"
+]
+
+for query in queries:
+
+    print("\n" + "=" * 75)
+    print("QUERY:", query)
+
+    results = hybrid_search_v2(query, top_k=5)
+
+    for rank, r in enumerate(results, 1):
+        print(f"\nRank {rank}")
+        print("Title:", r["title"])
+        print("Number:", r["number"])
+        print("Language:", r["language"])
+        print("Document:", r["document_id"])
+        print("Score:", round(r["hybrid_score"], 5))
+        print("Text:", r["chunk_text"][:350])
+
+print("\nHYBRID RETRIEVAL READY")
+print("Chunks indexed:", len(records))
+print("Embedding dimensions:", embeddings.shape[1])
+
+
+
+================================================================================
+CELL INDEX: 33
+================================================================================
+query = "ما هي شروط تحويل الاعتمادات في ميزانية الدولة؟"
+
+results = hybrid_search(query, top_k=5)
+
+for i, r in enumerate(results, 1):
+    print(f"\n{'='*60}")
+    print("Rank:", i)
+    print("Title:", r["title"])
+    print("Type:", r["document_type"])
+    print("Number:", r["number"])
+    print("Language:", r["language"])
+    print("Pages:", r["start_page"], "-", r["end_page"])
+    print("Score:", round(r["hybrid_score"], 5))
+    print("Text:", r["chunk_text"][:700])
+
+
+================================================================================
+CELL INDEX: 35
+================================================================================
+
+# ==========================================
+# RETRIEVAL QUALITY TEST - V1
+# ==========================================
+
+test_queries = [
+    {
+        "language": "AR",
+        "query": "ما هي شروط تحويل الاعتمادات بعنوان ميزانية الدولة؟"
+    },
+    {
+        "language": "AR",
+        "query": "ما هي الأحكام المتعلقة بالاعتمادات المالية غير المخصصة؟"
+    },
+    {
+        "language": "FR",
+        "query": "Quelles sont les dispositions relatives au transfert des crédits du budget de l'État ?"
+    },
+    {
+        "language": "FR",
+        "query": "Quels sont les décrets relatifs au transfert des crédits budgétaires en 2025 ?"
+    }
+]
+
+for test in test_queries:
+    print("\n" + "=" * 80)
+    print("LANGUAGE:", test["language"])
+    print("QUERY:", test["query"])
+
+    results = hybrid_search(test["query"], top_k=5)
+
+    seen_docs = set()
+
+    for rank, r in enumerate(results, 1):
+        seen_docs.add(r["document_id"])
+
+        text = r["chunk_text"].strip()
+
+        print(f"\n--- Rank {rank} ---")
+        print("Title:", r["title"])
+        print("Number:", r["number"])
+        print("Language:", r["language"])
+        print("Document:", r["document_id"])
+        print("Pages:", r["start_page"], "-", r["end_page"])
+        print("Score:", round(r["hybrid_score"], 5))
+        print("Text length:", len(text))
+        print("Starts cleanly:", text[:80])
+        print("Ends cleanly:", text[-80:])
+
+    print("\nUnique documents:", len(seen_docs))
+
+print("\nRETRIEVAL TESTS COMPLETED")
+
+
+
+================================================================================
+CELL INDEX: 42
+================================================================================
+
+import re
+
+diagnostic_queries = [
+    "ما هي الأحكام المتعلقة بالاعتمادات المالية غير المخصصة؟",
+    "Quelles sont les dispositions relatives au transfert des crédits du budget de l'État ?"
+]
+
+for query in diagnostic_queries:
+
+    print("\n" + "=" * 90)
+    print("QUERY:", query)
+
+    bm25_results = bm25_search(query, top_k=8)
+    dense_results = dense_search(query, top_k=8)
+
+    for name, results in [
+        ("BM25", bm25_results),
+        ("DENSE", dense_results)
+    ]:
+        print("\n---", name, "---")
+
+        for rank, item in enumerate(results, 1):
+            idx = int(item["index"])
+            record = records[idx]
+
+            title = (
+                record.get("document_title")
+                or record.get("title")
+                or ""
+            )
+
+            text = record.get("chunk_text", "")
+
+            print(f"\nRank {rank} | Index {idx} | Score {item['score']:.5f}")
+            print("Language:", record.get("language"))
+            print("Title:", title[:180])
+            print("Chunk ID:", record.get("chunk_id"))
+            print("Text preview:", text[:450].replace("\n", " "))
+
+# Inspect actual record schema
+print("\n" + "=" * 90)
+print("RECORD SCHEMA")
+print(list(records[0].keys()))
+
+# Inspect document number patterns
+print("\nNUMBER EXTRACTION TEST")
+for title in [
+    records[0].get("document_title", ""),
+    records[1].get("document_title", "")
+]:
+    match = re.search(r"\b(?:n°|nº|numéro)\s*([\d]+-[\d]+)", title, re.I)
+    print("Title:", title[:150])
+    print("Extracted number:", match.group(1) if match else None)
+
+
+
+================================================================================
+CELL INDEX: 43
+================================================================================
+# ============================================================
+# RETRIEVAL V3 — LANGUAGE FILTER + METADATA REPAIR
+# Uses the existing embeddings and corpus. No files overwritten.
+# ============================================================
+
+import re
+import unicodedata
+from collections import defaultdict
+
+def normalize_digits(text):
+    """Convert Arabic-Indic digits to Western digits."""
+    trans = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹",
+                          "01234567890123456789")
+    return str(text).translate(trans)
+
+def extract_document_number(record):
+    # Prefer the structured field
+    number = str(record.get("document_number") or "").strip()
+    if number and number.lower() not in ("none", "nan"):
+        return normalize_digits(number)
+
+    # Fallback: extract from the document title
+    title = str(record.get("document_title") or record.get("title") or "")
+    title = normalize_digits(title)
+
+    patterns = [
+        r"(?:رقم|n°|nº|numero)\s*([0-9]{1,4}\s*[-–]\s*[0-9]{1,4})",
+        r"\b([0-9]{1,4}\s*[-–]\s*[0-9]{1,4})\b"
+    ]
+
+    for pattern in patterns:
+        match = re.search(pattern, title, flags=re.IGNORECASE)
+        if match:
+            return re.sub(r"\s+", "", match.group(1)).replace("–", "-")
+
+    return None
+
+
+def hybrid_search_v3(query, top_k=5, candidate_k=100, rrf_k=60,
+                     chunks_per_document=2):
+
+    query_language = detect_language(query)
+
+    bm25_results = bm25_search(query, top_k=candidate_k)
+    dense_results = dense_search(query, top_k=candidate_k)
+
+    fused_scores = defaultdict(float)
+
+    # BM25 reciprocal rank fusion
+    for rank, item in enumerate(bm25_results, 1):
+        idx = int(item["index"])
+        if 0 <= idx < len(records):
+            if str(records[idx].get("language", "")).upper() == query_language:
+                fused_scores[idx] += 1 / (rrf_k + rank)
+
+    # Dense reciprocal rank fusion
+    for rank, item in enumerate(dense_results, 1):
+        idx = int(item["index"])
+        if 0 <= idx < len(records):
+            if str(records[idx].get("language", "")).upper() == query_language:
+                fused_scores[idx] += 1 / (rrf_k + rank)
+
+    # Group retrieved chunks by document
+    document_groups = defaultdict(list)
+
+    for idx, score in fused_scores.items():
+        record = records[idx]
+        document_id = record.get("document_id")
+
+        if not document_id:
+            continue
+
+        document_groups[document_id].append({
+            "index": idx,
+            "score": score,
+            "record": record
+        })
+
+    # Rank documents using their strongest matching chunks
+    results = []
+
+    for document_id, chunks in document_groups.items():
+        chunks.sort(key=lambda x: x["score"], reverse=True)
+        best = chunks[0]
+        record = best["record"]
+
+        results.append({
+            "document_id": document_id,
+            "title": record.get("document_title", ""),
+            "number": extract_document_number(record),
+            "language": record.get("language"),
+            "document_type": record.get("document_type"),
+            "pdf_id": record.get("pdf_id"),
+            "start_page": record.get("start_page"),
+            "end_page": record.get("end_page"),
+            "validation_status": record.get("validation_status"),
+            "hybrid_score": best["score"],
+            "matched_chunks": [
+                {
+                    "chunk_id": x["record"].get("chunk_id"),
+                    "chunk_text": x["record"].get("chunk_text", ""),
+                    "chunk_index": x["record"].get("chunk_index"),
+                    "start_page": x["record"].get("start_page"),
+                    "end_page": x["record"].get("end_page"),
+                    "score": x["score"]
+                }
+                for x in chunks[:chunks_per_document]
+            ]
+        })
+
+    results.sort(key=lambda x: x["hybrid_score"], reverse=True)
+    return results[:top_k]
+
+
+# ============================================================
+# TESTS
+# ============================================================
+
+test_queries = [
+    "ما هي شروط تحويل الاعتمادات بعنوان ميزانية الدولة؟",
+    "ما هي الأحكام المتعلقة بالاعتمادات المالية غير المخصصة؟",
+    "Quelles sont les dispositions relatives au transfert des crédits du budget de l'État ?",
+    "Quels sont les décrets relatifs au transfert des crédits budgétaires en 2025 ?"
+]
+
+for query in test_queries:
+    print("\n" + "=" * 90)
+    print("QUERY:", query)
+    print("DETECTED LANGUAGE:", detect_language(query))
+
+    results = hybrid_search_v3(query, top_k=5)
+
+    if not results:
+        print("No results.")
+        continue
+
+    for rank, item in enumerate(results, 1):
+        print(f"\nRank {rank}")
+        print("Number:", item["number"])
+        print("Language:", item["language"])
+        print("Title:", item["title"])
+        print("PDF:", item["pdf_id"])
+        print("Pages:", item["start_page"], "-", item["end_page"])
+        print("Score:", round(item["hybrid_score"], 5))
+        print("Chunks:")
+        for chunk in item["matched_chunks"]:
+            print(" ", chunk["chunk_id"],
+                  "| pages:", chunk["start_page"], "-", chunk["end_page"])
+
+
+================================================================================
+CELL INDEX: 44
+================================================================================
+
+# ============================================================
+# LEGAL-AWARE RERANKING V5
+# Separate legal intents + evidence-based ranking
+# ============================================================
+
+def query_intent(query):
+    q = normalize_legal_text(query)
+
+    # Specific intent must be detected BEFORE general transfer intent
+    unallocated_terms = [
+        "الاعتمادات المالية غير المخصصة",
+        "الاعتمادات غير المخصصة",
+        "اعتمادات غير مخصصة",
+        "credits non affectes",
+        "credits non affectees",
+        "credits non repartis",
+        "credits non reparties"
+    ]
+
+    if any(term in q for term in unallocated_terms):
+        return "unallocated_credits"
+
+    transfer_terms = [
+        "تحويل الاعتمادات",
+        "تحويل اعتماد",
+        "تحويل اعتمادات",
+        "transfert de credits",
+        "virement de credits",
+        "transfert des credits",
+        "virement des credits"
+    ]
+
+    if any(term in q for term in transfer_terms):
+        return "credit_transfer"
+
+    return "general"
+
+
+def legal_rerank_v5(query, top_k=5, candidate_k=200):
+
+    base_results = hybrid_search_v3(
+        query,
+        top_k=candidate_k,
+        candidate_k=candidate_k
+    )
+
+    intent = query_intent(query)
+
+    year_match = re.search(
+        r"\b(19\d{2}|20\d{2})\b",
+        normalize_digits(query)
+    )
+    requested_year = int(year_match.group(1)) if year_match else None
+
+    reranked = []
+
+    for item in base_results:
+
+        title = normalize_legal_text(item["title"])
+        chunks = [
+            normalize_legal_text(c["chunk_text"])
+            for c in item["matched_chunks"]
+        ]
+        evidence = " ".join(chunks)
+
+        score = float(item["hybrid_score"])
+        reasons = []
+
+        # --------------------------------------------
+        # INTENT 1: Unallocated financial credits
+        # --------------------------------------------
+        if intent == "unallocated_credits":
+
+            exact_ar = "الاعتمادات المالية غير المخصصة" in evidence
+            exact_fr = (
+                "credits non affectes" in evidence
+                or "credits non affectees" in evidence
+            )
+
+            if exact_ar or exact_fr:
+                score += 0.10
+                reasons.append("exact unallocated-credits evidence")
+
+            elif (
+                "الاعتمادات المالية غير المخصصة" in title
+                or "credits non affectes" in title
+            ):
+                score += 0.08
+                reasons.append("unallocated-credits title match")
+
+            else:
+                score -= 0.015
+
+            # Keep the result only if it has relevant evidence
+            # or strong retrieval relevance; do not assume relevance
+            # from the document type alone.
+
+        # --------------------------------------------
+        # INTENT 2: Transfer of budget credits
+        # --------------------------------------------
+        elif intent == "credit_transfer":
+
+            title_match = any(term in title for term in [
+                "تحويل اعتماد",
+                "تحويل اعتمادات",
+                "transfert de credits",
+                "virement de credits"
+            ])
+
+            if title_match:
+                score += 0.045
+                reasons.append("credit-transfer title match")
+
+            if any(term in evidence for term in [
+                "الاعتمادات المفتوحة بعنوان ميزانية الدولة",
+                "credits ouverts au titre du budget de l etat"
+            ]):
+                score += 0.015
+                reasons.append("budget-credit evidence")
+
+            if any(term in title for term in [
+                "تمويل الارهاب",
+                "تجميد الاموال",
+                "mobilisation generale",
+                "financement du terrorisme"
+            ]):
+                score -= 0.05
+                reasons.append("unrelated subject")
+
+        # --------------------------------------------
+        # Publication year from legal title
+        # --------------------------------------------
+        legal_year = extract_legal_year(item["title"])
+        item["legal_year"] = legal_year
+
+        if requested_year is not None:
+            if legal_year == requested_year:
+                score += 0.03
+                reasons.append("legal year match")
+            elif legal_year is not None:
+                score -= 0.04
+                reasons.append("legal year mismatch")
+
+        item["rerank_score"] = score
+        item["rerank_reasons"] = reasons
+
+        reranked.append(item)
+
+    reranked.sort(
+        key=lambda x: x["rerank_score"],
+        reverse=True
+    )
+
+    return reranked[:top_k]
+
+
+# ============================================================
+# TEST
+# ============================================================
+
+queries_v5 = [
+    "ما هي شروط تحويل الاعتمادات بعنوان ميزانية الدولة؟",
+    "ما هي الأحكام المتعلقة بالاعتمادات المالية غير المخصصة؟",
+    "Quelles sont les dispositions relatives au transfert des crédits du budget de l'État ?",
+    "Quels sont les décrets relatifs au transfert des crédits budgétaires en 2025 ?"
+]
+
+for query in queries_v5:
+
+    print("\n" + "=" * 100)
+    print("QUERY:", query)
+    print("INTENT:", query_intent(query))
+
+    results = legal_rerank_v5(query, top_k=5, candidate_k=200)
+
+    for rank, item in enumerate(results, 1):
+
+        print(f"\nRank {rank}")
+        print("Number:", item["number"])
+        print("Legal year:", item.get("legal_year"))
+        print("Language:", item["language"])
+        print("Title:", item["title"])
+        print("Score:", round(item["rerank_score"], 5))
+        print("Reasons:", item["rerank_reasons"])
+
+        for chunk in item["matched_chunks"]:
+            print("\nEvidence:", chunk["chunk_id"])
+            print(chunk["chunk_text"][:600])
+
+
+
+================================================================================
+CELL INDEX: 45
+================================================================================
+
+# ============================================================
+# EVIDENCE EXTRACTION — SELECTED LEGAL DOCUMENTS
+# Reads existing chunks only; no files are modified.
+# ============================================================
+
+target_numbers = ["25-140", "25-125", "25-123", "25-173", "25-143"]
+
+selected_docs = {}
+
+for record in records:
+    number = extract_document_number(record)
+
+    if number in target_numbers:
+        selected_docs.setdefault(number, []).append(record)
+
+for number in target_numbers:
+
+    docs = selected_docs.get(number, [])
+
+    print("\n" + "=" * 110)
+    print("LEGAL DOCUMENT:", number)
+
+    if not docs:
+        print("NOT FOUND")
+        continue
+
+    # Sort chunks in document order
+    docs = sorted(
+        docs,
+        key=lambda x: x.get("chunk_index", 0)
+    )
+
+    print("Document ID:", docs[0].get("document_id"))
+    print("Title:", docs[0].get("document_title"))
+    print("Number of chunks:", len(docs))
+
+    for chunk in docs:
+
+        print("\n" + "-" * 90)
+        print("CHUNK:", chunk.get("chunk_id"))
+        print("Chunk index:", chunk.get("chunk_index"))
+        print("Pages:", chunk.get("start_page"), "-", chunk.get("end_page"))
+        print(chunk.get("chunk_text", ""))
+
+
+
+================================================================================
+CELL INDEX: 46
+================================================================================
+import json
+from pathlib import Path
+
+PROJECT_DIR = Path("/Users/sa/projects/algerian_legal_ai")
+
+def load_jsonl(path):
+    with open(path, "r", encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+chunks = load_jsonl(
+    PROJECT_DIR / "processed_documents/chunks_v3_all.jsonl"
+)
+
+pages = load_jsonl(
+    PROJECT_DIR / "cleaned_text/pages_cleaned_v3.jsonl"
+)
+
+documents = load_jsonl(
+    PROJECT_DIR / "processed_documents/documents_v3.jsonl"
+)
+
+target_ids = {
+    "arabe_2025_JORADP_32_D001",
+    "arabe_2025_JORADP_25_D004",
+    "arabe_2025_JORADP_25_D002",
+}
+
+print("DOCUMENT METADATA")
+for doc in documents:
+    if doc["document_id"] in target_ids:
+        print({
+            "id": doc["document_id"],
+            "number": doc.get("number"),
+            "start_page": doc.get("start_page"),
+            "end_page": doc.get("end_page"),
+            "body_length": len(doc.get("document_body", "")),
+        })
+
+print("\nCHUNK BOUNDARIES")
+for doc_id in target_ids:
+    selected = sorted(
+        [c for c in chunks if c["document_id"] == doc_id],
+        key=lambda x: x["chunk_index"]
+    )
+    print(f"\nDOCUMENT: {doc_id}")
+
+    for c in selected:
+        print({
+            "chunk": c["chunk_id"],
+            "index": c["chunk_index"],
+            "start_page": c.get("start_page"),
+            "end_page": c.get("end_page"),
+            "start": c["chunk_text"][:180],
+            "end": c["chunk_text"][-180:],
+        })
+
+print("\nSOURCE PAGE TEXT")
+for p in pages:
+    if p.get("pdf_id") in {
+        "arabe/2025/JORADP_32",
+        "arabe/2025/JORADP_25"
+    } and p.get("page") in [4, 7, 8]:
+        print(
+            f"\nPDF: {p.get('pdf_id')} | PAGE: {p.get('page')}"
+        )
+        print((p.get("cleaned_text") or "")[:1800])
+
+
+================================================================================
+CELL INDEX: 50
+================================================================================
+
+import json
+import re
+import unicodedata
+from pathlib import Path
+from collections import Counter
+
+# ============================================================
+# 1. PATHS
+# ============================================================
+
+PROJECT_DIR = Path("/Users/sa/projects/algerian_legal_ai")
+
+DOCS_PATH = PROJECT_DIR / "processed_documents/documents_v3.jsonl"
+PAGES_PATH = PROJECT_DIR / "cleaned_text/pages_cleaned_v3.jsonl"
+
+OUT_DIR = PROJECT_DIR / "artifacts_mvp/chunking_v4"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+OUTPUT_PATH = OUT_DIR / "legal_chunks_v4.jsonl"
+REPORT_PATH = OUT_DIR / "chunking_v4_report.json"
+
+MAX_CHARS = 1800
+
+# ============================================================
+# 2. LOAD DATA
+# ============================================================
+
+def load_jsonl(path):
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+documents = load_jsonl(DOCS_PATH)
+pages = load_jsonl(PAGES_PATH)
+
+print("Documents:", len(documents))
+print("Pages:", len(pages))
+
+# Index pages by PDF, preserving page order.
+pages_by_pdf = {}
+
+for p in pages:
+    pages_by_pdf.setdefault(p["pdf_id"], []).append(p)
+
+for pdf in pages_by_pdf:
+    pages_by_pdf[pdf].sort(key=lambda x: x["page"])
+
+# ============================================================
+# 3. TEXT NORMALIZATION FOR MATCHING
+# ============================================================
+
+def normalize_for_match(text):
+    text = unicodedata.normalize("NFKC", text or "")
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
+
+# ============================================================
+# 4. ARTICLE HEADING DETECTION
+# ============================================================
+
+AR_NUM = r"(?:الأولى|الاولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|العاشرة|[0-9٠-٩]+)"
+
+AR_ARTICLE_RE = re.compile(
+    rf"^\s*الماد\s*ة\s*({AR_NUM})\s*[:：.]?\s*",
+    re.IGNORECASE
+)
+
+FR_ARTICLE_RE = re.compile(
+    r"^\s*(?:Article|Art\.)\s*"
+    r"(1er|premier|[0-9]+)\s*[.:\-–—]?\s*",
+    re.IGNORECASE
+)
+
+def detect_article(paragraph, language):
+    p = paragraph.strip()
+
+    if language == "AR":
+        match = AR_ARTICLE_RE.match(p)
+        if match:
+            return match.group(1), match.end()
+
+    elif language == "FR":
+        match = FR_ARTICLE_RE.match(p)
+        if match:
+            return match.group(1), match.end()
+
+    return None, None
+
+# ============================================================
+# 5. RECONSTRUCT PARAGRAPHS WITH PAGE NUMBERS
+# ============================================================
+
+def reconstruct_document_paragraphs(doc):
+    """
+    Reconnect each original document paragraph to its source page.
+    Uses exact normalized paragraph matching.
+    Does not infer page numbers from chunk position.
+    """
+
+    pdf_pages = pages_by_pdf.get(doc["pdf_id"], [])
+
+    relevant_pages = [
+        p for p in pdf_pages
+        if doc["start_page"] <= p["page"] <= doc["end_page"]
+        and p.get("rag_status") in {"INCLUDE", "REVIEW"}
+        and p.get("page_type") not in {"TOC", "COVER"}
+    ]
+
+    page_paragraphs = []
+
+    for page in relevant_pages:
+        for line in (page.get("cleaned_text") or "").split("\n"):
+            text = line.strip()
+
+            if text:
+                page_paragraphs.append({
+                    "text": text,
+                    "page": page["page"]
+                })
+
+    source_paragraphs = [
+        p.strip()
+        for p in (doc.get("document_body") or "").split("\n")
+        if p.strip()
+    ]
+
+    reconstructed = []
+    search_from = 0
+
+    for paragraph in source_paragraphs:
+        target = normalize_for_match(paragraph)
+        found = None
+
+        # Search forward to preserve document order.
+        for i in range(search_from, len(page_paragraphs)):
+            candidate = normalize_for_match(
+                page_paragraphs[i]["text"]
+            )
+
+            if candidate == target:
+                found = i
+                break
+
+        if found is not None:
+            reconstructed.append({
+                "text": paragraph,
+                "page": page_paragraphs[found]["page"],
+                "page_verified": True
+            })
+            search_from = found + 1
+
+        else:
+            # Do not invent a page number.
+            reconstructed.append({
+                "text": paragraph,
+                "page": None,
+                "page_verified": False
+            })
+
+    return reconstructed
+
+# ============================================================
+# 6. BUILD LEGAL UNITS
+# ============================================================
+
+def build_legal_units(paragraphs, language):
+    units = []
+    current = {
+        "unit_type": "PREAMBLE",
+        "article_number": None,
+        "paragraphs": []
+    }
+
+    for item in paragraphs:
+        text = item["text"]
+        article_number, heading_end = detect_article(text, language)
+
+        if article_number is not None:
+
+            if current["paragraphs"]:
+                units.append(current)
+
+            current = {
+                "unit_type": "ARTICLE",
+                "article_number": article_number,
+                "paragraphs": [item]
+            }
+
+        else:
+            current["paragraphs"].append(item)
+
+    if current["paragraphs"]:
+        units.append(current)
+
+    # If no article headings were detected, retain the document as BODY.
+    if not any(u["unit_type"] == "ARTICLE" for u in units):
+        return [{
+            "unit_type": "BODY",
+            "article_number": None,
+            "paragraphs": paragraphs
+        }]
+
+    return units
+
+# ============================================================
+# 7. SAFE SPLITTING FOR LONG LEGAL UNITS
+# ============================================================
+
+def split_long_text(text, max_chars=MAX_CHARS):
+    """
+    Split long text without cutting words.
+    Prefer sentence boundaries.
+    """
+
+    if len(text) <= max_chars:
+        return [text]
+
+    sentences = re.split(r"(?<=[.!؟؛])\s+", text)
+
+    pieces = []
+    current = ""
+
+    for sentence in sentences:
+
+        if not sentence.strip():
+            continue
+
+        if not current:
+            current = sentence
+
+        elif len(current) + len(sentence) + 1 <= max_chars:
+            current += " " + sentence
+
+        else:
+            pieces.append(current.strip())
+            current = sentence
+
+        # Handle an individual sentence longer than the limit.
+        while len(current) > max_chars:
+            cut = current.rfind(" ", 0, max_chars)
+
+            if cut <= 0:
+                cut = max_chars
+
+            pieces.append(current[:cut].strip())
+            current = current[cut:].strip()
+
+    if current.strip():
+        pieces.append(current.strip())
+
+    return pieces
+
+# ============================================================
+# 8. CREATE V4 CHUNKS
+# ============================================================
+
+all_chunks = []
+reconstruction_stats = Counter()
+unit_stats = Counter()
+
+for doc in documents:
+
+    paragraphs = reconstruct_document_paragraphs(doc)
+
+    for p in paragraphs:
+        reconstruction_stats[
+            "matched" if p["page_verified"] else "unmatched"
+        ] += 1
+
+    units = build_legal_units(paragraphs, doc["language"])
+
+    chunk_index = 0
+
+    for unit in units:
+
+        unit_stats[unit["unit_type"]] += 1
+
+        unit_paragraphs = unit["paragraphs"]
+
+        full_text = "\n".join(
+            p["text"] for p in unit_paragraphs
+        ).strip()
+
+        if not full_text:
+            continue
+
+        # Determine page range only from verified source mapping.
+        verified_pages = [
+            p["page"]
+            for p in unit_paragraphs
+            if p["page_verified"] and p["page"] is not None
+        ]
+
+        page_start = min(verified_pages) if verified_pages else None
+        page_end = max(verified_pages) if verified_pages else None
+
+        # Preserve article identity when a long article is split.
+        parts = split_long_text(full_text)
+
+        for part_index, part in enumerate(parts, 1):
+
+            chunk_index += 1
+
+            all_chunks.append({
+                "chunk_id": (
+                    f'{doc["document_id"]}_V4_C{chunk_index:03d}'
+                ),
+                "document_id": doc["document_id"],
+                "pdf_id": doc["pdf_id"],
+                "language": doc["language"],
+                "document_type": doc["document_type"],
+                "document_number": doc.get("number"),
+                "document_title": doc["title"],
+                "validation_status": doc.get("validation_status"),
+
+                "unit_type": unit["unit_type"],
+                "article_number": unit["article_number"],
+                "part_index": part_index,
+                "parts_count": len(parts),
+
+                "start_page": page_start,
+                "end_page": page_end,
+                "page_verified": bool(verified_pages),
+
+                "chunk_text": part,
+                "char_count": len(part),
+
+                "chunking_version": "legal_aware_v4"
+            })
+
+# ============================================================
+# 9. WRITE NEW OUTPUTS
+# ============================================================
+
+with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+    for chunk in all_chunks:
+        f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
+
+report = {
+    "version": "legal_aware_v4",
+    "documents": len(documents),
+    "chunks": len(all_chunks),
+    "languages": dict(Counter(c["language"] for c in all_chunks)),
+    "unit_types": dict(unit_stats),
+    "reconstruction": dict(reconstruction_stats),
+    "unverified_page_chunks": sum(
+        not c["page_verified"] for c in all_chunks
+    ),
+    "max_chunk_chars": max(
+        (c["char_count"] for c in all_chunks),
+        default=0
+    ),
+    "average_chunk_chars": round(
+        sum(c["char_count"] for c in all_chunks) /
+        max(len(all_chunks), 1),
+        2
+    ),
+    "output": str(OUTPUT_PATH)
+}
+
+with open(REPORT_PATH, "w", encoding="utf-8") as f:
+    json.dump(report, f, ensure_ascii=False, indent=2)
+
+print("\n" + "=" * 65)
+print("LEGAL CHUNKING V4 — COMPLETE")
+print("=" * 65)
+print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+
+================================================================================
+CELL INDEX: 51
+================================================================================
+
+# ============================================================
+# V4 QUALITY CHECK — THREE TARGET DOCUMENTS
+# ============================================================
+
+target_numbers = {"25-123", "25-125", "25-140"}
+
+selected = [
+    c for c in all_chunks
+    if c["document_number"] in target_numbers
+]
+
+for number in sorted(target_numbers):
+
+    print("\n" + "=" * 75)
+    print("DOCUMENT:", number)
+    print("=" * 75)
+
+    records = [
+        c for c in selected
+        if c["document_number"] == number
+    ]
+
+    for c in records:
+        print({
+            "chunk_id": c["chunk_id"],
+            "unit_type": c["unit_type"],
+            "article": c["article_number"],
+            "part": f'{c["part_index"]}/{c["parts_count"]}',
+            "pages": (c["start_page"], c["end_page"]),
+            "page_verified": c["page_verified"],
+            "length": c["char_count"],
+            "start": c["chunk_text"][:130],
+            "end": c["chunk_text"][-130:]
+        })
+
+print("\n" + "=" * 75)
+print("PAGE RECONSTRUCTION")
+print(dict(reconstruction_stats))
+
+print("\nUNVERIFIED PAGE CHUNKS:",
+      sum(not c["page_verified"] for c in all_chunks))
+
+
+
+================================================================================
+CELL INDEX: 52
+================================================================================
+
+# ============================================================
+# V4 — FRENCH + STRUCTURAL QUALITY AUDIT
+# ============================================================
+
+from collections import Counter, defaultdict
+import re
+
+# 1. Overall statistics
+print("=" * 70)
+print("OVERALL V4 AUDIT")
+print("=" * 70)
+
+print("Total chunks:", len(all_chunks))
+print("Languages:", Counter(c["language"] for c in all_chunks))
+print("Unit types:", Counter(c["unit_type"] for c in all_chunks))
+
+print(
+    "Chunks above MAX_CHARS:",
+    sum(c["char_count"] > MAX_CHARS for c in all_chunks)
+)
+
+print(
+    "Duplicate IDs:",
+    len(all_chunks) - len(set(c["chunk_id"] for c in all_chunks))
+)
+
+print(
+    "Empty chunks:",
+    sum(not c["chunk_text"].strip() for c in all_chunks)
+)
+
+# 2. French documents with article structure
+print("\n" + "=" * 70)
+print("FRENCH DOCUMENT SAMPLES")
+print("=" * 70)
+
+fr_docs = [
+    d for d in documents
+    if d["language"] == "FR"
+]
+
+fr_doc_ids = {d["document_id"] for d in fr_docs}
+
+fr_chunks = [
+    c for c in all_chunks
+    if c["language"] == "FR"
+]
+
+fr_by_doc = defaultdict(list)
+
+for c in fr_chunks:
+    fr_by_doc[c["document_id"]].append(c)
+
+# Show first 3 French documents that have detected articles.
+shown = 0
+
+for d in fr_docs:
+    records = fr_by_doc.get(d["document_id"], [])
+
+    if any(c["unit_type"] == "ARTICLE" for c in records):
+        print("\nDOCUMENT:", d["document_id"])
+        print("Title:", d.get("title"))
+        print("Number:", d.get("number"))
+
+        for c in records[:8]:
+            print({
+                "unit": c["unit_type"],
+                "article": c["article_number"],
+                "pages": (c["start_page"], c["end_page"]),
+                "verified": c["page_verified"],
+                "start": c["chunk_text"][:180]
+            })
+
+        shown += 1
+        if shown >= 3:
+            break
+
+print("\nFrench documents inspected:", shown)
+
+# 3. French article detection statistics
+fr_article_chunks = [
+    c for c in fr_chunks
+    if c["unit_type"] == "ARTICLE"
+]
+
+print("\nFrench article chunks:", len(fr_article_chunks))
+
+print(
+    "French article numbers:",
+    Counter(c["article_number"] for c in fr_article_chunks).most_common(20)
+)
+
+# 4. Long article splitting inspection
+print("\n" + "=" * 70)
+print("LONG / SPLIT UNITS")
+print("=" * 70)
+
+split_groups = defaultdict(list)
+
+for c in all_chunks:
+    if c["parts_count"] > 1:
+        key = (
+            c["document_id"],
+            c["unit_type"],
+            c["article_number"]
+        )
+        split_groups[key].append(c)
+
+print("Split legal units:", len(split_groups))
+
+for key, records in list(split_groups.items())[:5]:
+    records.sort(key=lambda x: x["part_index"])
+
+    print("\nUNIT:", key)
+
+    for c in records:
+        print({
+            "part": f'{c["part_index"]}/{c["parts_count"]}',
+            "length": c["char_count"],
+            "start": c["chunk_text"][:100],
+            "end": c["chunk_text"][-100:],
+            "pages": (c["start_page"], c["end_page"])
+        })
+
+# 5. Page verification summary
+print("\n" + "=" * 70)
+print("PAGE VERIFICATION")
+print("=" * 70)
+
+print(
+    Counter(
+        (c["language"], c["page_verified"])
+        for c in all_chunks
+    )
+)
+
+
+
+================================================================================
+CELL INDEX: 53
+================================================================================
+
+# ============================================================
+# LEGAL CHUNKING V4.1 — PARAGRAPH-AWARE + PAGE-PRECISE
+# Does NOT overwrite V4
+# ============================================================
+
+import json
+import re
+from pathlib import Path
+from collections import Counter
+
+OUT_DIR = PROJECT_DIR / "artifacts_mvp/chunking_v4_1"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+OUTPUT_PATH_V41 = OUT_DIR / "legal_chunks_v4_1.jsonl"
+REPORT_PATH_V41 = OUT_DIR / "chunking_v4_1_report.json"
+
+MAX_CHARS_V41 = 1800
+
+
+def split_oversized_paragraph(text, max_chars=MAX_CHARS_V41):
+    """Split only an oversized paragraph, preserving word boundaries."""
+
+    if len(text) <= max_chars:
+        return [text]
+
+    sentences = re.split(r"(?<=[.!؟؛])\s+", text.strip())
+    result = []
+    current = ""
+
+    for sentence in sentences:
+        sentence = sentence.strip()
+        if not sentence:
+            continue
+
+        if len(sentence) <= max_chars:
+            if not current:
+                current = sentence
+            elif len(current) + len(sentence) + 1 <= max_chars:
+                current += " " + sentence
+            else:
+                result.append(current)
+                current = sentence
+        else:
+            if current:
+                result.append(current)
+                current = ""
+
+            remaining = sentence
+            while len(remaining) > max_chars:
+                cut = remaining.rfind(" ", 0, max_chars)
+                if cut <= 0:
+                    cut = max_chars
+                result.append(remaining[:cut].strip())
+                remaining = remaining[cut:].strip()
+
+            current = remaining
+
+    if current:
+        result.append(current)
+
+    return result
+
+
+def paragraph_pieces(paragraph):
+    """Each returned piece retains the original paragraph's page."""
+
+    text = paragraph["text"].strip()
+    pieces = split_oversized_paragraph(text)
+
+    return [
+        {
+            "text": piece,
+            "page": paragraph["page"],
+            "page_verified": paragraph["page_verified"]
+        }
+        for piece in pieces
+    ]
+
+
+def pack_unit_paragraphs(paragraphs, max_chars=MAX_CHARS_V41):
+    """
+    Pack paragraphs without crossing legal-unit boundaries.
+    Every piece retains its own page mapping.
+    """
+
+    pieces = []
+
+    for paragraph in paragraphs:
+        pieces.extend(paragraph_pieces(paragraph))
+
+    packed = []
+    current = []
+
+    for piece in pieces:
+        candidate_length = (
+            sum(len(x["text"]) for x in current)
+            + len(piece["text"])
+            + (len(current) if current else 0)
+        )
+
+        if current and candidate_length > max_chars:
+            packed.append(current)
+            current = [piece]
+        else:
+            current.append(piece)
+
+    if current:
+        packed.append(current)
+
+    return packed
+
+
+chunks_v41 = []
+unit_count_v41 = Counter()
+page_stats_v41 = Counter()
+
+for doc in documents:
+
+    paragraphs = reconstruct_document_paragraphs(doc)
+    units = build_legal_units(paragraphs, doc["language"])
+
+    chunk_index = 0
+
+    for unit in units:
+        unit_count_v41[unit["unit_type"]] += 1
+
+        packed_parts = pack_unit_paragraphs(unit["paragraphs"])
+
+        for part_index, part in enumerate(packed_parts, 1):
+            chunk_index += 1
+
+            verified_pages = [
+                x["page"]
+                for x in part
+                if x["page_verified"] and x["page"] is not None
+            ]
+
+            text = "\n".join(x["text"] for x in part).strip()
+
+            if not text:
+                continue
+
+            page_start = min(verified_pages) if verified_pages else None
+            page_end = max(verified_pages) if verified_pages else None
+
+            chunks_v41.append({
+                "chunk_id": (
+                    f'{doc["document_id"]}_V41_C{chunk_index:03d}'
+                ),
+                "document_id": doc["document_id"],
+                "pdf_id": doc["pdf_id"],
+                "language": doc["language"],
+                "document_type": doc["document_type"],
+                "document_number": doc.get("number"),
+                "document_title": doc["title"],
+                "validation_status": doc.get("validation_status"),
+
+                "unit_type": unit["unit_type"],
+                "article_number": unit["article_number"],
+                "part_index": part_index,
+                "parts_count": len(packed_parts),
+
+                "start_page": page_start,
+                "end_page": page_end,
+                "source_pages": sorted(set(verified_pages)),
+                "page_verified": bool(verified_pages),
+
+                "chunk_text": text,
+                "char_count": len(text),
+                "chunking_version": "legal_aware_v4_1"
+            })
+
+            page_stats_v41[
+                "verified" if verified_pages else "unverified"
+            ] += 1
+
+
+with open(OUTPUT_PATH_V41, "w", encoding="utf-8") as f:
+    for chunk in chunks_v41:
+        f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
+
+
+report_v41 = {
+    "version": "legal_aware_v4_1",
+    "documents": len(documents),
+    "chunks": len(chunks_v41),
+    "languages": dict(Counter(c["language"] for c in chunks_v41)),
+    "unit_types": dict(Counter(c["unit_type"] for c in chunks_v41)),
+    "page_verification": dict(page_stats_v41),
+    "max_chunk_chars": max(
+        (c["char_count"] for c in chunks_v41), default=0
+    ),
+    "oversized_chunks": sum(
+        c["char_count"] > MAX_CHARS_V41 for c in chunks_v41
+    ),
+    "duplicate_ids": (
+        len(chunks_v41) - len({c["chunk_id"] for c in chunks_v41})
+    ),
+    "output": str(OUTPUT_PATH_V41)
+}
+
+with open(REPORT_PATH_V41, "w", encoding="utf-8") as f:
+    json.dump(report_v41, f, ensure_ascii=False, indent=2)
+
+print("V4.1 BUILD COMPLETE")
+print(json.dumps(report_v41, ensure_ascii=False, indent=2))
+
+
+
+================================================================================
+CELL INDEX: 54
+================================================================================
+
+# ============================================================
+# V4.1 TARGETED INSPECTION
+# ============================================================
+
+targets = [
+    ("arabe_2025_JORADP_02_D002", "2"),
+    ("arabe_2025_JORADP_01_D006", None),
+    ("arabe_2025_JORADP_01_D010", "2")
+]
+
+for doc_id, article in targets:
+    print("\n", "=" * 75)
+    print("DOCUMENT:", doc_id, "| ARTICLE:", article)
+
+    rows = [
+        c for c in chunks_v41
+        if c["document_id"] == doc_id
+        and c["article_number"] == article
+    ]
+
+    for c in rows:
+        print({
+            "part": f'{c["part_index"]}/{c["parts_count"]}',
+            "pages": c["source_pages"],
+            "verified": c["page_verified"],
+            "length": c["char_count"],
+            "start": c["chunk_text"][:160],
+            "end": c["chunk_text"][-160:]
+        })
+
+print("\nV4.1 REPORT")
+print(json.dumps(report_v41, ensure_ascii=False, indent=2))
+
+
+
+================================================================================
+CELL INDEX: 55
+================================================================================
+
+# Inspect source paragraphs around the table in D002
+
+doc_id = "arabe_2025_JORADP_02_D002"
+
+doc = next(
+    d for d in documents
+    if d["document_id"] == doc_id
+)
+
+print("DOCUMENT:", doc["title"])
+print("PAGES:", doc["start_page"], doc["end_page"])
+
+for p in pages_by_pdf.get(doc["pdf_id"], []):
+
+    if p["page"] not in range(7, 10):
+        continue
+
+    print("\n" + "=" * 70)
+    print("PAGE:", p["page"], "| TYPE:", p.get("page_type"))
+    print("=" * 70)
+
+    for i, line in enumerate((p.get("cleaned_text") or "").split("\n")):
+        line = line.strip()
+
+        if line:
+            print(f"[{i}] {line[:500]}")
+
+
+
+================================================================================
+CELL INDEX: 56
+================================================================================
+
+from collections import Counter, defaultdict
+
+page_types = Counter()
+page_types_by_language = Counter()
+special_pages = []
+
+for p in pages:
+    page_type = p.get("page_type", "UNKNOWN")
+    language = p.get("language", "UNKNOWN")
+
+    page_types[page_type] += 1
+    page_types_by_language[(language, page_type)] += 1
+
+    if page_type in {"TABLE", "ANNEX"}:
+        special_pages.append({
+            "pdf_id": p["pdf_id"],
+            "page": p["page"],
+            "language": language,
+            "page_type": page_type,
+            "text_length": len(p.get("cleaned_text") or ""),
+            "preview": (p.get("cleaned_text") or "")[:250]
+        })
+
+print("PAGE TYPES:")
+print(page_types)
+
+print("\nPAGE TYPES BY LANGUAGE:")
+print(page_types_by_language)
+
+print("\nSPECIAL PAGES:", len(special_pages))
+
+for item in special_pages[:30]:
+    print(item)
+
+
+
+================================================================================
+CELL INDEX: 57
+================================================================================
+
+import re
+from collections import defaultdict
+
+docs_by_pdf = defaultdict(list)
+for d in documents:
+    docs_by_pdf[d["pdf_id"]].append(d)
+
+for pdf_id in docs_by_pdf:
+    docs_by_pdf[pdf_id].sort(key=lambda x: x.get("start_page", 0))
+
+special_by_pdf = defaultdict(list)
+for p in pages:
+    if p.get("page_type") in {"TABLE", "ANNEX"}:
+        special_by_pdf[p["pdf_id"]].append(p)
+
+def normalize_ar(text):
+    text = str(text or "").lower()
+    text = re.sub(r"[ـًٌٍَُِّّْ]", "", text)
+    text = re.sub(r"[^\w\s]", " ", text)
+    return " ".join(text.split())
+
+for pdf_id, special in special_by_pdf.items():
+    print("\n" + "=" * 90)
+    print("PDF:", pdf_id)
+    print("=" * 90)
+
+    for p in sorted(special, key=lambda x: x["page"]):
+        page_no = p["page"]
+        page_text = p.get("cleaned_text") or ""
+
+        candidates = [
+            d for d in docs_by_pdf.get(pdf_id, [])
+            if d.get("start_page", 0) <= page_no <= d.get("end_page", 0)
+            or abs(d.get("end_page", 0) - page_no) <= 1
+            or abs(d.get("start_page", 0) - page_no) <= 1
+        ]
+
+        print(
+            f"\nPAGE {page_no} | {p['page_type']} "
+            f"| candidates={len(candidates)}"
+        )
+        print("PAGE:", page_text[:220].replace("\n", " "))
+
+        for d in candidates[:5]:
+            print(
+                "  DOC:",
+                d.get("document_id"),
+                "|",
+                d.get("number"),
+                "|",
+                d.get("title", "")[:180],
+                "| range:",
+                d.get("start_page"),
+                "-",
+                d.get("end_page")
+            )
+

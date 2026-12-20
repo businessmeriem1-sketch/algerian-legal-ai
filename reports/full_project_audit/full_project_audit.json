@@ -1,0 +1,813 @@
+{
+  "project": "Algerian Legal AI",
+  "generated_at": "2026-12-20T20:10:40+01:00",
+  "root": "/Users/sa/projects/algerian_legal_ai",
+  "mode": "READ_ONLY",
+  "important_limitations": [
+    "This audit inspects files and lightweight structural consistency only; it does not execute the RAG or UI.",
+    "A file's presence is not proof that its code works.",
+    "Archive audit is read from its existing report; PDFs are not re-opened.",
+    "No OCR, extraction, chunking, embedding, indexing, model download, or artifact overwrite is performed.",
+    "Folder year is not treated as verified legal publication year."
+  ],
+  "summary": {
+    "stages": 16,
+    "status_counts": {
+      "PASS": 6,
+      "MISSING": 9,
+      "PARTIAL": 1
+    }
+  },
+  "manifest": {
+    "path": "joradp_manifest.csv",
+    "rows": 10241,
+    "languages_by_path": {
+      "arabe": 5034,
+      "francais": 5207
+    },
+    "folder_year_min": "1962",
+    "folder_year_max": "2025"
+  },
+  "dataset_counts": {
+    "raw_extraction": {
+      "path": "extracted_text/batch_50_v1.jsonl",
+      "rows": 1501,
+      "parse_errors": 0,
+      "sample_keys": [
+        "char_count",
+        "file",
+        "needs_ocr",
+        "original_text",
+        "page",
+        "source",
+        "text"
+      ]
+    },
+    "cleaned_pages": {
+      "path": "cleaned_text/pages_cleaned_v3.jsonl",
+      "rows": 1501,
+      "parse_errors": 0,
+      "sample_keys": [
+        "cleaned_text",
+        "cleaning_version",
+        "footer_lines_removed",
+        "header_lines_removed",
+        "issue",
+        "language",
+        "page",
+        "page_type",
+        "pdf_id",
+        "prev_page_type_v3",
+        "quality",
+        "rag_status",
+        "raw_text",
+        "year"
+      ]
+    },
+    "documents_v3": {
+      "path": null,
+      "rows": 0,
+      "parse_errors": 0,
+      "sample_keys": []
+    },
+    "chunks_v3": {
+      "path": null,
+      "rows": 0,
+      "parse_errors": 0,
+      "sample_keys": []
+    },
+    "legal_references_v3": {
+      "path": null,
+      "rows": 0,
+      "parse_errors": 0,
+      "sample_keys": []
+    },
+    "alignment_ar_fr_v3": {
+      "path": null,
+      "rows": 0,
+      "parse_errors": 0,
+      "sample_keys": []
+    },
+    "chunks_v4_1": {
+      "path": "artifacts_mvp/chunking_v4_1/legal_chunks_v4_1.jsonl",
+      "rows": 5315,
+      "parse_errors": 0,
+      "sample_keys": [
+        "article_number",
+        "char_count",
+        "chunk_id",
+        "chunk_text",
+        "chunking_version",
+        "document_id",
+        "document_number",
+        "document_title",
+        "document_type",
+        "end_page",
+        "language",
+        "page_verified",
+        "part_index",
+        "parts_count",
+        "pdf_id",
+        "source_pages",
+        "start_page",
+        "unit_type",
+        "validation_status"
+      ]
+    }
+  },
+  "structural_checks": {
+    "chunks41_duplicate_ids": 0,
+    "chunks41_missing_text": 0,
+    "chunks41_missing_source_pages": 0,
+    "chunks41_missing_page_verified": 0,
+    "chunks41_languages": {
+      "AR": 3054,
+      "FR": 2261
+    },
+    "chunks41_unit_types": {
+      "PREAMBLE": 468,
+      "ARTICLE": 3984,
+      "BODY": 863
+    },
+    "chunks41_table_units": 0,
+    "chunks41_annex_units": 0,
+    "chunks41_missing_table_link_status": 5315,
+    "chunks41_missing_source_page_type": 5315
+  },
+  "raw_clean_comparison": {
+    "raw_rows": 1501,
+    "clean_rows": 1501,
+    "method": "available-key intersection",
+    "raw_identity_key": "file",
+    "clean_identity_key": "pdf_id",
+    "raw_unique_ids": 44,
+    "clean_unique_ids": 50
+  },
+  "embedding_artifact": {
+    "path": "artifacts_mvp/retrieval_v1/dense_embeddings_v1.npz",
+    "arrays": {
+      "embeddings": {
+        "shape": [
+          5091,
+          384
+        ],
+        "dtype": "float32",
+        "finite": true
+      }
+    },
+    "note": "Embedding file inspected only; alignment to chunk IDs requires matching metadata."
+  },
+  "stages": [
+    {
+      "stage": "Archive manifest",
+      "status": "PASS",
+      "summary": "10241 manifest records",
+      "evidence": [
+        "joradp_manifest.csv"
+      ],
+      "issues": []
+    },
+    {
+      "stage": "Archive audit",
+      "status": "MISSING",
+      "summary": "Full archive audit report not found",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "stage": "Raw Extraction",
+      "status": "PASS",
+      "summary": "1501 readable records",
+      "evidence": [
+        "extracted_text/batch_50_v1.jsonl"
+      ],
+      "issues": []
+    },
+    {
+      "stage": "Cleaned Pages",
+      "status": "PASS",
+      "summary": "1501 readable records",
+      "evidence": [
+        "cleaned_text/pages_cleaned_v3.jsonl"
+      ],
+      "issues": []
+    },
+    {
+      "stage": "Documents V3",
+      "status": "MISSING",
+      "summary": "Expected JSONL file not found",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "stage": "Chunks V3",
+      "status": "MISSING",
+      "summary": "Expected JSONL file not found",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "stage": "Legal References V3",
+      "status": "MISSING",
+      "summary": "Expected JSONL file not found",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "stage": "Alignment Ar Fr V3",
+      "status": "MISSING",
+      "summary": "Expected JSONL file not found",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "stage": "Chunks V4 1",
+      "status": "PASS",
+      "summary": "5315 readable records",
+      "evidence": [
+        "artifacts_mvp/chunking_v4_1/legal_chunks_v4_1.jsonl"
+      ],
+      "issues": []
+    },
+    {
+      "stage": "Legal-aware chunking extensions",
+      "status": "PARTIAL",
+      "summary": "5315 V4.1 chunks; TABLE=0, ANNEX=0",
+      "evidence": [
+        "artifacts_mvp/chunking_v4_1/legal_chunks_v4_1.jsonl"
+      ],
+      "issues": [
+        "Missing fields: source_page_type, table_link_status"
+      ]
+    },
+    {
+      "stage": "Embeddings",
+      "status": "PASS",
+      "summary": "Embedding artifact inspected",
+      "evidence": [
+        "artifacts_mvp/retrieval_v1/dense_embeddings_v1.npz"
+      ],
+      "issues": []
+    },
+    {
+      "stage": "Retrieval",
+      "status": "PASS",
+      "summary": "5 matching retrieval-related files (presence only)",
+      "evidence": [
+        "processed_documents/embeddings_metadata_JORADP_01_v1.jsonl",
+        "processed_documents/embeddings_JORADP_01_v1.npz",
+        "artifacts_final/legacy_code/retrieval_cells_32_36_41_43_44.py",
+        "artifacts_mvp/retrieval_v1/dense_embeddings_v1.npz",
+        "artifacts_mvp/retrieval_v1/chunks_metadata_v1.jsonl"
+      ],
+      "issues": []
+    },
+    {
+      "stage": "RAG generation and citations",
+      "status": "MISSING",
+      "summary": "0 matching RAG/citation-related files (presence only)",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "stage": "User interface",
+      "status": "MISSING",
+      "summary": "0 matching UI-related files (presence only)",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "stage": "Tests",
+      "status": "MISSING",
+      "summary": "0 test-related files (presence only)",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "stage": "Evaluation",
+      "status": "MISSING",
+      "summary": "0 evaluation-related files (presence only)",
+      "evidence": [],
+      "issues": []
+    }
+  ],
+  "inventory_count": 129,
+  "inventory": [
+    {
+      "path": "inspect_chunking.py",
+      "bytes": 1065
+    },
+    {
+      "path": ".DS_Store",
+      "bytes": 8196
+    },
+    {
+      "path": "config.py",
+      "bytes": 2524
+    },
+    {
+      "path": "joradp_manifest.csv",
+      "bytes": 1852168
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 354
+    },
+    {
+      "path": "pipeline/registry.py",
+      "bytes": 7650
+    },
+    {
+      "path": "pipeline/repair_arabic_v3_1.py",
+      "bytes": 4681
+    },
+    {
+      "path": "pipeline/README.md",
+      "bytes": 420
+    },
+    {
+      "path": "pipeline/segment_v3.py",
+      "bytes": 8756
+    },
+    {
+      "path": "pipeline/clean_v3.py",
+      "bytes": 12948
+    },
+    {
+      "path": "extracted_text/all_pages_v1.jsonl",
+      "bytes": 7055893
+    },
+    {
+      "path": "extracted_text/pages.jsonl",
+      "bytes": 13669260
+    },
+    {
+      "path": "extracted_text/french_pages_v1.jsonl",
+      "bytes": 2167046
+    },
+    {
+      "path": "extracted_text/test_extraction_v1.jsonl",
+      "bytes": 518655
+    },
+    {
+      "path": "extracted_text/arabic_pages_v1.jsonl",
+      "bytes": 4888847
+    },
+    {
+      "path": "extracted_text/batch_50_v1.jsonl",
+      "bytes": 17550418
+    },
+    {
+      "path": "cleaned_text/pages_cleaned_v2.jsonl",
+      "bytes": 20604503
+    },
+    {
+      "path": "cleaned_text/cleaned_pages.jsonl",
+      "bytes": 36307556
+    },
+    {
+      "path": "cleaned_text/pages_cleaned_v3.jsonl",
+      "bytes": 14845244
+    },
+    {
+      "path": "cleaned_text/pages_cleaned_v1.jsonl",
+      "bytes": 20601574
+    },
+    {
+      "path": "analysis/compare_extractions.py",
+      "bytes": 2514
+    },
+    {
+      "path": "analysis/profile_pages.json",
+      "bytes": 10522
+    },
+    {
+      "path": "analysis/clean_v3_stats.json",
+      "bytes": 1309
+    },
+    {
+      "path": "analysis/profile_manifest_and_downstream.py",
+      "bytes": 2526
+    },
+    {
+      "path": "analysis/clean_v3_run.log",
+      "bytes": 5694
+    },
+    {
+      "path": "analysis/manifest_downstream.json",
+      "bytes": 10713
+    },
+    {
+      "path": "analysis/arabic_page_scores.json",
+      "bytes": 231086
+    },
+    {
+      "path": "analysis/profile_pages.py",
+      "bytes": 6039
+    },
+    {
+      "path": "analysis/segment_v3_run.log",
+      "bytes": 631
+    },
+    {
+      "path": "analysis/segment_v3_stats.json",
+      "bytes": 2193
+    },
+    {
+      "path": "analysis/profile_arabic_quality.py",
+      "bytes": 3028
+    },
+    {
+      "path": "__pycache__/config.cpython-313.pyc",
+      "bytes": 2380
+    },
+    {
+      "path": "quality_reports/extraction_report.json",
+      "bytes": 140
+    },
+    {
+      "path": "quality_reports/document_groups_page03.jsonl",
+      "bytes": 4627
+    },
+    {
+      "path": "quality_reports/all_pages_classified_v1.jsonl",
+      "bytes": 7091917
+    },
+    {
+      "path": "quality_reports/page_classification.jsonl",
+      "bytes": 13704784
+    },
+    {
+      "path": "quality_reports/data_audit_v2.md",
+      "bytes": 1360
+    },
+    {
+      "path": "quality_reports/data_audit_v1.json",
+      "bytes": 70833
+    },
+    {
+      "path": "quality_reports/page_classification_v3.jsonl",
+      "bytes": 13751639
+    },
+    {
+      "path": "quality_reports/arabic_layout_test_page03.jsonl",
+      "bytes": 13737
+    },
+    {
+      "path": "quality_reports/arabic_layout_test_page04.jsonl",
+      "bytes": 15918
+    },
+    {
+      "path": "quality_reports/project_audit_local_v2.md",
+      "bytes": 13387
+    },
+    {
+      "path": "quality_reports/page_classification_v2.jsonl",
+      "bytes": 13709870
+    },
+    {
+      "path": "quality_reports/all_pages_classified_v2.jsonl",
+      "bytes": 7093159
+    },
+    {
+      "path": "quality_reports/project_audit_local_v1.md",
+      "bytes": 165
+    },
+    {
+      "path": "quality_reports/audit_v3_report.md",
+      "bytes": 8861
+    },
+    {
+      "path": "quality_reports/data_audit_v2.json",
+      "bytes": 38951
+    },
+    {
+      "path": "quality_reports/data_audit_v1.md",
+      "bytes": 16004
+    },
+    {
+      "path": "quality_reports/document_link_candidates.jsonl",
+      "bytes": 32421
+    },
+    {
+      "path": "reports_mvp/mvp_notebook_status.json",
+      "bytes": 2316
+    },
+    {
+      "path": "logs/github_pdf_inventory.jsonl",
+      "bytes": 2318366
+    },
+    {
+      "path": "ocr_pipeline_test/ocr_quality_report.csv",
+      "bytes": 383
+    },
+    {
+      "path": "ocr_pipeline_test/psm_comparison.csv",
+      "bytes": 155
+    },
+    {
+      "path": "ocr_pipeline_test/ocr_pipeline_test_summary.csv",
+      "bytes": 413
+    },
+    {
+      "path": "ocr_pipeline_test/ocr_pipeline_test.jsonl",
+      "bytes": 17063
+    },
+    {
+      "path": "ocr_pipeline_test/psm_comparison.jsonl",
+      "bytes": 16674
+    },
+    {
+      "path": "scripts/full_project_audit.py",
+      "bytes": 16345
+    },
+    {
+      "path": "processed_documents/legal_graph_v1.graphml",
+      "bytes": 7688
+    },
+    {
+      "path": "processed_documents/document_candidates_v2.jsonl",
+      "bytes": 0
+    },
+    {
+      "path": "processed_documents/document_extraction_test_25_95_clean.jsonl",
+      "bytes": 10388
+    },
+    {
+      "path": "processed_documents/documents_v3.jsonl",
+      "bytes": 5675689
+    },
+    {
+      "path": "processed_documents/document_candidates_v1.jsonl",
+      "bytes": 232520
+    },
+    {
+      "path": "processed_documents/document_candidates_v3.jsonl",
+      "bytes": 107908
+    },
+    {
+      "path": "processed_documents/documents_test_all.jsonl",
+      "bytes": 10599
+    },
+    {
+      "path": "processed_documents/embeddings_metadata_JORADP_01_v1.jsonl",
+      "bytes": 18295
+    },
+    {
+      "path": "processed_documents/documents_test_p6.jsonl",
+      "bytes": 4955
+    },
+    {
+      "path": "processed_documents/document_starts_v1.jsonl",
+      "bytes": 31623
+    },
+    {
+      "path": "processed_documents/document_extraction_test_decision_clean.jsonl",
+      "bytes": 5846
+    },
+    {
+      "path": "processed_documents/embeddings_JORADP_01_v1.npz",
+      "bytes": 52857
+    },
+    {
+      "path": "processed_documents/canonical_documents_ar_v2.jsonl",
+      "bytes": 99352
+    },
+    {
+      "path": "processed_documents/extracted_JORADP_01_test_v1.jsonl",
+      "bytes": 108579
+    },
+    {
+      "path": "processed_documents/chunks_JORADP_01_v1.jsonl",
+      "bytes": 72607
+    },
+    {
+      "path": "processed_documents/alignment_ar_fr_v3.jsonl",
+      "bytes": 2024
+    },
+    {
+      "path": "processed_documents/chunks_v3_all.jsonl",
+      "bytes": 8498977
+    },
+    {
+      "path": "processed_documents/extracted_JORADP_01_clean_v2.jsonl",
+      "bytes": 233411
+    },
+    {
+      "path": "processed_documents/document_candidates_v3_split_test.jsonl",
+      "bytes": 177625
+    },
+    {
+      "path": "processed_documents/documents_test.jsonl",
+      "bytes": 5644
+    },
+    {
+      "path": "processed_documents/legal_references_v1.jsonl",
+      "bytes": 4945
+    },
+    {
+      "path": "processed_documents/legal_references_v3.jsonl",
+      "bytes": 550344
+    },
+    {
+      "path": "processed_documents/canonical_documents_ar_v1.jsonl",
+      "bytes": 91687
+    },
+    {
+      "path": "processed_documents/extracted_JORADP_01_clean_v1.jsonl",
+      "bytes": 111928
+    },
+    {
+      "path": "processed_documents/document_extraction_test_25_95.jsonl",
+      "bytes": 10344
+    },
+    {
+      "path": "reports/chunking_source_inspection.txt",
+      "bytes": 60614
+    },
+    {
+      "path": "artifacts_final/legacy_code/rag_cells_20_22.py",
+      "bytes": 2751
+    },
+    {
+      "path": "artifacts_final/legacy_code/chunking_v4_cell50.py",
+      "bytes": 10831
+    },
+    {
+      "path": "artifacts_final/legacy_code/chunking_v4_1_cell53.py",
+      "bytes": 6319
+    },
+    {
+      "path": "artifacts_final/legacy_code/EXTRACTION_INFO.json",
+      "bytes": 176
+    },
+    {
+      "path": "artifacts_final/legacy_code/retrieval_cells_32_36_41_43_44.py",
+      "bytes": 24112
+    },
+    {
+      "path": "artifacts_final/audit/phase1_audit_report.md",
+      "bytes": 12997
+    },
+    {
+      "path": "artifacts_final/registry/version_registry.md",
+      "bytes": 18769
+    },
+    {
+      "path": "artifacts_final/registry/version_registry.json",
+      "bytes": 34328
+    },
+    {
+      "path": "artifacts_final/cleaning/repair_review_sample_100.jsonl",
+      "bytes": 52992
+    },
+    {
+      "path": "artifacts_final/cleaning/repair_pairs.json",
+      "bytes": 5010
+    },
+    {
+      "path": "artifacts_final/cleaning/repair_report.json",
+      "bytes": 2743
+    },
+    {
+      "path": "artifacts_final/cleaning/pages_cleaned_v3_1.jsonl",
+      "bytes": 14910222
+    },
+    {
+      "path": "artifacts_final/cleaning/documents_v3_1.jsonl",
+      "bytes": 5704219
+    },
+    {
+      "path": "artifacts_final/backups/phase2_2026-12-20/mvp_notebook_status.json",
+      "bytes": 2316
+    },
+    {
+      "path": "artifacts_final/backups/phase2_2026-12-20/chunking_v4_1_report.json",
+      "bytes": 437
+    },
+    {
+      "path": "artifacts_final/backups/phase2_2026-12-20/README.md",
+      "bytes": 420
+    },
+    {
+      "path": "artifacts_final/backups/phase2_2026-12-20/phase1_audit_report.md",
+      "bytes": 12997
+    },
+    {
+      "path": "artifacts_final/backups/phase2_2026-12-20/segment_v3.py",
+      "bytes": 8756
+    },
+    {
+      "path": "artifacts_final/backups/phase2_2026-12-20/Algerian_Legal_AI_MVP_Pipeline_1623.ipynb",
+      "bytes": 645495
+    },
+    {
+      "path": "artifacts_final/backups/phase2_2026-12-20/chunking_v4_report.json",
+      "bytes": 444
+    },
+    {
+      "path": "artifacts_final/backups/phase2_2026-12-20/audit_v3_report.md",
+      "bytes": 8861
+    },
+    {
+      "path": "artifacts_final/backups/phase2_2026-12-20/clean_v3.py",
+      "bytes": 12948
+    },
+    {
+      "path": "artifacts_final/backups/phase2_2026-12-20/Algerian_Legal_AI_Pipeline_clean_1433.ipynb",
+      "bytes": 51078
+    },
+    {
+      "path": "pipeline_runs/document_detection_v2/boundary_signals_pages_10_20.jsonl",
+      "bytes": 2651
+    },
+    {
+      "path": "pipeline_runs/document_detection_v2/boundary_review_report_v1.jsonl",
+      "bytes": 50426
+    },
+    {
+      "path": "pipeline_runs/document_detection_v2/joradp_01_pages_10_20_snapshot.jsonl",
+      "bytes": 62766
+    },
+    {
+      "path": "pipeline_runs/document_detection_v2/boundary_candidates_v1.jsonl",
+      "bytes": 232424
+    },
+    {
+      "path": "logs/download_test/JORADP_001.pdf",
+      "bytes": 669528
+    },
+    {
+      "path": "logs/download_test/francais_2025_JORADP_01.pdf",
+      "bytes": 249454
+    },
+    {
+      "path": "logs/download_test/arabe_1964_JORADP_01.pdf_ara.png",
+      "bytes": 461037
+    },
+    {
+      "path": "logs/download_test/francais_1964_JORADP_001.pdf",
+      "bytes": 669528
+    },
+    {
+      "path": "logs/download_test/arabe_1964_JORADP_01.pdf",
+      "bytes": 594761
+    },
+    {
+      "path": "logs/download_test/arabic_page_04.png",
+      "bytes": 623497
+    },
+    {
+      "path": "logs/download_test/arabic_preprocessed.png",
+      "bytes": 696513
+    },
+    {
+      "path": "logs/download_test/arabic_page_03.png",
+      "bytes": 507283
+    },
+    {
+      "path": "logs/download_test/arabe_2025_JORADP_01.pdf",
+      "bytes": 369833
+    },
+    {
+      "path": "logs/download_test/arabic_page_04_annotated.png",
+      "bytes": 775433
+    },
+    {
+      "path": "logs/download_test/arabic_test_300dpi.png",
+      "bytes": 696513
+    },
+    {
+      "path": "logs/download_test/JORADP_01.pdf",
+      "bytes": 249454
+    },
+    {
+      "path": "logs/download_test/francais_1964_JORADP_001.pdf_fra.png",
+      "bytes": 438270
+    },
+    {
+      "path": "artifacts_mvp/retrieval_v1/dense_embeddings_v1.npz",
+      "bytes": 7209636
+    },
+    {
+      "path": "artifacts_mvp/retrieval_v1/chunks_metadata_v1.jsonl",
+      "bytes": 9005227
+    },
+    {
+      "path": "artifacts_mvp/chunking_v4/legal_chunks_v4.jsonl",
+      "bytes": 8971949
+    },
+    {
+      "path": "artifacts_mvp/chunking_v4/chunking_v4_report.json",
+      "bytes": 444
+    },
+    {
+      "path": "artifacts_mvp/chunking_v4_1/chunking_v4_1_report.json",
+      "bytes": 437
+    },
+    {
+      "path": "artifacts_mvp/chunking_v4_1/legal_chunks_v4_1.jsonl",
+      "bytes": 9070052
+    }
+  ]
+}

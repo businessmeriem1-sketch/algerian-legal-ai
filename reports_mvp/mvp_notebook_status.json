@@ -1,0 +1,62 @@
+{
+  "created_at": "2026-12-20T15:38:43",
+  "project_dir": "/Users/sa/projects/algerian_legal_ai",
+  "manifest_exists": true,
+  "inventory_file_count": 88,
+  "discovered": {
+    "manifest": [
+      "joradp_manifest.csv"
+    ],
+    "ocr_pages": [
+      "cleaned_text/cleaned_pages.jsonl",
+      "extracted_text/pages.jsonl",
+      "processed_documents/extracted_JORADP_01_clean_v1.jsonl",
+      "processed_documents/extracted_JORADP_01_clean_v2.jsonl",
+      "processed_documents/extracted_JORADP_01_test_v1.jsonl"
+    ],
+    "cleaned": [
+      "cleaned_text/cleaned_pages.jsonl",
+      "cleaned_text/pages_cleaned_v1.jsonl",
+      "cleaned_text/pages_cleaned_v2.jsonl",
+      "cleaned_text/pages_cleaned_v3.jsonl"
+    ],
+    "chunks": [
+      "processed_documents/chunks_JORADP_01_v1.jsonl",
+      "processed_documents/chunks_v3_all.jsonl"
+    ],
+    "embeddings": [
+      "processed_documents/embeddings_JORADP_01_v1.npz",
+      "processed_documents/embeddings_metadata_JORADP_01_v1.jsonl"
+    ],
+    "legal_graph": [
+      "processed_documents/legal_graph_v1.graphml"
+    ],
+    "quality": [
+      "analysis/profile_arabic_quality.py",
+      "ocr_pipeline_test/ocr_quality_report.csv",
+      "quality_reports/all_pages_classified_v1.jsonl",
+      "quality_reports/all_pages_classified_v2.jsonl",
+      "quality_reports/arabic_layout_test_page03.jsonl",
+      "quality_reports/arabic_layout_test_page04.jsonl",
+      "quality_reports/data_audit_v1.json",
+      "quality_reports/data_audit_v1.md",
+      "quality_reports/data_audit_v2.json",
+      "quality_reports/data_audit_v2.md",
+      "quality_reports/document_groups_page03.jsonl",
+      "quality_reports/document_link_candidates.jsonl",
+      "quality_reports/extraction_report.json",
+      "quality_reports/page_classification.jsonl",
+      "quality_reports/page_classification_v2.jsonl",
+      "quality_reports/page_classification_v3.jsonl",
+      "quality_reports/project_audit_local_v1.md",
+      "quality_reports/project_audit_local_v2.md"
+    ],
+    "canonical_docs": [
+      "processed_documents/canonical_documents_ar_v1.jsonl",
+      "processed_documents/canonical_documents_ar_v2.jsonl"
+    ]
+  },
+  "pages_loaded": 0,
+  "chunks_loaded": 0,
+  "ocr_policy": "provisional; reprocess affected pages later and rebuild dependent chunks/embeddings/index"
+}
