@@ -35,8 +35,8 @@ def tokenize(text, lang):
             toks.append(w)
     return toks
 TYPE_PATTERNS = [   # explicit phrases only; generic words never trigger a filter
- (re.compile(r'مرسوم\s+تنفيذي|décret\s+ex[ée]cutif', re.I), {'executive_decree', 'executive_decrees'}),
- (re.compile(r'مرسوم\s+رئاسي|décret\s+pr[ée]sidentiel', re.I), {'presidential_decree', 'presidential_decrees'}),
+ (re.compile(r'(?:ال)?مرسوم\s+(?:ال)?تنفيذي|décret\s+ex[ée]cutif', re.I), {'executive_decree', 'executive_decrees'}),
+ (re.compile(r'(?:ال)?مرسوم\s+(?:ال)?رئاسي|décret\s+pr[ée]sidentiel', re.I), {'presidential_decree', 'presidential_decrees'}),
  (re.compile(r'قرار\s+وزاري\s+مشترك|arrêté\s+interminist[ée]riel', re.I), {'joint_ministerial_order'}),
  (re.compile(r'قانون\s+عضوي|loi\s+organique', re.I), {'organic_law'}),
 ]
