@@ -1,0 +1,192 @@
+{
+ "file": "/Users/sa/projects/algerian_legal_ai/artifacts_final/chunking/legal_chunks_final_v1.jsonl",
+ "chunks": 5385,
+ "checks": {
+  "required_fields_present": {
+   "pass": true,
+   "detail": "every chunk has all 18 required keys (values may be null where not applicable)"
+  },
+  "unique_chunk_ids": {
+   "pass": true,
+   "detail": ""
+  },
+  "no_orphan_documents": {
+   "pass": true,
+   "detail": ""
+  },
+  "every_document_has_chunk": {
+   "pass": true,
+   "detail": "1173/1173"
+  },
+  "max_chars<=1800": {
+   "pass": true,
+   "detail": "max=1800"
+  },
+  "language_matches_document": {
+   "pass": true,
+   "detail": ""
+  },
+  "all_chunks_page_verified": {
+   "pass": true,
+   "detail": ""
+  },
+  "pages_within_document_range": {
+   "pass": true,
+   "detail": ""
+  },
+  "TABLE_chunks_only_on_TABLE_pages": {
+   "pass": true,
+   "detail": "183 table chunks"
+  },
+  "non_table_chunks_never_on_TABLE_pages": {
+   "pass": true,
+   "detail": "5202 non-table chunks"
+  },
+  "no_chunk_mixes_table_and_text": {
+   "pass": true,
+   "detail": ""
+  },
+  "table_link_status_values_valid": {
+   "pass": true,
+   "detail": ""
+  },
+  "non_table_chunks_not_applicable_link": {
+   "pass": true,
+   "detail": ""
+  },
+  "text_completeness_all_documents": {
+   "pass": true,
+   "detail": "0 documents differ: []"
+  },
+  "no_duplicate_chunks_in_document": {
+   "pass": true,
+   "detail": "0"
+  },
+  "part_numbers_valid": {
+   "pass": true,
+   "detail": "[]"
+  }
+ },
+ "failed_checks": [],
+ "diagnostics": {
+  "detached_ta_in_AR_chunks": 0,
+  "AR_chunks_containing_\"الماد ة\"": 0,
+  "tiny_chunks_lt60": 22,
+  "article_chunks_without_heading_at_start_part1": 0,
+  "chunk_starts_with_lowercase_continuation_FR_part>1": 10,
+  "unit_types": {
+   "PREAMBLE": 467,
+   "ARTICLE": 3852,
+   "TABLE": 183,
+   "BODY": 883
+  },
+  "split_units(part_total>1)_chunks": 957,
+  "documents_with_article_number_jumps(possible missed headings)": 82,
+  "jump_examples": [
+   "arabe_2025_JORADP_01_D009",
+   "arabe_2025_JORADP_09_D001",
+   "arabe_2025_JORADP_10_D001",
+   "arabe_2025_JORADP_10_D002",
+   "arabe_2025_JORADP_10_D003"
+  ],
+  "documents_with_article_1_restart(likely merged decrees, under-segmentation)": 42,
+  "restart_examples": [
+   "arabe_2025_JORADP_08_D001",
+   "arabe_2025_JORADP_09_D001",
+   "arabe_2025_JORADP_10_D005",
+   "arabe_2025_JORADP_14_D019",
+   "arabe_2025_JORADP_16_D002",
+   "arabe_2025_JORADP_16_D022",
+   "arabe_2025_JORADP_16_D027",
+   "arabe_2025_JORADP_18_D002"
+  ],
+  "D002": [
+   {
+    "id": "F1_C001",
+    "unit": "PREAMBLE",
+    "art": null,
+    "pages": [
+     7
+    ],
+    "page_type": "LEGAL_TEXT",
+    "link": "not_applicable",
+    "len": 392,
+    "head": "إن رئيس الجمهورية،\n– بناء على تقرير وزير المالية،\n"
+   },
+   {
+    "id": "F1_C002",
+    "unit": "ARTICLE",
+    "art": "الأولى",
+    "pages": [
+     7
+    ],
+    "page_type": "LEGAL_TEXT",
+    "link": "not_applicable",
+    "len": 462,
+    "head": "المادة الأولى : توزع رخص الالتزام المقدر مبلغها با"
+   },
+   {
+    "id": "F1_C003",
+    "unit": "ARTICLE",
+    "art": "2",
+    "pages": [
+     7
+    ],
+    "page_type": "LEGAL_TEXT",
+    "link": "not_applicable",
+    "len": 288,
+    "head": "المادة 2 : يكلف وزير المالية ووزير الدولة، وزير ال"
+   },
+   {
+    "id": "F1_C004",
+    "unit": "TABLE",
+    "art": null,
+    "pages": [
+     8
+    ],
+    "page_type": "TABLE",
+    "link": "linked_title_match",
+    "len": 1618,
+    "head": "توزيع رخص الالتزام واعتمادات الدفع المفتوحة بعنوان"
+   }
+  ],
+  "known_table_candidates": {
+   "arabe/2025/JORADP_01:5": [
+    [
+     "DP_01_D001",
+     "TABLE",
+     "linked_article_reference"
+    ]
+   ],
+   "arabe/2025/JORADP_02:14": [
+    [
+     "DP_02_D005",
+     "TABLE",
+     "linked_title_match"
+    ]
+   ],
+   "arabe/2025/JORADP_02:16": [
+    [
+     "DP_02_D006",
+     "TABLE",
+     "linked_title_match"
+    ]
+   ],
+   "arabe/2025/JORADP_02:18": [
+    [
+     "DP_02_D007",
+     "TABLE",
+     "linked_title_match"
+    ]
+   ],
+   "arabe/2025/JORADP_02:8": [
+    [
+     "DP_02_D002",
+     "TABLE",
+     "linked_title_match"
+    ]
+   ]
+  }
+ },
+ "status": "AUTOMATIC DIAGNOSTICS ONLY — no manual review"
+}

@@ -1,10 +1,10 @@
-# Initial environment notes
-# Core pipeline scripts currently rely mainly on Python standard library.
-# Experimental notebooks use additional packages.
-numpy
-pandas
-scikit-learn
-sentence-transformers
-transformers
-torch
-streamlit
+# Pinned from the validated environment (Python 3.13.5, CPU only). faiss / rank_bm25 / chromadb are NOT required.
+numpy==2.3.4
+pandas==2.3.3
+requests==2.32.4
+scikit-learn==1.7.1
+scipy==1.16.0
+sentence-transformers==6.3.0
+streamlit==1.68.0
+torch==2.6.0
+transformers==5.15.1

@@ -1,0 +1,46 @@
+{
+ "pages": {
+  "reviewed": 0,
+  "total": 100,
+  "status": "NOT REVIEWED"
+ },
+ "documents": {
+  "total": 100,
+  "HUMAN_boundary_correct(Y/N)": {
+   "reviewed": 0,
+   "yes_rate": "NOT REVIEWED"
+  },
+  "HUMAN_number_correct(Y/N/NA)": {
+   "reviewed": 0,
+   "yes_rate": "NOT REVIEWED"
+  },
+  "HUMAN_type_correct(Y/N)": {
+   "reviewed": 0,
+   "yes_rate": "NOT REVIEWED"
+  },
+  "HUMAN_title_correct(Y/N)": {
+   "reviewed": 0,
+   "yes_rate": "NOT REVIEWED"
+  },
+  "HUMAN_article_boundaries_ok(Y/N/NA)": {
+   "reviewed": 0,
+   "yes_rate": "NOT REVIEWED"
+  },
+  "HUMAN_source_pages_ok(Y/N)": {
+   "reviewed": 0,
+   "yes_rate": "NOT REVIEWED"
+  },
+  "HUMAN_table_separation_ok(Y/N/NA)": {
+   "reviewed": 0,
+   "yes_rate": "NOT REVIEWED"
+  },
+  "HUMAN_text_complete(Y/N)": {
+   "reviewed": 0,
+   "yes_rate": "NOT REVIEWED"
+  },
+  "broken_words": {
+   "reviewed": 0,
+   "mean_per_document": "NOT REVIEWED"
+  }
+ }
+}

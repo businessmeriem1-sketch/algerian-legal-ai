@@ -1,0 +1,1070 @@
+{
+ "version": "eval_set_v1",
+ "type": "SILVER (auto-derived from verifiable corpus evidence; not human-labelled)",
+ "seed": 7,
+ "n": 67,
+ "questions": [
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-102؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_18_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q001"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم الرئاسي رقم 25-93؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_16_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q002"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-225؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_53_D003"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q003"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم الرئاسي رقم 25-179؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_44_D003"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q004"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-170؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_40_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q005"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-191؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_46_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q006"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-89؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_14_D003"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q007"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-187؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_45_D004"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q008"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم الرئاسي رقم 25-177؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_44_D001"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q009"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم الرئاسي رقم 24-433؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_01_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q010"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-90؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_14_D004"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q011"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم الرئاسي رقم 24-432؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_01_D001"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q012"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-136؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_29_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q013"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم الرئاسي رقم 25-156؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_38_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q014"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "AR",
+   "question": "ما موضوع المرسوم الرئاسي رقم 25-92؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_16_D001"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q015"
+  },
+  {
+   "category": "article_lookup",
+   "language": "AR",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 25-124؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_25_D003"
+    ],
+    "chunk_ids": [
+     "arabe_2025_JORADP_25_D003_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q016"
+  },
+  {
+   "category": "article_lookup",
+   "language": "AR",
+   "question": "ماذا تنص المادة 2 من المرسوم التنفيذي رقم 25-95؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_17_D001"
+    ],
+    "chunk_ids": [
+     "arabe_2025_JORADP_17_D001_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q017"
+  },
+  {
+   "category": "article_lookup",
+   "language": "AR",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 25-113؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_24_D003"
+    ],
+    "chunk_ids": [
+     "arabe_2025_JORADP_24_D003_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q018"
+  },
+  {
+   "category": "article_lookup",
+   "language": "AR",
+   "question": "ماذا تنص المادة 2 من المرسوم التنفيذي رقم 25-161؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_38_D008"
+    ],
+    "chunk_ids": [
+     "arabe_2025_JORADP_38_D008_F1_C018"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q019"
+  },
+  {
+   "category": "article_lookup",
+   "language": "AR",
+   "question": "ماذا تنص المادة 2 من المرسوم التنفيذي رقم 25-165؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_43_D003"
+    ],
+    "chunk_ids": [
+     "arabe_2025_JORADP_43_D003_F1_C002"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q020"
+  },
+  {
+   "category": "article_lookup",
+   "language": "AR",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 25-122؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_25_D001"
+    ],
+    "chunk_ids": [
+     "arabe_2025_JORADP_25_D001_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q021"
+  },
+  {
+   "category": "article_lookup",
+   "language": "AR",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 24-434؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_01_D003"
+    ],
+    "chunk_ids": [
+     "arabe_2025_JORADP_01_D003_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q022"
+  },
+  {
+   "category": "article_lookup",
+   "language": "AR",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 25-126؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_25_D005"
+    ],
+    "chunk_ids": [
+     "arabe_2025_JORADP_25_D005_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q023"
+  },
+  {
+   "category": "article_lookup",
+   "language": "AR",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 25-106؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_21_D001"
+    ],
+    "chunk_ids": [
+     "arabe_2025_JORADP_21_D001_F1_C002"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q024"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret présidentiel n° 25-208 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_47_D006"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q025"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-136 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_29_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q026"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-89 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_14_D003"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q027"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-63 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_07_D006"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q028"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-61 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_07_D004"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q029"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-184 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_45_D001"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q030"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-200 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_50_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q031"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-225 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_53_D003"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q032"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-55 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_04_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q033"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-185 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_45_D002"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q034"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-62 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_07_D005"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q035"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-196 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_49_D003"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q036"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-188 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_45_D005"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q037"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-197 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_49_D004"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q038"
+  },
+  {
+   "category": "document_number_lookup",
+   "language": "FR",
+   "question": "Quel est l'objet du décret exécutif n° 25-201 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_51_D001"
+    ]
+   },
+   "evidence": "exact document_number + document_type metadata (unique in language)",
+   "id": "Q039"
+  },
+  {
+   "category": "article_lookup",
+   "language": "FR",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-195 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_49_D002"
+    ],
+    "chunk_ids": [
+     "francais_2025_JORADP_49_D002_F1_C004"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q040"
+  },
+  {
+   "category": "article_lookup",
+   "language": "FR",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-53 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_03_D001"
+    ],
+    "chunk_ids": [
+     "francais_2025_JORADP_03_D001_F1_C004"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q041"
+  },
+  {
+   "category": "article_lookup",
+   "language": "FR",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-90 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_14_D004"
+    ],
+    "chunk_ids": [
+     "francais_2025_JORADP_14_D004_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q042"
+  },
+  {
+   "category": "article_lookup",
+   "language": "FR",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-135 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_28_D001"
+    ],
+    "chunk_ids": [
+     "francais_2025_JORADP_28_D001_F1_C004"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q043"
+  },
+  {
+   "category": "article_lookup",
+   "language": "FR",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-194 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_46_D006"
+    ],
+    "chunk_ids": [
+     "francais_2025_JORADP_46_D006_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q044"
+  },
+  {
+   "category": "article_lookup",
+   "language": "FR",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-155 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_37_D003"
+    ],
+    "chunk_ids": [
+     "francais_2025_JORADP_37_D003_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q045"
+  },
+  {
+   "category": "article_lookup",
+   "language": "FR",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-198 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_49_D005"
+    ],
+    "chunk_ids": [
+     "francais_2025_JORADP_49_D005_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q046"
+  },
+  {
+   "category": "article_lookup",
+   "language": "FR",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-187 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_45_D004"
+    ],
+    "chunk_ids": [
+     "francais_2025_JORADP_45_D004_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q047"
+  },
+  {
+   "category": "article_lookup",
+   "language": "FR",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-189 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_45_D006"
+    ],
+    "chunk_ids": [
+     "francais_2025_JORADP_45_D006_F1_C013"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q048"
+  },
+  {
+   "category": "article_lookup",
+   "language": "FR",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 24-442 ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_14_D001"
+    ],
+    "chunk_ids": [
+     "francais_2025_JORADP_14_D001_F1_C003"
+    ]
+   },
+   "evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "id": "Q049"
+  },
+  {
+   "category": "topical_title_phrase",
+   "language": "AR",
+   "question": "ما هي شروط تحويل الاعتمادات بعنوان ميزانية الدولة؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_01_D001",
+     "arabe_2025_JORADP_01_D002",
+     "arabe_2025_JORADP_01_D003",
+     "arabe_2025_JORADP_01_D004",
+     "arabe_2025_JORADP_01_D005",
+     "arabe_2025_JORADP_09_D001",
+     "arabe_2025_JORADP_25_D001",
+     "arabe_2025_JORADP_25_D002",
+     "arabe_2025_JORADP_25_D003",
+     "arabe_2025_JORADP_25_D004",
+     "arabe_2025_JORADP_25_D005",
+     "arabe_2025_JORADP_26_D001",
+     "arabe_2025_JORADP_26_D002",
+     "arabe_2025_JORADP_26_D003",
+     "arabe_2025_JORADP_26_D004",
+     "arabe_2025_JORADP_26_D005",
+     "arabe_2025_JORADP_26_D006",
+     "arabe_2025_JORADP_26_D007",
+     "arabe_2025_JORADP_32_D001",
+     "arabe_2025_JORADP_33_D002",
+     "arabe_2025_JORADP_35_D002",
+     "arabe_2025_JORADP_36_D001",
+     "arabe_2025_JORADP_36_D002",
+     "arabe_2025_JORADP_38_D001",
+     "arabe_2025_JORADP_38_D002",
+     "arabe_2025_JORADP_44_D005",
+     "arabe_2025_JORADP_44_D006"
+    ]
+   },
+   "evidence": "title contains «تحويل اعتماد» (user-confirmed question)",
+   "n_relevant": 27,
+   "id": "Q050"
+  },
+  {
+   "category": "topical_title_phrase",
+   "language": "AR",
+   "question": "ما هي الأحكام المتعلقة بتوزيع رخص الالتزام واعتمادات الدفع؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_02_D001",
+     "arabe_2025_JORADP_02_D002",
+     "arabe_2025_JORADP_02_D003",
+     "arabe_2025_JORADP_02_D004",
+     "arabe_2025_JORADP_02_D005",
+     "arabe_2025_JORADP_02_D006",
+     "arabe_2025_JORADP_02_D007",
+     "arabe_2025_JORADP_02_D008",
+     "arabe_2025_JORADP_02_D009",
+     "arabe_2025_JORADP_02_D010",
+     "arabe_2025_JORADP_02_D011",
+     "arabe_2025_JORADP_02_D012",
+     "arabe_2025_JORADP_02_D013",
+     "arabe_2025_JORADP_02_D014",
+     "arabe_2025_JORADP_02_D015",
+     "arabe_2025_JORADP_02_D016",
+     "arabe_2025_JORADP_02_D017",
+     "arabe_2025_JORADP_02_D018",
+     "arabe_2025_JORADP_02_D019",
+     "arabe_2025_JORADP_02_D020",
+     "arabe_2025_JORADP_02_D021",
+     "arabe_2025_JORADP_02_D022",
+     "arabe_2025_JORADP_02_D023",
+     "arabe_2025_JORADP_02_D024",
+     "arabe_2025_JORADP_02_D025",
+     "arabe_2025_JORADP_02_D026",
+     "arabe_2025_JORADP_02_D027",
+     "arabe_2025_JORADP_02_D028",
+     "arabe_2025_JORADP_02_D029",
+     "arabe_2025_JORADP_02_D030",
+     "arabe_2025_JORADP_02_D031",
+     "arabe_2025_JORADP_02_D032",
+     "arabe_2025_JORADP_02_D033",
+     "arabe_2025_JORADP_02_D034",
+     "arabe_2025_JORADP_02_D035",
+     "arabe_2025_JORADP_02_D036",
+     "arabe_2025_JORADP_02_D037",
+     "arabe_2025_JORADP_02_D038",
+     "arabe_2025_JORADP_02_D039",
+     "arabe_2025_JORADP_02_D040",
+     "arabe_2025_JORADP_02_D041",
+     "arabe_2025_JORADP_02_D042",
+     "arabe_2025_JORADP_02_D043",
+     "arabe_2025_JORADP_02_D044",
+     "arabe_2025_JORADP_02_D045",
+     "arabe_2025_JORADP_02_D046",
+     "arabe_2025_JORADP_02_D047",
+     "arabe_2025_JORADP_02_D048",
+     "arabe_2025_JORADP_02_D049",
+     "arabe_2025_JORADP_38_D003"
+    ]
+   },
+   "evidence": "title contains «توزيع رخص»",
+   "n_relevant": 50,
+   "id": "Q051"
+  },
+  {
+   "category": "topical_title_phrase",
+   "language": "AR",
+   "question": "كيف يتم تفويض الإمضاء؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_01_D019",
+     "arabe_2025_JORADP_09_D004",
+     "arabe_2025_JORADP_15_D031",
+     "arabe_2025_JORADP_15_D032",
+     "arabe_2025_JORADP_15_D033",
+     "arabe_2025_JORADP_15_D034",
+     "arabe_2025_JORADP_15_D035",
+     "arabe_2025_JORADP_15_D036",
+     "arabe_2025_JORADP_15_D037",
+     "arabe_2025_JORADP_15_D038",
+     "arabe_2025_JORADP_15_D039",
+     "arabe_2025_JORADP_15_D040",
+     "arabe_2025_JORADP_15_D041",
+     "arabe_2025_JORADP_15_D042",
+     "arabe_2025_JORADP_15_D043",
+     "arabe_2025_JORADP_15_D044",
+     "arabe_2025_JORADP_15_D045",
+     "arabe_2025_JORADP_15_D046",
+     "arabe_2025_JORADP_15_D047",
+     "arabe_2025_JORADP_15_D048",
+     "arabe_2025_JORADP_16_D023",
+     "arabe_2025_JORADP_16_D024",
+     "arabe_2025_JORADP_16_D025",
+     "arabe_2025_JORADP_16_D027",
+     "arabe_2025_JORADP_17_D016",
+     "arabe_2025_JORADP_19_D016",
+     "arabe_2025_JORADP_19_D017",
+     "arabe_2025_JORADP_19_D018",
+     "arabe_2025_JORADP_19_D019",
+     "arabe_2025_JORADP_19_D020",
+     "arabe_2025_JORADP_21_D011",
+     "arabe_2025_JORADP_24_D036",
+     "arabe_2025_JORADP_25_D037",
+     "arabe_2025_JORADP_39_D023",
+     "arabe_2025_JORADP_40_D021",
+     "arabe_2025_JORADP_45_D008",
+     "arabe_2025_JORADP_46_D007",
+     "arabe_2025_JORADP_53_D039"
+    ]
+   },
+   "evidence": "title contains «تفويض الإمضاء»",
+   "n_relevant": 38,
+   "id": "Q052"
+  },
+  {
+   "category": "topical_title_phrase",
+   "language": "AR",
+   "question": "ما هي مراسيم التصديق على الاتفاقيات؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_08_D001",
+     "arabe_2025_JORADP_08_D002",
+     "arabe_2025_JORADP_16_D001",
+     "arabe_2025_JORADP_16_D002",
+     "arabe_2025_JORADP_21_D001",
+     "arabe_2025_JORADP_21_D002",
+     "arabe_2025_JORADP_24_D001",
+     "arabe_2025_JORADP_24_D002",
+     "arabe_2025_JORADP_33_D001",
+     "arabe_2025_JORADP_44_D001",
+     "arabe_2025_JORADP_44_D002",
+     "arabe_2025_JORADP_44_D003"
+    ]
+   },
+   "evidence": "title contains «التصديق على»",
+   "n_relevant": 12,
+   "id": "Q053"
+  },
+  {
+   "category": "topical_title_phrase",
+   "language": "AR",
+   "question": "ما هي قرارات تعيين أعضاء مجلس الإدارة؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_01_D017",
+     "arabe_2025_JORADP_01_D018",
+     "arabe_2025_JORADP_01_D020",
+     "arabe_2025_JORADP_01_D027",
+     "arabe_2025_JORADP_01_D028",
+     "arabe_2025_JORADP_08_D014",
+     "arabe_2025_JORADP_08_D015",
+     "arabe_2025_JORADP_08_D016",
+     "arabe_2025_JORADP_08_D018",
+     "arabe_2025_JORADP_08_D020",
+     "arabe_2025_JORADP_09_D006",
+     "arabe_2025_JORADP_14_D016",
+     "arabe_2025_JORADP_14_D017",
+     "arabe_2025_JORADP_15_D052",
+     "arabe_2025_JORADP_15_D054",
+     "arabe_2025_JORADP_16_D030",
+     "arabe_2025_JORADP_19_D014",
+     "arabe_2025_JORADP_20_D011",
+     "arabe_2025_JORADP_21_D005",
+     "arabe_2025_JORADP_22_D002",
+     "arabe_2025_JORADP_24_D030",
+     "arabe_2025_JORADP_24_D032",
+     "arabe_2025_JORADP_24_D033",
+     "arabe_2025_JORADP_25_D036",
+     "arabe_2025_JORADP_26_D021",
+     "arabe_2025_JORADP_26_D022",
+     "arabe_2025_JORADP_26_D023",
+     "arabe_2025_JORADP_26_D024",
+     "arabe_2025_JORADP_26_D025",
+     "arabe_2025_JORADP_26_D026",
+     "arabe_2025_JORADP_26_D027",
+     "arabe_2025_JORADP_26_D028",
+     "arabe_2025_JORADP_26_D029",
+     "arabe_2025_JORADP_29_D001",
+     "arabe_2025_JORADP_29_D022",
+     "arabe_2025_JORADP_33_D022",
+     "arabe_2025_JORADP_33_D023",
+     "arabe_2025_JORADP_33_D024",
+     "arabe_2025_JORADP_33_D025",
+     "arabe_2025_JORADP_34_D013",
+     "arabe_2025_JORADP_35_D030",
+     "arabe_2025_JORADP_36_D028",
+     "arabe_2025_JORADP_37_D014",
+     "arabe_2025_JORADP_37_D015",
+     "arabe_2025_JORADP_39_D022",
+     "arabe_2025_JORADP_40_D023",
+     "arabe_2025_JORADP_43_D009",
+     "arabe_2025_JORADP_53_D038"
+    ]
+   },
+   "evidence": "title contains «تعيين أعضاء»",
+   "n_relevant": 48,
+   "id": "Q054"
+  },
+  {
+   "category": "topical_title_phrase",
+   "language": "FR",
+   "question": "Quelles sont les conditions de transfert de crédits au titre du budget de l'Etat ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_05_D004",
+     "francais_2025_JORADP_07_D001",
+     "francais_2025_JORADP_14_D001",
+     "francais_2025_JORADP_46_D003"
+    ]
+   },
+   "evidence": "title contains transfert/virement de crédits (user-confirmed topic)",
+   "n_relevant": 4,
+   "id": "Q055"
+  },
+  {
+   "category": "topical_title_phrase",
+   "language": "FR",
+   "question": "Quels textes portent délégation de signature ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_45_D008",
+     "francais_2025_JORADP_46_D007",
+     "francais_2025_JORADP_53_D040"
+    ]
+   },
+   "evidence": "title contains «délégation de signature»",
+   "n_relevant": 3,
+   "id": "Q056"
+  },
+  {
+   "category": "topical_title_phrase",
+   "language": "FR",
+   "question": "Quelles sont les nominations de membres du conseil d'administration ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_03_D019",
+     "francais_2025_JORADP_03_D023",
+     "francais_2025_JORADP_07_D002",
+     "francais_2025_JORADP_14_D013",
+     "francais_2025_JORADP_14_D016",
+     "francais_2025_JORADP_37_D017",
+     "francais_2025_JORADP_50_D029",
+     "francais_2025_JORADP_51_D015"
+    ]
+   },
+   "evidence": "title contains «membres du conseil d'administration»",
+   "n_relevant": 8,
+   "id": "Q057"
+  },
+  {
+   "category": "topical_title_phrase",
+   "language": "FR",
+   "question": "Quels textes concernent la distribution des autorisations de programme et des crédits de paiement ?",
+   "expected": {
+    "document_ids": [
+     "francais_2025_JORADP_53_D038"
+    ]
+   },
+   "evidence": "title contains répartition/distribution",
+   "n_relevant": 1,
+   "id": "Q058"
+  },
+  {
+   "category": "topical_text_phrase",
+   "language": "AR",
+   "question": "ما هي الأحكام المتعلقة بالاعتمادات المالية غير المخصصة؟",
+   "expected": {
+    "document_ids": [
+     "arabe_2025_JORADP_01_D001",
+     "arabe_2025_JORADP_01_D002",
+     "arabe_2025_JORADP_01_D003",
+     "arabe_2025_JORADP_01_D004",
+     "arabe_2025_JORADP_01_D005",
+     "arabe_2025_JORADP_02_D013",
+     "arabe_2025_JORADP_09_D001",
+     "arabe_2025_JORADP_25_D002",
+     "arabe_2025_JORADP_25_D003",
+     "arabe_2025_JORADP_25_D004",
+     "arabe_2025_JORADP_25_D005",
+     "arabe_2025_JORADP_26_D001",
+     "arabe_2025_JORADP_26_D002",
+     "arabe_2025_JORADP_26_D003",
+     "arabe_2025_JORADP_26_D004",
+     "arabe_2025_JORADP_26_D005",
+     "arabe_2025_JORADP_26_D006",
+     "arabe_2025_JORADP_26_D007",
+     "arabe_2025_JORADP_32_D001",
+     "arabe_2025_JORADP_33_D002",
+     "arabe_2025_JORADP_35_D002",
+     "arabe_2025_JORADP_36_D001",
+     "arabe_2025_JORADP_36_D002",
+     "arabe_2025_JORADP_38_D002",
+     "arabe_2025_JORADP_44_D005",
+     "arabe_2025_JORADP_44_D006"
+    ]
+   },
+   "evidence": "a chunk contains «غير المخصص/غير الموزع» (string match; semantic relevance NOT verified)",
+   "n_relevant": 26,
+   "id": "Q059"
+  },
+  {
+   "category": "negative_absent_topic",
+   "language": "AR",
+   "question": "ما هي عقوبة السرقة في قانون العقوبات؟",
+   "expected": {
+    "abstain": true
+   },
+   "evidence": "key term «السرقة» occurs in 0 of 5385 chunks",
+   "id": "Q060"
+  },
+  {
+   "category": "negative_absent_topic",
+   "language": "AR",
+   "question": "كيف يتم إجراء الطلاق وما هي شروطه؟",
+   "expected": {
+    "abstain": true
+   },
+   "evidence": "key term «الطلاق» occurs in 0 of 5385 chunks",
+   "id": "Q061"
+  },
+  {
+   "category": "negative_absent_topic",
+   "language": "AR",
+   "question": "كيف تقسم التركة والميراث بين الورثة؟",
+   "expected": {
+    "abstain": true
+   },
+   "evidence": "key term «الميراث» occurs in 0 of 5385 chunks",
+   "id": "Q062"
+  },
+  {
+   "category": "negative_absent_topic",
+   "language": "AR",
+   "question": "من له الحق في حضانة الأطفال بعد الفرقة؟",
+   "expected": {
+    "abstain": true
+   },
+   "evidence": "key term «حضانة» occurs in 0 of 5385 chunks",
+   "id": "Q063"
+  },
+  {
+   "category": "negative_absent_topic",
+   "language": "FR",
+   "question": "Quelle est la peine prévue pour le vol ?",
+   "expected": {
+    "abstain": true
+   },
+   "evidence": "key term «voleur» occurs in 0 of 5385 chunks",
+   "id": "Q064"
+  },
+  {
+   "category": "negative_absent_topic",
+   "language": "FR",
+   "question": "Quelles sont les conditions du divorce ?",
+   "expected": {
+    "abstain": true
+   },
+   "evidence": "key term «divorce» occurs in 0 of 5385 chunks",
+   "id": "Q065"
+  },
+  {
+   "category": "negative_absent_topic",
+   "language": "FR",
+   "question": "Comment est réparti l'héritage entre les héritiers ?",
+   "expected": {
+    "abstain": true
+   },
+   "evidence": "key term «héritage» occurs in 0 of 5385 chunks",
+   "id": "Q066"
+  },
+  {
+   "category": "negative_absent_topic",
+   "language": "FR",
+   "question": "Quel montant de pension alimentaire doit être versé ?",
+   "expected": {
+    "abstain": true
+   },
+   "evidence": "key term «pension alimentaire» occurs in 0 of 5385 chunks",
+   "id": "Q067"
+  }
+ ]
+}

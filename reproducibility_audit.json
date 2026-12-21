@@ -1,0 +1,62 @@
+[
+  {
+    "stage": "Manifest",
+    "status": "PASS",
+    "details": "10241 manifest rows"
+  },
+  {
+    "stage": "Extraction sample",
+    "status": "PASS",
+    "details": "1501 valid JSON records"
+  },
+  {
+    "stage": "Cleaning V3",
+    "status": "PASS",
+    "details": "1501 valid JSON records"
+  },
+  {
+    "stage": "Documents V3.1",
+    "status": "PASS",
+    "details": "1173 valid JSON records"
+  },
+  {
+    "stage": "Segmentation V3",
+    "status": "PASS",
+    "details": "1173 valid JSON records"
+  },
+  {
+    "stage": "Chunks V3",
+    "status": "PASS",
+    "details": "5091 valid JSON records"
+  },
+  {
+    "stage": "Legal references",
+    "status": "PASS",
+    "details": "2577 valid JSON records"
+  },
+  {
+    "stage": "AR-FR alignment",
+    "status": "PASS",
+    "details": "22 valid JSON records"
+  },
+  {
+    "stage": "Chunking V4.1",
+    "status": "PASS",
+    "details": "5315 valid JSON records"
+  },
+  {
+    "stage": "Retrieval metadata",
+    "status": "PASS",
+    "details": "5091 valid JSON records"
+  },
+  {
+    "stage": "Pipeline syntax",
+    "status": "PASS",
+    "details": "4 Python files: syntax valid"
+  },
+  {
+    "stage": "Scripts syntax",
+    "status": "PASS",
+    "details": "1 Python files: syntax valid"
+  }
+]

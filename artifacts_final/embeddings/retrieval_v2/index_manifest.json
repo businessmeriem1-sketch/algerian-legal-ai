@@ -1,0 +1,15 @@
+{
+ "index_version": "retrieval_v2",
+ "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "max_seq_length": 256,
+ "dim": 384,
+ "dtype": "float32",
+ "normalized": true,
+ "n_chunks": 5385,
+ "chunks_file": "/Users/sa/projects/algerian_legal_ai/artifacts_final/chunking/legal_chunks_final_v1.jsonl",
+ "chunks_md5": "f5bdba14ce47ddf413ca01282551a2c1",
+ "chunk_ids_md5": "4f4d63fc1c3326348ee04f5dd24849a6",
+ "seconds": 373.6,
+ "built_at": "2026-12-21 20:48:35",
+ "index_text": "doc type + number + title[:200] + article label + chunk_text"
+}

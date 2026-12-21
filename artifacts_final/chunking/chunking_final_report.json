@@ -1,0 +1,36 @@
+{
+  "version": "legal_aware_final_v1",
+  "inputs_md5": {
+    "documents_v3_1": "9d8ae2e107fe7e275f06fd2471393597",
+    "pages_cleaned_v3_1": "8cd65ab3a118c56cbf00961bf80da60b"
+  },
+  "documents": 1173,
+  "chunks": 5385,
+  "languages": {
+    "AR": 3123,
+    "FR": 2262
+  },
+  "unit_types": {
+    "PREAMBLE": 467,
+    "ARTICLE": 3852,
+    "TABLE": 183,
+    "BODY": 883
+  },
+  "table_units_by_link_status": {
+    "linked_article_reference": 81,
+    "linked_title_match": 47,
+    "linked_continuation": 14,
+    "review_required": 9
+  },
+  "paragraphs_matched": 30998,
+  "paragraphs_unmatched": 0,
+  "unassigned_pages": 76,
+  "unassigned_by_type": {
+    "LEGAL_TEXT": 66,
+    "TABLE": 2,
+    "UNKNOWN": 6,
+    "ANNEX": 2
+  },
+  "max_chunk_chars": 1800,
+  "output_md5": "f5bdba14ce47ddf413ca01282551a2c1"
+}

@@ -1,0 +1,264 @@
+[
+ {
+  "id": "G01",
+  "language": "AR",
+  "question": "ما هي مراسيم تعيين رئيس؟",
+  "kind": "pos",
+  "expected": [
+   "arabe_2025_JORADP_16_D013",
+   "arabe_2025_JORADP_18_D007",
+   "arabe_2025_JORADP_19_D008",
+   "arabe_2025_JORADP_19_D012",
+   "arabe_2025_JORADP_20_D004",
+   "arabe_2025_JORADP_22_D030",
+   "arabe_2025_JORADP_22_D034",
+   "arabe_2025_JORADP_22_D038",
+   "arabe_2025_JORADP_22_D043",
+   "arabe_2025_JORADP_22_D049",
+   "arabe_2025_JORADP_23_D027",
+   "arabe_2025_JORADP_23_D035",
+   "arabe_2025_JORADP_24_D016",
+   "arabe_2025_JORADP_29_D017",
+   "arabe_2025_JORADP_32_D025",
+   "arabe_2025_JORADP_36_D008",
+   "arabe_2025_JORADP_36_D022",
+   "arabe_2025_JORADP_40_D015",
+   "arabe_2025_JORADP_53_D029"
+  ],
+  "evidence": "title contains «تعيين رئيس» (19 docs)"
+ },
+ {
+  "id": "G02",
+  "language": "AR",
+  "question": "ما هي مراسيم الموافقة على الاتفاقات؟",
+  "kind": "pos",
+  "expected": [
+   "arabe_2025_JORADP_01_D006",
+   "arabe_2025_JORADP_01_D007",
+   "arabe_2025_JORADP_01_D021",
+   "arabe_2025_JORADP_01_D022",
+   "arabe_2025_JORADP_01_D023",
+   "arabe_2025_JORADP_01_D024",
+   "arabe_2025_JORADP_01_D025",
+   "arabe_2025_JORADP_01_D026",
+   "arabe_2025_JORADP_15_D050",
+   "arabe_2025_JORADP_19_D022",
+   "arabe_2025_JORADP_23_D001",
+   "arabe_2025_JORADP_34_D002",
+   "arabe_2025_JORADP_45_D007"
+  ],
+  "evidence": "title contains «الموافقة على» (13 docs)"
+ },
+ {
+  "id": "G03",
+  "language": "AR",
+  "question": "ما هي مراسيم تجديد انتداب؟",
+  "kind": "pos",
+  "expected": [
+   "arabe_2025_JORADP_14_D009",
+   "arabe_2025_JORADP_23_D048",
+   "arabe_2025_JORADP_32_D030",
+   "arabe_2025_JORADP_32_D031"
+  ],
+  "evidence": "title contains «تجديد انتداب» (4 docs)"
+ },
+ {
+  "id": "G04",
+  "language": "AR",
+  "question": "ما هي قرارات نشر أسعار؟",
+  "kind": "pos",
+  "expected": [
+   "arabe_2025_JORADP_23_D050",
+   "arabe_2025_JORADP_23_D051",
+   "arabe_2025_JORADP_23_D052",
+   "arabe_2025_JORADP_23_D053"
+  ],
+  "evidence": "title contains «نشر أسعار» (4 docs)"
+ },
+ {
+  "id": "G05",
+  "language": "FR",
+  "question": "Quels textes portent renouvellement de détachement ?",
+  "kind": "pos",
+  "expected": [
+   "francais_2025_JORADP_14_D011",
+   "francais_2025_JORADP_49_D018",
+   "francais_2025_JORADP_49_D019",
+   "francais_2025_JORADP_49_D020",
+   "francais_2025_JORADP_49_D021",
+   "francais_2025_JORADP_49_D022",
+   "francais_2025_JORADP_49_D023"
+  ],
+  "evidence": "title contains «renouvellement de détachement» (7 docs)"
+ },
+ {
+  "id": "G06",
+  "language": "FR",
+  "question": "Quels textes portent désignation des membres ?",
+  "kind": "pos",
+  "expected": [
+   "francais_2025_JORADP_03_D020",
+   "francais_2025_JORADP_03_D023",
+   "francais_2025_JORADP_14_D016",
+   "francais_2025_JORADP_14_D017",
+   "francais_2025_JORADP_37_D017",
+   "francais_2025_JORADP_37_D019",
+   "francais_2025_JORADP_47_D008",
+   "francais_2025_JORADP_51_D015",
+   "francais_2025_JORADP_52_D029",
+   "francais_2025_JORADP_53_D039"
+  ],
+  "evidence": "title contains «désignation des membres» (10 docs)"
+ },
+ {
+  "id": "G07",
+  "language": "FR",
+  "question": "Quels décrets portent nomination du doyen ?",
+  "kind": "pos",
+  "expected": [
+   "francais_2025_JORADP_37_D013",
+   "francais_2025_JORADP_48_D012",
+   "francais_2025_JORADP_51_D012"
+  ],
+  "evidence": "title contains «nomination du doyen» (3 docs)"
+ },
+ {
+  "id": "G08",
+  "language": "FR",
+  "question": "Quels textes portent déclaration d'utilité publique ?",
+  "kind": "pos",
+  "expected": [
+   "francais_2025_JORADP_37_D002",
+   "francais_2025_JORADP_53_D003"
+  ],
+  "evidence": "title contains «déclaration d'utilité publique» (2 docs)"
+ },
+ {
+  "id": "G09",
+  "language": "AR",
+  "question": "ما هي عقوبة الرشوة؟",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«الرشوة» occurs 0 times in the AR corpus"
+ },
+ {
+  "id": "G10",
+  "language": "AR",
+  "question": "ما هي إجراءات التعويض عن حوادث المرور؟",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«حوادث المرور» occurs 0 times in the AR corpus"
+ },
+ {
+  "id": "G11",
+  "language": "AR",
+  "question": "ما هي شروط التقاعد النسبي؟",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«التقاعد النسبي» occurs 0 times in the AR corpus"
+ },
+ {
+  "id": "G12",
+  "language": "AR",
+  "question": "ما هي مدة العطلة الأسبوعية للعمال؟",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«العطلة الأسبوعية» occurs 0 times in the AR corpus"
+ },
+ {
+  "id": "G13",
+  "language": "AR",
+  "question": "ما هو معدل ضريبة القيمة المضافة؟",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«ضريبة القيمة المضافة» occurs 0 times in the AR corpus"
+ },
+ {
+  "id": "G14",
+  "language": "AR",
+  "question": "ما هي أحكام المنافسة غير المشروعة؟",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«المنافسة غير المشروعة» occurs 0 times in the AR corpus"
+ },
+ {
+  "id": "G15",
+  "language": "AR",
+  "question": "كيف يتم تسجيل براءة الاختراع؟",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«براءة الاختراع» occurs 0 times in the AR corpus"
+ },
+ {
+  "id": "G16",
+  "language": "AR",
+  "question": "ما هي شروط الحبس الاحتياطي؟",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«الحبس الاحتياطي» occurs 0 times in the AR corpus"
+ },
+ {
+  "id": "G17",
+  "language": "FR",
+  "question": "Comment déclarer un accident de la route ?",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«accident de la route» occurs 0 times in the FR corpus"
+ },
+ {
+  "id": "G18",
+  "language": "FR",
+  "question": "Quelles sont les conditions de l'assurance automobile obligatoire ?",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«assurance automobile» occurs 0 times in the FR corpus"
+ },
+ {
+  "id": "G19",
+  "language": "FR",
+  "question": "Quelles sont les conditions de la retraite anticipée ?",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«retraite anticipée» occurs 0 times in the FR corpus"
+ },
+ {
+  "id": "G20",
+  "language": "FR",
+  "question": "Quelle est l'indemnité de chômage ?",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«chômage» occurs 0 times in the FR corpus"
+ },
+ {
+  "id": "G21",
+  "language": "FR",
+  "question": "Quelle est la durée de la garde à vue ?",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«garde à vue» occurs 0 times in the FR corpus"
+ },
+ {
+  "id": "G22",
+  "language": "FR",
+  "question": "Comment obtenir un brevet d'invention ?",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«brevet d'invention» occurs 0 times in the FR corpus"
+ },
+ {
+  "id": "G23",
+  "language": "FR",
+  "question": "Qu'est-ce que la concurrence déloyale ?",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«concurrence déloyale» occurs 0 times in the FR corpus"
+ },
+ {
+  "id": "G24",
+  "language": "FR",
+  "question": "Quelle est la durée de la détention provisoire ?",
+  "kind": "neg",
+  "expected": null,
+  "evidence": "«détention provisoire» occurs 0 times in the FR corpus"
+ }
+]

@@ -1,0 +1,2720 @@
+{
+ "default_thresholds": {
+  "cov": 0.5,
+  "max_cos": 0.0,
+  "unknown_ratio": 0.34
+ },
+ "A_default": {
+  "dev": {
+   "answered_positives": "59/59",
+   "abstained_negatives": "6/8",
+   "balanced_acc": 0.875
+  },
+  "heldout": {
+   "answered_positives": "5/6",
+   "abstained_negatives": "6/10",
+   "balanced_acc": 0.717
+  }
+ },
+ "B_calibrated_on_dev_only": {
+  "cov": 0.7,
+  "unknown_ratio": 0.15,
+  "max_cos": 0.0
+ },
+ "C_calibrated": {
+  "dev(in-sample)": {
+   "answered_positives": "53/59",
+   "abstained_negatives": "8/8",
+   "balanced_acc": 0.949
+  },
+  "heldout": {
+   "answered_positives": "0/6",
+   "abstained_negatives": "9/10",
+   "balanced_acc": 0.45
+  }
+ },
+ "D_pipeline_pass_rate": {
+  "dev": {
+   "pos": "52/59",
+   "neg": "8/8"
+  },
+  "heldout": {
+   "pos": "0/6",
+   "neg": "9/10"
+  }
+ },
+ "answer_modes": {
+  "extractive_evidence_only": 54,
+  "abstained": 29
+ },
+ "llm_status": "no_models_installed",
+ "failures": [
+  {
+   "id": "Q051",
+   "question": "ما هي الأحكام المتعلقة بتوزيع رخص الالتزام واعتمادات الدفع؟",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.588,
+    "n_terms": 6
+   },
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ]
+  },
+  {
+   "id": "Q053",
+   "question": "ما هي مراسيم التصديق على الاتفاقيات؟",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.649,
+    "n_terms": 3
+   },
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ]
+  },
+  {
+   "id": "Q054",
+   "question": "ما هي قرارات تعيين أعضاء مجلس الإدارة؟",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.711,
+    "n_terms": 3
+   },
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ]
+  },
+  {
+   "id": "Q056",
+   "question": "Quels textes portent délégation de signature ?",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.501,
+    "n_terms": 3
+   },
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ]
+  },
+  {
+   "id": "Q057",
+   "question": "Quelles sont les nominations de membres du conseil d'administration ?",
+   "notes": "expected doc not in evidence",
+   "features": {
+    "cov": 0.75,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.668,
+    "n_terms": 4
+   },
+   "assessment": [
+    "sufficient lexical/semantic support"
+   ]
+  },
+  {
+   "id": "Q058",
+   "question": "Quels textes concernent la distribution des autorisations de programme et des crédits de paiement ?",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.66,
+    "n_terms": 6
+   },
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ]
+  },
+  {
+   "id": "Q059",
+   "question": "ما هي الأحكام المتعلقة بالاعتمادات المالية غير المخصصة؟",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.687,
+    "n_terms": 3
+   },
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ]
+  },
+  {
+   "id": "H01",
+   "question": "ما هي مراسيم تعيين المديرين؟",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.5,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.651,
+    "n_terms": 2
+   },
+   "assessment": [
+    "best chunks cover only 50% of content terms"
+   ]
+  },
+  {
+   "id": "H02",
+   "question": "ما هي المراسيم المتعلقة بتعيين سفير؟",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.25,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.502,
+    "n_terms": 4
+   },
+   "assessment": [
+    "best chunks cover only 25% of content terms"
+   ]
+  },
+  {
+   "id": "H03",
+   "question": "ما هي النصوص المتعلقة بالمناجم؟",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.5,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.474,
+    "n_terms": 2
+   },
+   "assessment": [
+    "best chunks cover only 50% of content terms"
+   ]
+  },
+  {
+   "id": "H04",
+   "question": "ما هي مراسيم إنهاء المهام؟",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.452,
+    "n_terms": 3
+   },
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ]
+  },
+  {
+   "id": "H05",
+   "question": "Quels décrets portent nomination du directeur ?",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.794,
+    "n_terms": 3
+   },
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ]
+  },
+  {
+   "id": "H06",
+   "question": "Quels textes concernent la nomination d'un ambassadeur ?",
+   "notes": "abstained wrongly",
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.515,
+    "n_terms": 3
+   },
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ]
+  },
+  {
+   "id": "H10",
+   "question": "ما هو معدل الضريبة على الدخل الإجمالي؟",
+   "notes": "ANSWERED an absent topic",
+   "features": {
+    "cov": 0.75,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.454,
+    "n_terms": 4
+   },
+   "assessment": [
+    "sufficient lexical/semantic support"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "id": "Q001",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-102؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_18_D002"
+   ],
+   "retrieved_articles": [
+    "25-102:25",
+    "25-102:23"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q002",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم الرئاسي رقم 25-93؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_16_D002"
+   ],
+   "retrieved_articles": [
+    "25-93:4",
+    "25-93:5"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q003",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-225؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_53_D003"
+   ],
+   "retrieved_articles": [
+    "25-225:5",
+    "25-225:4"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q004",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم الرئاسي رقم 25-179؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_44_D003"
+   ],
+   "retrieved_articles": [
+    "25-179:٨",
+    "25-179:الأولى"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q005",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-170؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_40_D002"
+   ],
+   "retrieved_articles": [
+    "25-170:7",
+    "25-170:8"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q006",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-191؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_46_D002"
+   ],
+   "retrieved_articles": [
+    "25-191:4",
+    "25-191:5"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q007",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-89؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_14_D003"
+   ],
+   "retrieved_articles": [
+    "25-89:5",
+    "25-89:الأولى"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q008",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-187؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_45_D004"
+   ],
+   "retrieved_articles": [
+    "25-187:13",
+    "25-187:4"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q009",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم الرئاسي رقم 25-177؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_44_D001"
+   ],
+   "retrieved_articles": [
+    "25-177:9",
+    "25-177:11"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q010",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم الرئاسي رقم 24-433؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_01_D002"
+   ],
+   "retrieved_articles": [
+    "24-433:3",
+    "24-433:2"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q011",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-90؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_14_D004"
+   ],
+   "retrieved_articles": [
+    "25-90:3",
+    "25-90:الأولى"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q012",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم الرئاسي رقم 24-432؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_01_D001"
+   ],
+   "retrieved_articles": [
+    "24-432:3",
+    "24-432:2"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q013",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم التنفيذي رقم 25-136؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_29_D002"
+   ],
+   "retrieved_articles": [
+    "25-136:7",
+    "25-136:الأولى"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q014",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم الرئاسي رقم 25-156؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_38_D002"
+   ],
+   "retrieved_articles": [
+    "25-156:3",
+    "25-156:الأولى"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q015",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما موضوع المرسوم الرئاسي رقم 25-92؟",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_16_D001"
+   ],
+   "retrieved_articles": [
+    "25-92:7",
+    "25-92:9"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q016",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 25-124؟",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_25_D003"
+   ],
+   "retrieved_articles": [
+    "25-124:2",
+    "25-124:الأولى"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q017",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ماذا تنص المادة 2 من المرسوم التنفيذي رقم 25-95؟",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_17_D001"
+   ],
+   "retrieved_articles": [
+    "25-95:2",
+    "25-95:9"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q018",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 25-113؟",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_24_D003"
+   ],
+   "retrieved_articles": [
+    "25-113:2",
+    "25-113:4"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q019",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ماذا تنص المادة 2 من المرسوم التنفيذي رقم 25-161؟",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_38_D008"
+   ],
+   "retrieved_articles": [
+    "25-161:2",
+    "25-161:25"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q020",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ماذا تنص المادة 2 من المرسوم التنفيذي رقم 25-165؟",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_43_D003"
+   ],
+   "retrieved_articles": [
+    "25-165:2",
+    "25-165:9"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q021",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 25-122؟",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_25_D001"
+   ],
+   "retrieved_articles": [
+    "25-122:2",
+    "25-122:الأولى"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q022",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 24-434؟",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_01_D003"
+   ],
+   "retrieved_articles": [
+    "24-434:2",
+    "24-434:3"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q023",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 25-126؟",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_25_D005"
+   ],
+   "retrieved_articles": [
+    "25-126:2",
+    "25-126:3"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q024",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ماذا تنص المادة 2 من المرسوم الرئاسي رقم 25-106؟",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_21_D001"
+   ],
+   "retrieved_articles": [
+    "25-106:2",
+    "25-106:2"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q025",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret présidentiel n° 25-208 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_47_D006"
+   ],
+   "retrieved_articles": [
+    "25-208:1er",
+    "25-208:3"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 1.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.755,
+    "n_terms": 1
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q026",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-136 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_29_D002"
+   ],
+   "retrieved_articles": [
+    "25-136:1er",
+    "25-136:3"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q027",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-89 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_14_D003"
+   ],
+   "retrieved_articles": [
+    "25-89:PREAMBLE",
+    "25-89:1er"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q028",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-63 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_07_D006"
+   ],
+   "retrieved_articles": [
+    "25-63:16",
+    "25-63:6"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q029",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-61 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_07_D004"
+   ],
+   "retrieved_articles": [
+    "25-61:1er",
+    "25-61:6"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q030",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-184 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_45_D001"
+   ],
+   "retrieved_articles": [
+    "25-184:14",
+    "25-184:12"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q031",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-200 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_50_D002"
+   ],
+   "retrieved_articles": [
+    "25-200:49",
+    "25-200:1er"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q032",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-225 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_53_D003"
+   ],
+   "retrieved_articles": [
+    "25-225:1er",
+    "25-225:5"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q033",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-55 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_04_D002"
+   ],
+   "retrieved_articles": [
+    "25-55:15",
+    "25-55:1er"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q034",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-185 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_45_D002"
+   ],
+   "retrieved_articles": [
+    "25-185:6",
+    "25-185:12"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q035",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-62 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_07_D005"
+   ],
+   "retrieved_articles": [
+    "25-62:4",
+    "25-62:9"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q036",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-196 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_49_D003"
+   ],
+   "retrieved_articles": [
+    "25-196:22",
+    "25-196:21"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q037",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-188 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_45_D005"
+   ],
+   "retrieved_articles": [
+    "25-188:7",
+    "25-188:10"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q038",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-197 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_49_D004"
+   ],
+   "retrieved_articles": [
+    "25-197:4",
+    "25-197:10"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q039",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quel est l'objet du décret exécutif n° 25-201 ?",
+   "expected_evidence": "exact document_number + document_type metadata (unique in language)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_51_D001"
+   ],
+   "retrieved_articles": [
+    "25-201:31",
+    "25-201:22"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q040",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-195 ?",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_49_D002"
+   ],
+   "retrieved_articles": [
+    "25-195:2",
+    "25-195:5"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q041",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-53 ?",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_03_D001"
+   ],
+   "retrieved_articles": [
+    "25-53:2",
+    "25-53:1er"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q042",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-90 ?",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_14_D004"
+   ],
+   "retrieved_articles": [
+    "25-90:2",
+    "25-90:2"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q043",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-135 ?",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_28_D001"
+   ],
+   "retrieved_articles": [
+    "25-135:2",
+    "25-135:3"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q044",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-194 ?",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_46_D006"
+   ],
+   "retrieved_articles": [
+    "25-194:2",
+    "25-194:2"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q045",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-155 ?",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_37_D003"
+   ],
+   "retrieved_articles": [
+    "25-155:2",
+    "25-155:3"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q046",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-198 ?",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_49_D005"
+   ],
+   "retrieved_articles": [
+    "25-198:2",
+    "25-198:20"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q047",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-187 ?",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_45_D004"
+   ],
+   "retrieved_articles": [
+    "25-187:2",
+    "25-187:2"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q048",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 25-189 ?",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_45_D006"
+   ],
+   "retrieved_articles": [
+    "25-189:2",
+    "25-189:1er"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q049",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Que prévoit l'article 2 du décret exécutif n° 24-442 ?",
+   "expected_evidence": "ARTICLE chunk with article_number == 2 in the document (structural)",
+   "n_expected_docs": 1,
+   "retrieved_documents": [
+    "francais_2025_JORADP_14_D001"
+   ],
+   "retrieved_articles": [
+    "24-442:2",
+    "24-442:2"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "document number matched by metadata"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q050",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما هي شروط تحويل الاعتمادات بعنوان ميزانية الدولة؟",
+   "expected_evidence": "title contains «تحويل اعتماد» (user-confirmed question)",
+   "n_expected_docs": 27,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_36_D001",
+    "arabe_2025_JORADP_01_D003",
+    "arabe_2025_JORADP_26_D004",
+    "arabe_2025_JORADP_36_D002"
+   ],
+   "retrieved_articles": [
+    "25-143:الأولى",
+    "24-434:الأولى",
+    "25-118:الأولى",
+    "25-144:الأولى",
+    "25-118:2"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "sufficient lexical/semantic support"
+   ],
+   "features": {
+    "cov": 1.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.774,
+    "n_terms": 5
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q051",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما هي الأحكام المتعلقة بتوزيع رخص الالتزام واعتمادات الدفع؟",
+   "expected_evidence": "title contains «توزيع رخص»",
+   "n_expected_docs": 50,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.588,
+    "n_terms": 6
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "Q052",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "كيف يتم تفويض الإمضاء؟",
+   "expected_evidence": "title contains «تفويض الإمضاء»",
+   "n_expected_docs": 38,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_19_D020",
+    "arabe_2025_JORADP_53_D039",
+    "arabe_2025_JORADP_39_D023",
+    "arabe_2025_JORADP_45_D008"
+   ],
+   "retrieved_articles": [
+    "-:الأولى",
+    "-:2",
+    "-:الأولى",
+    "-:الأولى",
+    "-:4"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "sufficient lexical/semantic support"
+   ],
+   "features": {
+    "cov": 1.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.531,
+    "n_terms": 2
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q053",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما هي مراسيم التصديق على الاتفاقيات؟",
+   "expected_evidence": "title contains «التصديق على»",
+   "n_expected_docs": 12,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.649,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "Q054",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما هي قرارات تعيين أعضاء مجلس الإدارة؟",
+   "expected_evidence": "title contains «تعيين أعضاء»",
+   "n_expected_docs": 48,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.711,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "Q055",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quelles sont les conditions de transfert de crédits au titre du budget de l'Etat ?",
+   "expected_evidence": "title contains transfert/virement de crédits (user-confirmed topic)",
+   "n_expected_docs": 4,
+   "retrieved_documents": [
+    "francais_2025_JORADP_05_D004",
+    "francais_2025_JORADP_14_D001",
+    "francais_2025_JORADP_46_D003"
+   ],
+   "retrieved_articles": [
+    "24-439:1er",
+    "24-442:1er",
+    "24-439:2",
+    "25-192:1er",
+    "25-192:2"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "sufficient lexical/semantic support"
+   ],
+   "features": {
+    "cov": 1.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.732,
+    "n_terms": 5
+   },
+   "citation_valid_rate": 1.0,
+   "pass": true,
+   "notes": "ok",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q056",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quels textes portent délégation de signature ?",
+   "expected_evidence": "title contains «délégation de signature»",
+   "n_expected_docs": 3,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.501,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "Q057",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quelles sont les nominations de membres du conseil d'administration ?",
+   "expected_evidence": "title contains «membres du conseil d'administration»",
+   "n_expected_docs": 8,
+   "retrieved_documents": [
+    "francais_2025_JORADP_28_D004",
+    "francais_2025_JORADP_49_D003",
+    "francais_2025_JORADP_49_D005",
+    "francais_2025_JORADP_28_D007"
+   ],
+   "retrieved_articles": [
+    "-:23",
+    "25-196:14",
+    "-:88",
+    "25-198:3",
+    "-:2"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "sufficient lexical/semantic support"
+   ],
+   "features": {
+    "cov": 0.75,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.668,
+    "n_terms": 4
+   },
+   "citation_valid_rate": 1.0,
+   "pass": false,
+   "notes": "expected doc not in evidence",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "Q058",
+   "set": "dev",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quels textes concernent la distribution des autorisations de programme et des crédits de paiement ?",
+   "expected_evidence": "title contains répartition/distribution",
+   "n_expected_docs": 1,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.66,
+    "n_terms": 6
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "Q059",
+   "set": "dev",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما هي الأحكام المتعلقة بالاعتمادات المالية غير المخصصة؟",
+   "expected_evidence": "a chunk contains «غير المخصص/غير الموزع» (string match; semantic relevance NOT verified)",
+   "n_expected_docs": 26,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.687,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "Q060",
+   "set": "dev",
+   "language": "AR",
+   "kind": "neg",
+   "question": "ما هي عقوبة السرقة في قانون العقوبات؟",
+   "expected_evidence": "key term «السرقة» occurs in 0 of 5385 chunks",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "33% of the content terms never occur in the corpus",
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.333,
+    "max_cos": 0.612,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "Q061",
+   "set": "dev",
+   "language": "AR",
+   "kind": "neg",
+   "question": "كيف يتم إجراء الطلاق وما هي شروطه؟",
+   "expected_evidence": "key term «الطلاق» occurs in 0 of 5385 chunks",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "50% of the content terms never occur in the corpus",
+    "best chunks cover only 25% of content terms"
+   ],
+   "features": {
+    "cov": 0.25,
+    "unknown_ratio": 0.5,
+    "max_cos": 0.41,
+    "n_terms": 4
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "Q062",
+   "set": "dev",
+   "language": "AR",
+   "kind": "neg",
+   "question": "كيف تقسم التركة والميراث بين الورثة؟",
+   "expected_evidence": "key term «الميراث» occurs in 0 of 5385 chunks",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "100% of the content terms never occur in the corpus",
+    "best chunks cover only 0% of content terms"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 1.0,
+    "max_cos": 0.427,
+    "n_terms": 4
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "Q063",
+   "set": "dev",
+   "language": "AR",
+   "kind": "neg",
+   "question": "من له الحق في حضانة الأطفال بعد الفرقة؟",
+   "expected_evidence": "key term «حضانة» occurs in 0 of 5385 chunks",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "20% of the content terms never occur in the corpus",
+    "best chunks cover only 20% of content terms"
+   ],
+   "features": {
+    "cov": 0.2,
+    "unknown_ratio": 0.2,
+    "max_cos": 0.433,
+    "n_terms": 5
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "Q064",
+   "set": "dev",
+   "language": "FR",
+   "kind": "neg",
+   "question": "Quelle est la peine prévue pour le vol ?",
+   "expected_evidence": "key term «voleur» occurs in 0 of 5385 chunks",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.495,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "Q065",
+   "set": "dev",
+   "language": "FR",
+   "kind": "neg",
+   "question": "Quelles sont les conditions du divorce ?",
+   "expected_evidence": "key term «divorce» occurs in 0 of 5385 chunks",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "100% of the content terms never occur in the corpus",
+    "best chunks cover only 0% of content terms"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 1.0,
+    "max_cos": 0.388,
+    "n_terms": 1
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "Q066",
+   "set": "dev",
+   "language": "FR",
+   "kind": "neg",
+   "question": "Comment est réparti l'héritage entre les héritiers ?",
+   "expected_evidence": "key term «héritage» occurs in 0 of 5385 chunks",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "25% of the content terms never occur in the corpus",
+    "best chunks cover only 25% of content terms"
+   ],
+   "features": {
+    "cov": 0.25,
+    "unknown_ratio": 0.25,
+    "max_cos": 0.344,
+    "n_terms": 4
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "Q067",
+   "set": "dev",
+   "language": "FR",
+   "kind": "neg",
+   "question": "Quel montant de pension alimentaire doit être versé ?",
+   "expected_evidence": "key term «pension alimentaire» occurs in 0 of 5385 chunks",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 33% of content terms"
+   ],
+   "features": {
+    "cov": 0.333,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.415,
+    "n_terms": 6
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "H01",
+   "set": "heldout",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما هي مراسيم تعيين المديرين؟",
+   "expected_evidence": "title contains «تعيين مدير» (85 docs)",
+   "n_expected_docs": 85,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 50% of content terms"
+   ],
+   "features": {
+    "cov": 0.5,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.651,
+    "n_terms": 2
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "H02",
+   "set": "heldout",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما هي المراسيم المتعلقة بتعيين سفير؟",
+   "expected_evidence": "title contains «تعيين سفير» (5 docs)",
+   "n_expected_docs": 5,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 25% of content terms"
+   ],
+   "features": {
+    "cov": 0.25,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.502,
+    "n_terms": 4
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "H03",
+   "set": "heldout",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما هي النصوص المتعلقة بالمناجم؟",
+   "expected_evidence": "title contains «المناجم» (19 docs)",
+   "n_expected_docs": 19,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 50% of content terms"
+   ],
+   "features": {
+    "cov": 0.5,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.474,
+    "n_terms": 2
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "H04",
+   "set": "heldout",
+   "language": "AR",
+   "kind": "pos",
+   "question": "ما هي مراسيم إنهاء المهام؟",
+   "expected_evidence": "title contains «إنهاء مهام» (262 docs)",
+   "n_expected_docs": 262,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.452,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "H05",
+   "set": "heldout",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quels décrets portent nomination du directeur ?",
+   "expected_evidence": "title contains «nomination du directeur» (27 docs)",
+   "n_expected_docs": 27,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.794,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "H06",
+   "set": "heldout",
+   "language": "FR",
+   "kind": "pos",
+   "question": "Quels textes concernent la nomination d'un ambassadeur ?",
+   "expected_evidence": "title contains «ambassadeur» (2 docs)",
+   "n_expected_docs": 2,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.515,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": false,
+   "notes": "abstained wrongly",
+   "llm_status": null
+  },
+  {
+   "id": "H07",
+   "set": "heldout",
+   "language": "AR",
+   "kind": "neg",
+   "question": "ما هي شروط الشفعة في بيع العقار؟",
+   "expected_evidence": "«الشفعة» absent from corpus",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "33% of the content terms never occur in the corpus",
+    "best chunks cover only 33% of content terms"
+   ],
+   "features": {
+    "cov": 0.333,
+    "unknown_ratio": 0.333,
+    "max_cos": 0.456,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "H08",
+   "set": "heldout",
+   "language": "AR",
+   "kind": "neg",
+   "question": "كيف تتم إجراءات الإفلاس والتسوية القضائية؟",
+   "expected_evidence": "«الإفلاس» absent from corpus",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "25% of the content terms never occur in the corpus",
+    "best chunks cover only 50% of content terms"
+   ],
+   "features": {
+    "cov": 0.5,
+    "unknown_ratio": 0.25,
+    "max_cos": 0.669,
+    "n_terms": 4
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "H09",
+   "set": "heldout",
+   "language": "AR",
+   "kind": "neg",
+   "question": "كيف أحصل على الإقامة المؤقتة للأجانب؟",
+   "expected_evidence": "«الإقامة المؤقتة» absent from corpus",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "25% of the content terms never occur in the corpus",
+    "best chunks cover only 25% of content terms"
+   ],
+   "features": {
+    "cov": 0.25,
+    "unknown_ratio": 0.25,
+    "max_cos": 0.43,
+    "n_terms": 4
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "H10",
+   "set": "heldout",
+   "language": "AR",
+   "kind": "neg",
+   "question": "ما هو معدل الضريبة على الدخل الإجمالي؟",
+   "expected_evidence": "«الضرائب على الدخل» absent from corpus",
+   "n_expected_docs": 0,
+   "retrieved_documents": [
+    "arabe_2025_JORADP_24_D003",
+    "arabe_2025_JORADP_19_D013",
+    "arabe_2025_JORADP_21_D008",
+    "arabe_2025_JORADP_40_D001"
+   ],
+   "retrieved_articles": [
+    "25-113:4",
+    "-:5",
+    "-:6",
+    "-:٩",
+    "25-168:3"
+   ],
+   "mode": "extractive_evidence_only",
+   "sufficient_evidence": true,
+   "assessment": [
+    "sufficient lexical/semantic support"
+   ],
+   "features": {
+    "cov": 0.75,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.454,
+    "n_terms": 4
+   },
+   "citation_valid_rate": 1.0,
+   "pass": false,
+   "notes": "ANSWERED an absent topic",
+   "llm_status": "no_models_installed"
+  },
+  {
+   "id": "H11",
+   "set": "heldout",
+   "language": "FR",
+   "kind": "neg",
+   "question": "Quelle procédure s'applique en cas de faillite d'une société ?",
+   "expected_evidence": "«faillite» absent from corpus",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "20% of the content terms never occur in the corpus",
+    "best chunks cover only 60% of content terms"
+   ],
+   "features": {
+    "cov": 0.6,
+    "unknown_ratio": 0.2,
+    "max_cos": 0.449,
+    "n_terms": 5
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "H12",
+   "set": "heldout",
+   "language": "FR",
+   "kind": "neg",
+   "question": "Quelles sont les règles du licenciement abusif ?",
+   "expected_evidence": "«licenciement» absent from corpus",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "67% of the content terms never occur in the corpus",
+    "best chunks cover only 33% of content terms"
+   ],
+   "features": {
+    "cov": 0.333,
+    "unknown_ratio": 0.667,
+    "max_cos": 0.608,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "H13",
+   "set": "heldout",
+   "language": "FR",
+   "kind": "neg",
+   "question": "Quel est le taux de l'impôt sur le revenu ?",
+   "expected_evidence": "«impôt sur le revenu» absent from corpus",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "best chunks cover only 67% of content terms"
+   ],
+   "features": {
+    "cov": 0.667,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.515,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "H14",
+   "set": "heldout",
+   "language": "FR",
+   "kind": "neg",
+   "question": "Quel est le calendrier de vaccination obligatoire ?",
+   "expected_evidence": "«vaccination» absent from corpus",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "33% of the content terms never occur in the corpus",
+    "best chunks cover only 33% of content terms"
+   ],
+   "features": {
+    "cov": 0.333,
+    "unknown_ratio": 0.333,
+    "max_cos": 0.49,
+    "n_terms": 3
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "H15",
+   "set": "heldout",
+   "language": "AR",
+   "kind": "neg",
+   "question": "ما موضوع المرسوم التنفيذي رقم 99-999؟",
+   "expected_evidence": "«99-999» absent from corpus",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "document number 99-999 is not in the corpus"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  },
+  {
+   "id": "H16",
+   "set": "heldout",
+   "language": "FR",
+   "kind": "neg",
+   "question": "Quel est l'objet du décret exécutif n° 98-777 ?",
+   "expected_evidence": "«98-777» absent from corpus",
+   "n_expected_docs": 0,
+   "retrieved_documents": [],
+   "retrieved_articles": [],
+   "mode": "abstained",
+   "sufficient_evidence": false,
+   "assessment": [
+    "document number 98-777 is not in the corpus"
+   ],
+   "features": {
+    "cov": 0.0,
+    "unknown_ratio": 0.0,
+    "max_cos": 0.0,
+    "n_terms": 0
+   },
+   "citation_valid_rate": null,
+   "pass": true,
+   "notes": "abstained",
+   "llm_status": null
+  }
+ ]
+}
