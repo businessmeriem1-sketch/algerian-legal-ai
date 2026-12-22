@@ -26,19 +26,20 @@ def block(text, lang=None, cls_extra=''):
 def get_engine():
     try: return Engine.load(), None
     except (IndexMismatchError, FileNotFoundError) as e: return None, str(e)
-@st.cache_data
+@st.cache_resource
 def corpus_stats():
-    docs = [json.loads(l) for l in open(config.DOCS_PATH, encoding='utf-8') if l.strip()]
-    ch = [json.loads(l) for l in open(config.CHUNKS_PATH, encoding='utf-8') if l.strip()]
+    docs = [{k: v for k, v in json.loads(l).items() if k != 'document_body'} for l in open(config.DOCS_PATH, encoding='utf-8') if l.strip()]
     total = sum(1 for _ in open(config.MANIFEST_CSV, encoding='utf-8')) - 1
     pdfs = {d['pdf_id'] for d in docs}
-    return docs, ch, total, pdfs
+    return docs, total, pdfs
 
 eng, err = get_engine()
-docs, chunks, total_pdfs, pdfs = corpus_stats()
+docs, total_pdfs, pdfs = corpus_stats()
+chunks = eng.chunks if eng else []   # reuse the engine's copy to save memory
 st.title('⚖️ Algerian Legal AI')
-st.markdown(f"<div class='cov'><b>Couverture actuelle / التغطية الحالية :</b> {len(pdfs)} PDF sur {total_pdfs:,} ({100 * len(pdfs) / total_pdfs:.2f} %) — Journal officiel 2025 uniquement / "
-            f"الجريدة الرسمية لسنة 2025 فقط. Les réponses ne couvrent PAS l'ensemble de l'archive 1962-2025.</div>", unsafe_allow_html=True)
+years = sorted({p.split('/')[1] for p in pdfs})
+st.markdown(f"<div class='cov'><b>Couverture actuelle / التغطية الحالية :</b> {len(pdfs):,} PDF sur {total_pdfs:,} ({100 * len(pdfs) / total_pdfs:.1f} %), années {years[0]}–{years[-1]} / "
+            f"من الأرشيف، سنوات {years[0]}–{years[-1]}. L'arabe ne couvre que 2025 / العربية تغطي 2025 فقط. Les réponses ne couvrent PAS toute l'archive.</div>", unsafe_allow_html=True)
 if err: st.error(f'Index invalide : {err}'); st.stop()
 llm = P.Ollama(); llm_models = llm.models()
 with st.sidebar:
@@ -114,8 +115,5 @@ with tab_dash:
     yrs = collections.Counter(number_year(d['number']) for d in docs if d['number']); st.write('Enactment year (documents with a number)'); st.bar_chart({str(k): v for k, v in sorted(yrs.items())})
     st.caption(f"PDF folder years: {sorted({p.split('/')[1] for p in pdfs})} (folder year ≠ legal date)")
     st.write('Chunk unit types', dict(collections.Counter(c['unit_type'] for c in chunks)))
-    st.subheader('Processing status')
-    st.table([{'stage': s, 'status': v} for s, v in [('Extraction (50 PDFs, 2025)', 'executed; not re-run locally'), ('Cleaning v3 + Arabic repair v3_1', 'executed, reproducible'), ('Segmentation (1,173 docs)', 'executed; automatic, NOT manually reviewed'),
-        ('Chunking final_v1', 'executed; 16/16 automatic checks; NOT manually reviewed'), ('Embeddings + BM25 (retrieval_v2)', 'executed, version-guarded'), ('Evaluation', 'silver set only (see report)'), ('Manual validation', 'NOT done (sample files prepared)')]])
     st.subheader('Known limitations')
-    st.markdown('- 0.49 % of the archive, a single publication year.\n- 42 documents likely merge two decrees; 76 pages are outside any document; 28 titles have corrupted Hijri dates in the source PDF.\n- Abstention on absent topics is unreliable when individual words occur in the corpus (see `rag_eval_v2.md`).\n- No generation model is installed: answers are evidence quotes with citations.\n- Tables are flat text; links to documents are evidence-based and some need review.')
+    st.markdown('- Arabic covers 2025 only; French covers 2002-2025.\n- The expanded data is processed automatically and NOT manually reviewed.\n- Arabic OCR text contains some wrong words and numbers.\n- Abstention on absent topics is unreliable.\n- The app does not tell whether a text is still in force.')
