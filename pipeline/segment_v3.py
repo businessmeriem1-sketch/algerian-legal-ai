@@ -2,7 +2,7 @@
 """segment_v3: split cleaned pages (v3) into legal documents, extract references and chunks (AR + FR)."""
 import json, re, collections, unicodedata, statistics
 from pathlib import Path
-R = Path('/Users/sa/Projects/algerian_legal_ai'); OUT = R/'processed_documents'
+R = Path(__file__).resolve().parent.parent; OUT = R/'processed_documents'
 rows = [json.loads(l) for l in open(R/'cleaned_text/pages_cleaned_v3.jsonl', encoding='utf-8')]
 usable = {'INCLUDE', 'REVIEW'}
 AR_START = re.compile(r'^(?:(مرسوم\s+(?:رئاسي|تنفيذي|تشريعي)|مراسيم\s+(?:رئاسية|تنفيذية|فردية)|قانون(?:\s+عضوي)?|أمر|قرار(?:\s+وزاري\s+مشترك|ات)?|مقرر(?:ات)?|قرار\s+مشترك|اتفاقية|اتفاق|رأي|إعلان|تعليمة|منشور)\b)')

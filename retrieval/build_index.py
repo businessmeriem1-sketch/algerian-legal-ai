@@ -9,13 +9,14 @@ def md5(p): return hashlib.md5(open(p, 'rb').read()).hexdigest()
 def main():
     out = config.INDEX_DIR; out.mkdir(parents=True, exist_ok=True)
     if (out/'embeddings.npy').exists(): sys.exit(f'REFUSING to overwrite existing index in {out}')
-    os.environ.setdefault('HF_HUB_OFFLINE', '1')
+    os.environ.setdefault('HF_HUB_OFFLINE', '0')   # allow the first model download
     import numpy as np, torch
     from sentence_transformers import SentenceTransformer
     torch.set_num_threads(max(1, (os.cpu_count() or 4) - 1))
     chunks = [json.loads(l) for l in open(config.CHUNKS_PATH, encoding='utf-8') if l.strip()]
     texts = [index_text(c) for c in chunks]
-    model = SentenceTransformer(config.EMBED_MODEL, device='cpu'); model.max_seq_length = config.EMBED_MAX_SEQ
+    device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'; print('device:', device, flush=True)
+    model = SentenceTransformer(config.EMBED_MODEL, device=device); model.max_seq_length = config.EMBED_MAX_SEQ
     t0 = time.time(); order = sorted(range(len(texts)), key=lambda i: len(texts[i]))   # length-sorted batches = faster on CPU
     emb = np.zeros((len(texts), model.get_sentence_embedding_dimension()), dtype=np.float32)
     B = 32

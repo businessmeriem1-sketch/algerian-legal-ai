@@ -3,7 +3,7 @@
 Non-destructive: writes cleaned_text/pages_cleaned_v3.jsonl + analysis/clean_v3_stats.json"""
 import json, re, unicodedata, collections, statistics
 from pathlib import Path
-R = Path('/Users/sa/Projects/algerian_legal_ai')
+R = Path(__file__).resolve().parent.parent
 
 TASHKEEL = re.compile('[\u064B-\u065F\u0670]')
 INVIS = re.compile('[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00ad]')
@@ -185,13 +185,10 @@ def main():
     S['agree_with_v3'] = sum(1 for r in rows if r['prev_page_type_v3'] == r['page_type'])
     S['confusion_prev_vs_new'] = {f'{k[0]}->{k[1]}': v for k, v in collections.Counter((r['prev_page_type_v3'], r['page_type']) for r in rows).most_common()}
     ar = [r for r in rows if r['language'] == 'AR']
-    S['ar_ta_initial_mean'] = round(statistics.mean(r['quality']['ta_initial'] for r in ar), 5)
+    S['ar_ta_initial_mean'] = round(statistics.mean([r['quality']['ta_initial'] for r in ar] or [0]), 5)
     S['ar_reversed_phrases_total'] = sum(r['quality']['reversed_phrases'] for r in ar)
     S['short_pages_lt300'] = sum(1 for r in rows if r['quality']['chars'] < 300)
     S['pages_no_header_removed'] = sum(1 for r in rows if r['header_lines_removed'] == 0 and r['page'] != 1)
     json.dump(S, open(R/'analysis/clean_v3_stats.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps(S, ensure_ascii=False, indent=1))
-    for pdf, pg in [('arabe/2025/JORADP_01', 6), ('arabe/2025/JORADP_17', 6), ('francais/2025/JORADP_04', 18)]:
-        r = next(r for r in rows if r['pdf_id'] == pdf and r['page'] == pg)
-        print('\n=====', pdf, pg, r['page_type'], r['rag_status'], 'hdr', r['header_lines_removed'], 'ftr', r['footer_lines_removed']); print(r['cleaned_text'][:900])
 if __name__ == '__main__': main()

@@ -8,7 +8,7 @@ Applied per LINE so that paragraph<->page exact matching used by the chunker is 
 Outputs -> artifacts_final/cleaning/"""
 import json, re, collections, random, hashlib
 from pathlib import Path
-R = Path('/Users/sa/projects/algerian_legal_ai'); OUT = R/'artifacts_final/cleaning'
+R = Path(__file__).resolve().parent.parent; OUT = R/'artifacts_final/cleaning'
 AR = '\u0621-\u064A'
 TA = re.compile(rf'(?<=[{AR}]) ة(?=$|[\s\.,،:؛)\]»"\'”])')
 WORD = re.compile(rf'([{AR}]+) ([{AR}]{{1,2}})(?![{AR}])')

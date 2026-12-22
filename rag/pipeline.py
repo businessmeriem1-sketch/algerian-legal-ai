@@ -9,8 +9,8 @@ import numpy as np
 
 SYSTEM_PROMPT = ("You are an Algerian legal information assistant. Answer only from the supplied retrieved evidence. "
                  "Do not invent laws, articles, dates, legal interpretations, or citations. If the evidence is insufficient, say so clearly.")
-ABSTAIN = {'AR': 'لا تتوفر في المدونة الحالية أدلة كافية للإجابة عن هذا السؤال. (المدونة تغطي حاليا 50 عددا من الجريدة الرسمية لسنة 2025 فقط، وليست كامل الأرشيف.)',
-           'FR': "Le corpus actuel ne contient pas de preuves suffisantes pour répondre à cette question. (Le corpus couvre actuellement 50 numéros du Journal officiel de 2025 seulement, et non l'ensemble des archives.)"}
+ABSTAIN = {'AR': 'لا تتوفر في المدونة الحالية أدلة كافية للإجابة عن هذا السؤال. (المدونة لا تغطي كامل أرشيف الجريدة الرسمية: العربية لسنة 2025 فقط، والفرنسية من 2002 إلى 2025.)',
+           'FR': "Le corpus actuel ne contient pas de preuves suffisantes pour répondre à cette question. (Le corpus ne couvre pas toutes les archives : arabe 2025 seulement, français 2002 à 2025.)"}
 GENERIC = {'AR': set(map(lambda w: norm_ar(w), 'شروط شرط احكام حكم متعلق المتعلقه ماذا تنص موضوع قانون مرسوم قرار مادة الماده كيف يتم تتم يتم نص نصوص هل مبلغ'.split())),
            'FR': set('conditions condition dispositions disposition quel quelle quels quelles prevu prevoit objet texte textes article loi decret arrete comment quelle'.split())}
 

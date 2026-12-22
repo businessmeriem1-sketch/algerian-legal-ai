@@ -13,7 +13,7 @@ Deterministic. Refuses to overwrite an existing output (pass another directory a
 import json, re, sys, hashlib, unicodedata, collections
 from pathlib import Path
 
-R = Path('/Users/sa/projects/algerian_legal_ai')
+R = Path(__file__).resolve().parent.parent
 IN_DOCS = R/'artifacts_final/cleaning/documents_v3_1.jsonl'
 IN_PAGES = R/'artifacts_final/cleaning/pages_cleaned_v3_1.jsonl'
 OUT = R/'artifacts_final/chunking'
