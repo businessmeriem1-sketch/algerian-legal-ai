@@ -27,20 +27,29 @@ def get_engine():
     try: return Engine.load(), None
     except (IndexMismatchError, FileNotFoundError) as e: return None, str(e)
 @st.cache_resource
-def corpus_stats():
-    docs = [{k: v for k, v in json.loads(l).items() if k != 'document_body'} for l in open(config.DOCS_PATH, encoding='utf-8') if l.strip()]
-    total = sum(1 for _ in open(config.MANIFEST_CSV, encoding='utf-8')) - 1
-    pdfs = {d['pdf_id'] for d in docs}
-    return docs, total, pdfs
+def corpus_stats(_eng):
+    """Coverage computed from the chunks of the ACTIVE index, so it cannot go stale."""
+    with open(config.DOCS_PATH, encoding='utf-8') as f:
+        docs = [{k: v for k, v in json.loads(l).items() if k != 'document_body'} for l in f if l.strip()]
+    with open(config.MANIFEST_CSV, encoding='utf-8') as f: total = sum(1 for _ in csv.DictReader(f))
+    cov = {}
+    for l in ('AR', 'FR'):
+        cs = [c for c in _eng.chunks if c['language'] == l]
+        cov[l] = {'pdfs': len({c['pdf_id'] for c in cs}), 'documents': len({c['document_id'] for c in cs}), 'chunks': len(cs),
+                  'years': sorted({c['pdf_id'].split('/')[1] for c in cs})}
+    return docs, total, {c['pdf_id'] for c in _eng.chunks}, cov
+
+def span(years): return (years[0] if len(years) == 1 else f'{years[0]}–{years[-1]}') if years else '—'
 
 eng, err = get_engine()
-docs, total_pdfs, pdfs = corpus_stats()
-chunks = eng.chunks if eng else []   # reuse the engine's copy to save memory
 st.title('⚖️ Algerian Legal AI')
-years = sorted({p.split('/')[1] for p in pdfs})
-st.markdown(f"<div class='cov'><b>Couverture actuelle / التغطية الحالية :</b> {len(pdfs):,} PDF sur {total_pdfs:,} ({100 * len(pdfs) / total_pdfs:.1f} %), années {years[0]}–{years[-1]} / "
-            f"من الأرشيف، سنوات {years[0]}–{years[-1]}. L'arabe ne couvre que 2025 / العربية تغطي 2025 فقط. Les réponses ne couvrent PAS toute l'archive.</div>", unsafe_allow_html=True)
 if err: st.error(f'Index invalide : {err}'); st.stop()
+docs, total_pdfs, pdfs, cov = corpus_stats(eng)
+chunks = eng.chunks
+n_docs = sum(v['documents'] for v in cov.values())
+lines = ' · '.join(f"{l}: {v['pdfs']:,} PDF, {v['documents']:,} documents, {v['chunks']:,} chunks, {span(v['years'])}" for l, v in cov.items())
+st.markdown(f"<div class='cov'><b>Couverture indexée / التغطية المفهرسة :</b> {len(pdfs):,} PDF / {total_pdfs:,} ({100 * len(pdfs) / total_pdfs:.1f} %) · {n_docs:,} documents · {len(chunks):,} chunks<br>"
+            f"{lines}<br>Version: {html.escape(eng.manifest['index_version'])} · indexé le {html.escape(eng.manifest.get('built_at', '—'))} · Embedding: {html.escape(eng.manifest.get('model', '—'))}</div>", unsafe_allow_html=True)
 llm = P.Ollama(); llm_models = llm.models()
 with st.sidebar:
     st.header('Génération / التوليد')
@@ -50,10 +59,17 @@ with st.sidebar:
     st.caption(f'Ollama: {llm.status()}')
     st.caption(f"Index: {eng.manifest['index_version']} · {eng.manifest['n_chunks']} chunks · {eng.manifest['model'].split('/')[-1]}")
 
+def show_metadata(m, ui_lang):
+    ar = ui_lang == 'AR'
+    names = (['العنوان', 'الرقم', 'النوع', 'التاريخ', 'اللغة', 'عدد الجريدة الرسمية', 'سنة النشر', 'الصفحات', 'المصدر', 'حالة التحقق'] if ar else
+             ['Titre', 'Numéro', 'Type', 'Date', 'Langue', 'Numéro du JO', 'Année de publication', 'Pages', 'Source', 'Validation'])
+    keys = ['title', 'number', 'type', 'date', 'language', 'issue', 'publication_year', 'pages', 'source_pdf', 'validation_status']
+    block('\n'.join(f"{n} : {m[k] or ('غير متوفر' if ar else 'non disponible')}" for n, k in zip(names, keys)), ui_lang)
+
 def show_hit(h, lang, i=None):
     c = h['citation']; st.markdown(f"<span class='cite'>{html.escape(c['formatted'])}</span>", unsafe_allow_html=True)
     if c.get('table_link_status') in ('review_required',): st.markdown("<div class='warn'>Table: association with the document needs review / الجدول يحتاج مراجعة الارتباط</div>", unsafe_allow_html=True)
-    block(h['text'], lang)
+    block(h['text'], c['language'])
 
 tab_chat, tab_search, tab_src, tab_dash = st.tabs(['💬 Legal AI Chat', '🔎 Legal Search', '📄 Sources & Citations', '📊 Dashboard'])
 def render_assistant(a):
@@ -65,8 +81,10 @@ def render_assistant(a):
     for w in [x for x in a['assessment'] if x.startswith('LOW_CONFIDENCE')]: st.markdown(f"<div class='warn'>{html.escape(w)}</div>", unsafe_allow_html=True)
     if a['mode'] == 'abstained': st.caption('Reason: ' + '; '.join(a['assessment']))
     for n in a.get('retrieval_notes', []): st.caption(n)
+    for m in a.get('documents_metadata', []) if a['mode'] != 'abstained' else []: show_metadata(m, a['language'])
     for e in a['evidence']:
-        with st.expander(f"[{e['ref']}] {e['citation']['formatted']}"): block(e['text'], a['language'])
+        with st.expander(f"[{e['ref']}] {e['citation']['formatted']}", expanded=True):
+            block(e['citation']['document_title'], e['citation']['language']); block(e['text'], e['citation']['language'])
     if a.get('llm_rejected_reasons'): st.warning('LLM answer rejected by the verifier: ' + '; '.join(a['llm_rejected_reasons']))
 with tab_chat:
     if 'history' not in st.session_state: st.session_state.history = []
@@ -120,4 +138,4 @@ with tab_dash:
     st.caption(f"PDF folder years: {sorted({p.split('/')[1] for p in pdfs})} (folder year ≠ legal date)")
     st.write('Chunk unit types', dict(collections.Counter(c['unit_type'] for c in chunks)))
     st.subheader('Known limitations')
-    st.markdown('- Arabic covers 2025 only; French covers 2002-2025.\n- The expanded data is processed automatically and NOT manually reviewed.\n- Arabic OCR text contains some wrong words and numbers.\n- Abstention on absent topics is unreliable.\n- The app does not tell whether a text is still in force.')
+    st.markdown('- The data is processed automatically and NOT manually reviewed.\n- Arabic OCR text contains some wrong words and numbers.\n- Abstention on absent topics is unreliable.\n- The app does not tell whether a text is still in force.')

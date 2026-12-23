@@ -12,7 +12,7 @@ $PY pipeline/run_all.py --verify                    # READ-ONLY: environment, ba
 $PY pipeline/run_all.py --verify --with-tests       # + unit tests (still writes nothing)
 $PY pipeline/run_all.py                             # build only MISSING stages; stops at the first failure; stale outputs are reported, never overwritten
 #   expanded data: add --skip-baseline-check (the md5 baseline describes the 50-PDF data); not verified for the expanded data
-$PY -m unittest discover -s tests                   # 23 tests
+$PY -m unittest discover -s tests                   # 27 tests
 $PY -m streamlit run app.py                         # UI (Chat, Search, Sources, Dashboard)
 ```
 `streamlit` is configured with `.streamlit/config.toml` (`fileWatcherType = none`): this silences non-fatal `torchvision` import errors caused by Streamlit's module watcher on transformers' lazy modules; torchvision is NOT needed for this project.

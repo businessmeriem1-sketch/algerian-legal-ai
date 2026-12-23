@@ -16,6 +16,21 @@ TYPE_FR = {'presidential_decree': 'Décret présidentiel', 'presidential_decrees
            'order': 'Arrêté', 'orders': 'Arrêtés', 'decision': 'Décision', 'decisions': 'Décisions', 'opinion': 'Avis', 'other': 'Texte juridique', 'decree': 'Décret'}
 class IndexMismatchError(RuntimeError): pass
 
+DATE_RE = {'AR': re.compile(r'الموافق\s*(\d{1,2}\s*\S+(?:\s+\S+)?\s+سنة\s*\d{4})'),
+           'FR': re.compile(r'correspondant\s+au\s+((?:1er|\d{1,2})\s+\S+\s+\d{4})', re.I)}
+ART_HEAD = re.compile(r'^\s*(?:الماد\s*ة\s*\S+(?:\s*مكرر(?:\s*\d+)?)?|(?:Article|Art\.)\s*\S+(?:\s+(?:bis|ter|quater))?)\s*[.:：\-–—]*', re.I)
+MAX_DOC_CHUNKS = 8
+
+def document_metadata(chunks):
+    """Metadata of one document from its chunks. A value that cannot be read is None, never guessed."""
+    c = chunks[0]; lang = c['language']; m = DATE_RE[lang].search(c['document_title']); parts = c['pdf_id'].split('/')
+    pages = sorted({p for x in chunks for p in (x.get('source_pages') or [])})
+    return {'document_id': c['document_id'], 'title': c['document_title'], 'number': c.get('document_number'),
+            'type': (TYPE_AR if lang == 'AR' else TYPE_FR).get(c['document_type']), 'date': m.group(1) if m else None,
+            'language': lang, 'issue': parts[-1], 'publication_year': parts[1] if parts[1].isdigit() else None,
+            'pages': f'{pages[0]}–{pages[-1]}' if len(pages) > 1 else (str(pages[0]) if pages else None),
+            'source_pdf': c['pdf_id'] + '.pdf', 'validation_status': c.get('validation_status')}
+
 def index_text(c):
     """Text that is embedded / BM25-indexed. chunk_text itself stays untouched."""
     t = (TYPE_AR if c['language'] == 'AR' else TYPE_FR).get(c['document_type'], '')
@@ -66,14 +81,19 @@ class Engine:
         self.lang_idx = {l: np.array([i for i, c in enumerate(chunks) if c['language'] == l]) for l in ('AR', 'FR')}
         self.bm25 = {l: _BM25([tokenize(index_text(chunks[i]), l) for i in idx]) for l, idx in self.lang_idx.items()}
         self.by_id = {c['chunk_id']: i for i, c in enumerate(chunks)}
+        self.by_number = collections.defaultdict(list)
+        for i, c in enumerate(chunks):
+            n = norm_number(c.get('document_number'))
+            if n: self.by_number[n].append(i)
     @classmethod
     def load(cls, chunks_path=None, index_dir=None, load_model=True):
         chunks_path, index_dir = Path(chunks_path or config.CHUNKS_PATH), Path(index_dir or config.INDEX_DIR)
-        man = json.load(open(index_dir/'index_manifest.json'))
-        chunks = [json.loads(l) for l in open(chunks_path, encoding='utf-8') if l.strip()]
-        if hashlib.md5(open(chunks_path, 'rb').read()).hexdigest() != man['chunks_md5']:
+        man = json.loads((index_dir/'index_manifest.json').read_text(encoding='utf-8'))
+        with open(chunks_path, encoding='utf-8') as f: chunks = [json.loads(l) for l in f if l.strip()]
+        with open(chunks_path, 'rb') as f: digest = hashlib.file_digest(f, 'md5').hexdigest()
+        if digest != man['chunks_md5']:
             raise IndexMismatchError(f'Index {index_dir.name} was built from a different chunk file (md5 mismatch). Rebuild; never mix versions.')
-        ids = json.load(open(index_dir/'chunk_ids.json'))
+        ids = json.loads((index_dir/'chunk_ids.json').read_text(encoding='utf-8'))
         if ids != [c['chunk_id'] for c in chunks]: raise IndexMismatchError('chunk_id order differs between index and chunk file')
         emb = np.load(index_dir/'embeddings.npy')
         if emb.shape != (len(chunks), man['dim']) or not np.isfinite(emb).all(): raise IndexMismatchError('embedding matrix invalid')
@@ -98,19 +118,60 @@ class Engine:
         if filters.get('table_only'): keep &= np.array([self.chunks[i]['unit_type'] == 'TABLE' for i in idx])
         if filters.get('exclude_tables'): keep &= np.array([self.chunks[i]['unit_type'] != 'TABLE' for i in idx])
         return keep, notes
+    def _lookup(self, query, info, lang, num, art, filters, k_docs):
+        """Lookup by document number (and article). Exact metadata match only: no ranking fallback, no embedding model."""
+        res = {'query': query, 'analysis': info, 'language_used': lang, 'mode': 'metadata_lookup', 'notes': [], 'documents': [], 'chunks': [],
+               'status': 'document_not_found', 'other_languages': [], 'evidence_language': lang}
+        everywhere = self.by_number.get(num, [])
+        ids = [i for i in everywhere if self.chunks[i]['language'] == lang]
+        if not ids:
+            res['other_languages'] = sorted({self.chunks[i]['language'] for i in everywhere})
+            if not res['other_languages']:
+                res['notes'].append(f'document number {num} not present in the indexed corpus'); return res
+            res['evidence_language'] = res['other_languages'][0]; ids = [i for i in everywhere if self.chunks[i]['language'] == res['evidence_language']]
+            res['notes'].append(f"document number {num} is not indexed in {lang}; showing the {res['evidence_language']} text")
+        types = filters.get('document_types') or info['document_types']
+        if types:
+            typed = [i for i in ids if self.chunks[i]['document_type'] in types]
+            if typed: ids = typed
+            else: res['notes'].append(f'number {num} exists under another document type than the one requested')
+        by_doc = collections.OrderedDict()
+        for i in ids: by_doc.setdefault(self.chunks[i]['document_id'], []).append(i)
+        res['notes'].append(f'document number {num} matched by metadata')
+        if len(by_doc) > 1: res['notes'].append(f'{len(by_doc)} documents carry number {num}; check the type and title of each')
+        res['status'] = 'article_not_found' if art else 'document'
+        ev = res['evidence_language']
+        bm = None if art else self.bm25[ev].scores(tokenize(query, ev))
+        pos = None if art else {int(i): j for j, i in enumerate(self.lang_idx[ev])}
+        for did, members in by_doc.items():
+            meta = document_metadata([self.chunks[i] for i in members])
+            if art:
+                sel = [i for i in members if self.chunks[i]['unit_type'] == 'ARTICLE' and canon_article(self.chunks[i].get('article_number')) == art]
+                if not sel: continue
+                if not any(ART_HEAD.sub('', self.chunks[i]['chunk_text']).strip() for i in sel):
+                    res['status'] = 'article_empty' if res['status'] != 'article_found' else res['status']; continue
+                res['status'] = 'article_found'
+            else:
+                sel = [i for i in members if self.chunks[i]['chunk_text'].strip()]
+                if filters.get('table_only'): sel = [i for i in sel if self.chunks[i]['unit_type'] == 'TABLE']
+                if len(sel) > MAX_DOC_CHUNKS:
+                    res['notes'].append(f'{did}: showing {MAX_DOC_CHUNKS} of {len(sel)} parts')
+                    sel = sorted(sorted(sel, key=lambda i: -bm[pos[i]])[:MAX_DOC_CHUNKS])
+                if not sel: continue
+            hits = [{'chunk_id': self.chunks[i]['chunk_id'], 'score': 1.0, 'bm25_score': 0.0, 'dense_cosine': None, 'text': self.chunks[i]['chunk_text'],
+                     'unit_type': self.chunks[i]['unit_type'], 'citation': make_citation(self.chunks[i])} for i in sel]
+            res['documents'].append({'document_id': did, 'doc_score': 1.0, 'title': meta['title'], 'document_number': meta['number'],
+                                     'document_type': self.chunks[members[0]]['document_type'], 'metadata': meta, 'chunks': hits})
+        res['documents'] = res['documents'][:k_docs]
+        res['chunks'] = [h for d in res['documents'] for h in d['chunks']]
+        if art: res['notes'].append(f"article {art} of document {num}: {res['status']}")
+        return res
     def search(self, query, k_docs=5, filters=None, mode='hybrid', chunks_per_doc=3, language=None):
         filters = filters or {}; info = analyse_query(query); lang = language or filters.get('language') or info['language'] or 'AR'
-        idx = self.lang_idx[lang]; keep, notes = self._allowed(lang, info, filters)
-        num = norm_number(filters.get('document_number') or info['document_number']); num_matched = False
-        if num:
-            nk = np.array([norm_number(self.chunks[i].get('document_number')) == num for i in idx])
-            if nk.any(): keep &= nk; num_matched = True; notes.append(f'document number {num} matched by metadata')
-            else: notes.append(f'document number {num} not present in the indexed corpus; ranking without number filter')
+        num = norm_number(filters.get('document_number') or info['document_number'])
         art = canon_article(filters.get('article_number') or info['article_number'])
-        if art and num_matched:        # exact lookup "article N of decree X": return that article only (all its parts)
-            ak = np.array([self.chunks[i]['unit_type'] == 'ARTICLE' and canon_article(self.chunks[i].get('article_number')) == art for i in idx])
-            if (keep & ak).any(): keep &= ak; notes.append(f'article {art} of document {num} matched by metadata')
-            else: notes.append(f'article {art} not found in document {num}; returning other chunks of the document')
+        if num: return self._lookup(query, info, lang, num, art, filters, k_docs)
+        idx = self.lang_idx[lang]; keep, notes = self._allowed(lang, info, filters)
         qtok = tokenize(query, lang); bm = self.bm25[lang].scores(qtok)
         bm_m = np.where(keep, bm, -1.0); dn = None
         if mode in ('hybrid', 'dense'):
@@ -141,4 +202,4 @@ class Engine:
                          'document_type': hits[0]['citation']['document_type'], 'chunks': hits[:chunks_per_doc]})
         docs.sort(key=lambda d: -d['doc_score'])
         flat = [h for d in docs[:k_docs] for h in d['chunks']]
-        return {'query': query, 'analysis': info, 'language_used': lang, 'mode': mode, 'notes': notes, 'documents': docs[:k_docs], 'chunks': flat}
+        return {'query': query, 'analysis': info, 'language_used': lang, 'mode': mode, 'notes': notes, 'documents': docs[:k_docs], 'chunks': flat, 'status': 'ranked', 'other_languages': []}
