@@ -1,18 +1,22 @@
 # Algerian Legal AI — MVP (JORADP, Arabic + French)
 
 Evidence-grounded legal search and question answering over the Algerian Official Gazette.
-**Current coverage: 50 of 10,241 PDFs (0.49 %), all from 2025.** Nothing here covers the 1962–2025 archive.
+**Coverage depends on the installed data and is shown in the app header/dashboard.** The verified baseline is 50 of 10,241 PDFs (0.49 %, all 2025); an expanded, *not manually reviewed* dataset (1,964 PDFs) is described in `HANDOFF_AR.md`. Nothing here covers the full 1962–2025 archive.
 
 ## Run
 ```bash
 cd /Users/sa/projects/algerian_legal_ai
 PY=/opt/miniconda3/bin/python3                      # Python 3.13.5, CPU only
 $PY -m pip install -r requirements.txt              # only if a package is missing
-$PY pipeline/run_all.py --verify                    # validate inputs/outputs/index/tests (no rebuild)
-$PY pipeline/run_all.py                             # build only missing stages (never overwrites)
-$PY -m unittest discover -s tests                   # 14 tests
+$PY pipeline/run_all.py --verify                    # READ-ONLY: environment, baseline md5, hash-based freshness of every stage (writes nothing)
+$PY pipeline/run_all.py --verify --with-tests       # + unit tests (still writes nothing)
+$PY pipeline/run_all.py                             # build only MISSING stages; stops at the first failure; stale outputs are reported, never overwritten
+#   expanded data: add --skip-baseline-check (the md5 baseline describes the 50-PDF data); not verified for the expanded data
+$PY -m unittest discover -s tests                   # 23 tests
 $PY -m streamlit run app.py                         # UI (Chat, Search, Sources, Dashboard)
 ```
+`streamlit` is configured with `.streamlit/config.toml` (`fileWatcherType = none`): this silences non-fatal `torchvision` import errors caused by Streamlit's module watcher on transformers' lazy modules; torchvision is NOT needed for this project.
+
 Optional generation: install an Ollama model yourself, then pick it in the sidebar (or `ALAI_LLM_MODEL=...`). Without one, the app shows **extractive evidence with citations only**; it never fabricates an answer.
 
 ## Authoritative files (V3 baseline → final)

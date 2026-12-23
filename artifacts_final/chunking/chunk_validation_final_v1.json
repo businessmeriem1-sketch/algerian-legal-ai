@@ -1,5 +1,6 @@
 {
  "file": "/Users/sa/projects/algerian_legal_ai/artifacts_final/chunking/legal_chunks_final_v1.jsonl",
+ "chunks_md5": "f5bdba14ce47ddf413ca01282551a2c1",
  "chunks": 5385,
  "checks": {
   "required_fields_present": {

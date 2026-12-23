@@ -56,25 +56,29 @@ def show_hit(h, lang, i=None):
     block(h['text'], lang)
 
 tab_chat, tab_search, tab_src, tab_dash = st.tabs(['💬 Legal AI Chat', '🔎 Legal Search', '📄 Sources & Citations', '📊 Dashboard'])
+def render_assistant(a):
+    """One renderer for live and replayed answers. Extractive answers: only the header line is shown as text,
+    the evidence itself is shown ONCE, in the expanders (the answer text also contains it, so it must not be printed twice)."""
+    color = {'abstained': '#b91c1c', 'extractive_evidence_only': '#0369a1', 'llm_grounded': '#15803d'}[a['mode']]
+    st.markdown(f"<span class='badge' style='background:{color}'>{a['mode']}</span>", unsafe_allow_html=True)
+    block(a['answer'].split('\n', 1)[0] if a['mode'] == 'extractive_evidence_only' else a['answer'], a['language'])
+    for w in [x for x in a['assessment'] if x.startswith('LOW_CONFIDENCE')]: st.markdown(f"<div class='warn'>{html.escape(w)}</div>", unsafe_allow_html=True)
+    if a['mode'] == 'abstained': st.caption('Reason: ' + '; '.join(a['assessment']))
+    for n in a.get('retrieval_notes', []): st.caption(n)
+    for e in a['evidence']:
+        with st.expander(f"[{e['ref']}] {e['citation']['formatted']}"): block(e['text'], a['language'])
+    if a.get('llm_rejected_reasons'): st.warning('LLM answer rejected by the verifier: ' + '; '.join(a['llm_rejected_reasons']))
 with tab_chat:
     if 'history' not in st.session_state: st.session_state.history = []
     for m in st.session_state.history:
         with st.chat_message(m['role']):
             if m['role'] == 'user': block(m['content'])
-            else: render = m['data']; block(render['answer'], render['language'])
+            else: render_assistant(m['data'])
     q = st.chat_input('Posez une question juridique / اطرح سؤالا قانونيا')
     if q:
         with st.chat_message('user'): block(q)
         with st.spinner('…'): a = P.answer(q, eng, llm=llm)
-        with st.chat_message('assistant'):
-            color = {'abstained': '#b91c1c', 'extractive_evidence_only': '#0369a1', 'llm_grounded': '#15803d'}[a['mode']]
-            st.markdown(f"<span class='badge' style='background:{color}'>{a['mode']}</span>", unsafe_allow_html=True)
-            block(a['answer'], a['language'])
-            for w in [x for x in a['assessment'] if x.startswith('LOW_CONFIDENCE')]: st.markdown(f"<div class='warn'>{html.escape(w)}</div>", unsafe_allow_html=True)
-            if a['mode'] == 'abstained': st.caption('Reason: ' + '; '.join(a['assessment']))
-            for e in a['evidence']:
-                with st.expander(f"[{e['ref']}] {e['citation']['formatted']}"): block(e['text'], a['language'])
-            if a.get('llm_rejected_reasons'): st.warning('LLM answer rejected by the verifier: ' + '; '.join(a['llm_rejected_reasons']))
+        with st.chat_message('assistant'): render_assistant(a)
         st.session_state.history += [{'role': 'user', 'content': q}, {'role': 'assistant', 'data': a}]
 with tab_search:
     c1, c2, c3, c4 = st.columns([3, 1, 1, 1])

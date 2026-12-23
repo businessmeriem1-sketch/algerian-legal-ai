@@ -43,11 +43,13 @@
 
     mkdir -p extracted_text cleaned_text
     cat bulk/parts/*.jsonl > extracted_text/batch_50_v1.jsonl
-    python3 pipeline/clean_v3.py && python3 pipeline/segment_v3.py && python3 pipeline/repair_arabic_v3_1.py
+    python3 pipeline/clean_v3.py && python3 pipeline/segment_v3.py && python3 pipeline/repair_arabic_v3_1.py --force
     python3 pipeline/chunk_final.py new_chunks
 
 ثم انسخي `new_chunks/legal_chunks_final_v1.jsonl` إلى `artifacts_final/chunking/` وأعيدي بناء الفهرس (بعد إبعاد مجلد `retrieval_v2` القديم).
-لا تستعملي `run_all.py` مع البيانات الجديدة (فيه فحص md5 للبيانات القديمة).
+لا تستعملي `run_all.py` مع البيانات الجديدة إلا بالخيار `--skip-baseline-check` (فحص md5 يخص بيانات الـ50 عدداً)؛ والتحقق من الفهرس والـ chunks فيه غير مختبر على البيانات الجديدة.
+
+ملاحظات بعد التدقيق: `repair_arabic_v3_1.py` صار يرفض استبدال مخرجاته (استعملي `--force` أو مجلداً جديداً)، و`chunk_final.py` يرفض الكتابة إذا وُجد أي من مخرجاته ويكتب ملفاً جديداً `uncovered_content_v1.jsonl` (أسطر لم تدخل أي مقطع).
 
 ## ما يحتاج عملاً
 1. بناء الفهرس وإعادة التقييم بأسئلة جديدة (الأسئلة الحالية بُنيت على البيانات القديمة).

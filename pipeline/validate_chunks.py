@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """validate_chunks: independent automatic diagnostics for a chunk file. NOT a substitute for manual review."""
-import json, re, sys, collections, statistics, random
+import json, re, sys, collections, statistics, random, hashlib
 from pathlib import Path
-R = Path('/Users/sa/projects/algerian_legal_ai')
+R = Path(__file__).resolve().parent.parent
 CH = Path(sys.argv[1]) if len(sys.argv) > 1 else R/'artifacts_final/chunking/legal_chunks_final_v1.jsonl'
 DOCS = R/'artifacts_final/cleaning/documents_v3_1.jsonl'; PAGES = R/'artifacts_final/cleaning/pages_cleaned_v3_1.jsonl'
 L = lambda p: [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
@@ -70,7 +70,7 @@ diag['D002'] = [{'id': c['chunk_id'][-7:], 'unit': c['unit_type'], 'art': c['art
 # known table candidates from the project notes
 cand = [('arabe/2025/JORADP_01', 5), ('arabe/2025/JORADP_02', 14), ('arabe/2025/JORADP_02', 16), ('arabe/2025/JORADP_02', 18), ('arabe/2025/JORADP_02', 8)]
 diag['known_table_candidates'] = {f'{p}:{n}': [(c['document_id'][-10:], c['unit_type'], c['table_link_status']) for c in ch if c['pdf_id'] == p and n in c['source_pages']][:3] for p, n in cand}
-out = {'file': str(CH), 'chunks': len(ch), 'checks': res, 'failed_checks': fails, 'diagnostics': diag, 'status': 'AUTOMATIC DIAGNOSTICS ONLY — no manual review'}
+out = {'file': str(CH), 'chunks_md5': hashlib.md5(open(CH, 'rb').read()).hexdigest(), 'chunks': len(ch), 'checks': res, 'failed_checks': fails, 'diagnostics': diag, 'status': 'AUTOMATIC DIAGNOSTICS ONLY — no manual review'}
 json.dump(out, open(CH.parent/'chunk_validation_final_v1.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps({'failed_checks': fails, **{k: v['pass'] for k, v in res.items()}}, ensure_ascii=False, indent=1))
 print(json.dumps(diag, ensure_ascii=False, indent=1)[:4200])

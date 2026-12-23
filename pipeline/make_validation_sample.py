@@ -3,7 +3,7 @@
 Human columns are left EMPTY on purpose. Nothing here is ground truth until a person fills them."""
 import json, csv, random, collections
 from pathlib import Path
-R = Path('/Users/sa/projects/algerian_legal_ai'); OUT = R/'artifacts_final/evaluation/validation_sample'
+R = Path(__file__).resolve().parent.parent; OUT = R/'artifacts_final/evaluation/validation_sample'
 SEED = 42
 L = lambda p: [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
 pages = L(R/'artifacts_final/cleaning/pages_cleaned_v3_1.jsonl'); docs = L(R/'artifacts_final/cleaning/documents_v3_1.jsonl')

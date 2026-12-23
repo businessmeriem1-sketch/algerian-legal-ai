@@ -1,1 +1,2 @@
-Stages (see ../README.md): clean_v3 → segment_v3 (V3 baseline) → repair_arabic_v3_1 → chunk_final → validate_chunks → ../retrieval/build_index → ../evaluation/*. Orchestrator: run_all.py. Input for extraction must be extracted_text/batch_50_v1.jsonl (never pages.jsonl).
+Stages (see ../README.md): clean_v3 → segment_v3 (V3 baseline, overwrite their outputs by design) → repair_arabic_v3_1 [OUT_DIR] [--force] → chunk_final [OUT_DIR] (refuses to overwrite any output) → validate_chunks → ../retrieval/build_index (refuses to overwrite) → ../evaluation/*.
+Orchestrator: run_all.py (`--verify` is read-only; baseline md5 describes the 50-PDF data). Extraction input must be extracted_text/batch_50_v1.jsonl (never pages.jsonl).

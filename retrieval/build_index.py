@@ -5,7 +5,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import config
 from retrieval.engine import index_text
-def md5(p): return hashlib.md5(open(p, 'rb').read()).hexdigest()
+def md5(p, _b=1 << 20):
+    h = hashlib.md5()
+    with open(p, 'rb') as f:
+        for blk in iter(lambda: f.read(_b), b''): h.update(blk)
+    return h.hexdigest()
 def main():
     out = config.INDEX_DIR; out.mkdir(parents=True, exist_ok=True)
     if (out/'embeddings.npy').exists(): sys.exit(f'REFUSING to overwrite existing index in {out}')

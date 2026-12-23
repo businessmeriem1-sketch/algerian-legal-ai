@@ -7,11 +7,11 @@ Index `retrieval_v2` built from chunk md5 `f5bdba14ce47ddf413ca01282551a2c1`; 67
 
 | category | n | Hit@1 | Hit@3 | Hit@5 | P@5 | R@5 | MRR | chunkHit@3 | lang ok | citation valid | median s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| article_lookup|AR | 9 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.004 |
-| article_lookup|FR | 10 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.004 |
+| article_lookup|AR | 9 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.013 |
+| article_lookup|FR | 10 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.011 |
 | document_number_lookup|AR | 15 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | - | 1 | 1.0 | 0.005 |
 | document_number_lookup|FR | 15 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | - | 1 | 1.0 | 0.004 |
-| negative_absent_topic|AR | 4 | - | - | - | - | - | - | - | 1 | 0.75 | 0.008 |
+| negative_absent_topic|AR | 4 | - | - | - | - | - | - | - | 1 | 0.75 | 0.009 |
 | negative_absent_topic|FR | 4 | - | - | - | - | - | - | - | 1 | 1.0 | 0.007 |
 | topical_text_phrase|AR | 1 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | - | 1 | 1.0 | 0.008 |
 | topical_title_phrase|AR | 5 | 0.8 | 1.0 | 1.0 | 0.8 | 0.8 | 0.867 | - | 1 | 1.0 | 0.008 |
@@ -21,29 +21,29 @@ Index `retrieval_v2` built from chunk md5 `f5bdba14ce47ddf413ca01282551a2c1`; 67
 
 | category | n | Hit@1 | Hit@3 | Hit@5 | P@5 | R@5 | MRR | chunkHit@3 | lang ok | citation valid | median s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| article_lookup|AR | 9 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.035 |
-| article_lookup|FR | 10 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.036 |
+| article_lookup|AR | 9 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.05 |
+| article_lookup|FR | 10 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.045 |
 | document_number_lookup|AR | 15 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | - | 1 | 1.0 | 0.035 |
 | document_number_lookup|FR | 15 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | - | 1 | 1.0 | 0.036 |
 | negative_absent_topic|AR | 4 | - | - | - | - | - | - | - | 1 | 1.0 | 0.038 |
-| negative_absent_topic|FR | 4 | - | - | - | - | - | - | - | 1 | 1.0 | 0.041 |
-| topical_text_phrase|AR | 1 | 0.0 | 1.0 | 1.0 | 0.2 | 0.2 | 0.333 | - | 1 | 1.0 | 0.038 |
-| topical_title_phrase|AR | 5 | 0.2 | 0.4 | 0.8 | 0.4 | 0.4 | 0.4 | - | 1 | 1.0 | 0.038 |
-| topical_title_phrase|FR | 4 | 0.25 | 0.5 | 0.5 | 0.2 | 0.271 | 0.375 | - | 1 | 1.0 | 0.042 |
+| negative_absent_topic|FR | 4 | - | - | - | - | - | - | - | 1 | 1.0 | 0.042 |
+| topical_text_phrase|AR | 1 | 0.0 | 1.0 | 1.0 | 0.2 | 0.2 | 0.333 | - | 1 | 1.0 | 0.039 |
+| topical_title_phrase|AR | 5 | 0.2 | 0.4 | 0.8 | 0.4 | 0.4 | 0.4 | - | 1 | 1.0 | 0.037 |
+| topical_title_phrase|FR | 4 | 0.25 | 0.5 | 0.5 | 0.2 | 0.271 | 0.375 | - | 1 | 1.0 | 0.044 |
 
 ## mode = hybrid
 
 | category | n | Hit@1 | Hit@3 | Hit@5 | P@5 | R@5 | MRR | chunkHit@3 | lang ok | citation valid | median s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| article_lookup|AR | 9 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.034 |
-| article_lookup|FR | 10 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.035 |
-| document_number_lookup|AR | 15 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | - | 1 | 1.0 | 0.033 |
+| article_lookup|AR | 9 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.047 |
+| article_lookup|FR | 10 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1 | 1.0 | 0.045 |
+| document_number_lookup|AR | 15 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | - | 1 | 1.0 | 0.034 |
 | document_number_lookup|FR | 15 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | - | 1 | 1.0 | 0.035 |
-| negative_absent_topic|AR | 4 | - | - | - | - | - | - | - | 1 | 1.0 | 0.048 |
-| negative_absent_topic|FR | 4 | - | - | - | - | - | - | - | 1 | 1.0 | 0.051 |
-| topical_text_phrase|AR | 1 | 1.0 | 1.0 | 1.0 | 0.8 | 0.8 | 1.0 | - | 1 | 1.0 | 0.043 |
+| negative_absent_topic|AR | 4 | - | - | - | - | - | - | - | 1 | 1.0 | 0.046 |
+| negative_absent_topic|FR | 4 | - | - | - | - | - | - | - | 1 | 1.0 | 0.048 |
+| topical_text_phrase|AR | 1 | 1.0 | 1.0 | 1.0 | 0.8 | 0.8 | 1.0 | - | 1 | 1.0 | 0.044 |
 | topical_title_phrase|AR | 5 | 0.8 | 0.8 | 1.0 | 0.8 | 0.8 | 0.85 | - | 1 | 1.0 | 0.046 |
-| topical_title_phrase|FR | 4 | 0.5 | 0.5 | 0.75 | 0.35 | 0.467 | 0.55 | - | 1 | 1.0 | 0.05 |
+| topical_title_phrase|FR | 4 | 0.5 | 0.5 | 0.75 | 0.35 | 0.467 | 0.55 | - | 1 | 1.0 | 0.052 |
 
 ## Exploratory cross-lingual (dense, n=2)
 [

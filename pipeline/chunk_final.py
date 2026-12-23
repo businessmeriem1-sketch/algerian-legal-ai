@@ -26,8 +26,11 @@ def load_jsonl(p):
         return [json.loads(l) for l in f if l.strip()]
 
 
-def md5(p):
-    return hashlib.md5(open(p, 'rb').read()).hexdigest()
+def md5(p, _b=1 << 20):
+    h = hashlib.md5()
+    with open(p, 'rb') as f:
+        for blk in iter(lambda: f.read(_b), b''): h.update(blk)
+    return h.hexdigest()
 
 
 def norm_match(t):
@@ -35,7 +38,7 @@ def norm_match(t):
 
 
 AR_NUM = r'(?:الأولى|الاولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|العاشرة|[0-9٠-٩]+)'
-AR_ARTICLE_RE = re.compile(rf'^\s*الماد\s*ة\s*({AR_NUM})(?:\s*(مكرر|مكرر\s*\d?))?\s*[:：.\-–]?\s*')
+AR_ARTICLE_RE = re.compile(rf'^\s*الماد\s*ة\s*({AR_NUM})(?:\s*(مكرر(?:\s*\d+)?))?\s*[:：.\-–]?\s*')
 FR_ARTICLE_RE = re.compile(r'^\s*(?:Article|Art\.)\s*(1er|premier|[0-9]+)(?:\s+(bis|ter|quater))?\s*[.:\-–—]?\s*', re.I)
 
 
@@ -43,7 +46,7 @@ def detect_article(par, lang):
     m = (AR_ARTICLE_RE if lang == 'AR' else FR_ARTICLE_RE).match(par.strip())
     if not m:
         return None
-    return m.group(1) + ((' ' + m.group(2).strip()) if m.group(2) else '')
+    return m.group(1) + ((' ' + re.sub(r'(مكرر)\s*(\d)', r'\1 \2', re.sub(r'\s+', ' ', m.group(2))).strip()) if m.group(2) else '')
 
 
 def reconstruct(doc, pages_by_pdf):
@@ -209,8 +212,10 @@ def link_table(doc, page_no, table_text, docs_in_pdf, prev_table_status):
 def main(out_dir=OUT):
     out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir/'legal_chunks_final_v1.jsonl'
-    if out_path.exists():
-        sys.exit(f'REFUSING to overwrite {out_path}. Use a new directory.')
+    outputs = [out_path, out_dir/'unassigned_pages_v1.jsonl', out_dir/'uncovered_content_v1.jsonl', out_dir/'chunking_final_report.json']
+    existing = [str(o) for o in outputs if o.exists()]
+    if existing:
+        sys.exit(f'REFUSING to overwrite existing outputs {existing}. Use a new directory.')
     for p in (IN_DOCS, IN_PAGES):
         if not p.exists():
             sys.exit(f'Missing input: {p}. Run pipeline/repair_arabic_v3_1.py first.')
@@ -268,6 +273,8 @@ def main(out_dir=OUT):
                     'chunking_version': VERSION,
                 })
 
+    if not chunks:
+        sys.exit('No chunks produced: check the inputs (empty documents file?). Nothing was written.')
     covered = collections.defaultdict(list)
     for d in docs:
         covered[d['pdf_id']].append((d['start_page'], d['end_page']))
@@ -276,6 +283,26 @@ def main(out_dir=OUT):
                    'reason': 'page outside every document page range produced by segment_v3', 'text': p['cleaned_text']}
                   for p in pages if p['rag_status'] in ('INCLUDE', 'REVIEW') and p['page_type'] not in ('TOC', 'COVER')
                   and not any(a <= p['page'] <= b for a, b in covered[p['pdf_id']])]
+    # content that is inside a document page range but present in NO document body/title (never silently dropped)
+    body_sets = {d['document_id']: {norm_match(x) for x in d['document_body'].split('\n') if x.strip()} for d in docs}
+    titles = {d['document_id']: norm_match(d['title']) for d in docs}
+    uncovered = []
+    for p in pages:
+        hits = [d for d in docs_by_pdf[p['pdf_id']] if d['start_page'] <= p['page'] <= d['end_page']]
+        if not hits:
+            continue
+        if not (p['rag_status'] in ('INCLUDE', 'REVIEW') and p['page_type'] not in ('TOC', 'COVER')):
+            uncovered.append({'pdf_id': p['pdf_id'], 'page': p['page'], 'language': p['language'], 'status': 'excluded_inside_document_range',
+                              'page_type': p['page_type'], 'rag_status': p['rag_status'], 'document_ids': [h['document_id'] for h in hits], 'lines': [p['cleaned_text']]})
+            continue
+        lines = [norm_match(x) for x in p['cleaned_text'].split('\n') if x.strip()]
+        miss = [l for l in lines if not any(l in body_sets[h['document_id']] or l.startswith(titles[h['document_id']]) or titles[h['document_id']].startswith(l) for h in hits)]
+        if miss:
+            uncovered.append({'pdf_id': p['pdf_id'], 'page': p['page'], 'language': p['language'], 'status': 'partial_page_uncovered_lines', 'page_type': p['page_type'],
+                              'document_ids': [h['document_id'] for h in hits], 'n_lines_total': len(lines), 'n_lines_uncovered': len(miss), 'lines': miss})
+    with open(out_dir/'uncovered_content_v1.jsonl', 'w', encoding='utf-8') as f:
+        for u in uncovered:
+            f.write(json.dumps(u, ensure_ascii=False) + '\n')
     with open(out_path, 'w', encoding='utf-8') as f:
         for c in chunks:
             f.write(json.dumps(c, ensure_ascii=False) + '\n')
@@ -290,6 +317,8 @@ def main(out_dir=OUT):
         'table_units_by_link_status': {k.replace('table_units_', ''): v for k, v in stats.items() if k.startswith('table_units_')},
         'paragraphs_matched': stats['paragraphs_matched'], 'paragraphs_unmatched': stats['paragraphs_unmatched'],
         'unassigned_pages': len(unassigned), 'unassigned_by_type': dict(collections.Counter(u['page_type'] for u in unassigned)),
+        'uncovered_content': dict(collections.Counter(u['status'] for u in uncovered)),
+        'uncovered_lines': sum(u.get('n_lines_uncovered', 0) for u in uncovered),
         'max_chunk_chars': max(c['char_count'] for c in chunks), 'output_md5': md5(out_path),
     }
     json.dump(rep, open(out_dir/'chunking_final_report.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

@@ -1,0 +1,6 @@
+# The default file watcher walks sys.modules and calls hasattr(module, '__path__'); with transformers' lazy modules this imports
+# image-processing submodules that need torchvision (not required by this project) and floods the log with non-fatal errors.
+[server]
+fileWatcherType = "none"
+[browser]
+gatherUsageStats = false

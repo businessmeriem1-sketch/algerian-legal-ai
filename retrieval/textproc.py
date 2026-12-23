@@ -53,10 +53,17 @@ def analyse_query(q):
     a = (ART_AR if lang == 'AR' else ART_FR).search(q0)
     if a:
         v = a.group(1)
-        info['article_number'] = 'الأولى' if v in ('الأولى', 'الاولى') else ('1' if v.lower() in ('premier', '1er') else v)
+        info['article_number'] = canon_article(v)
     y = YEAR_RE.search(q0)
     if y and not (m and y.group(1) in m.group(0)): info['year'] = int(y.group(1))
     return info
+def canon_article(a):
+    """Canonical form of an article number so that metadata ('1er', 'الأولى', 'premier', '1') and queries compare equal.
+    'مكرر'/'bis' suffixes (and their digit) are kept: '5 مكرر 1' != '5 مكرر'."""
+    if a is None: return None
+    s = re.sub(r'\s+', ' ', _digits(str(a))).strip().lower().replace('الاولى', 'الأولى')
+    s = re.sub(r'^(?:1er|premier|الأولى)(?=\s|$)', '1', s)
+    return s or None
 def number_year(number):
     """Enactment year encoded in a document number like '25-05' -> 2025. None if no number."""
     if not number: return None

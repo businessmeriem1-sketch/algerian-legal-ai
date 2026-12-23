@@ -52,4 +52,57 @@ class UI(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
         at = AppTest.from_file(str(ROOT/'app.py'), default_timeout=180).run(); self.assertEqual(len(at.exception), 0)
         at.chat_input[0].set_value('ما موضوع المرسوم الرئاسي رقم 24-433؟').run(); self.assertEqual(len(at.exception), 0)
+
+class Fixes(unittest.TestCase):
+    """Regression tests for the audit fixes."""
+    @classmethod
+    def setUpClass(cls): cls.eng = Engine.load()
+    def test_canon_article(self):
+        for x in ('1er', 'premier', 'الأولى', 'الاولى', '١', '1', 'Premier'): self.assertEqual(T.canon_article(x), '1', x)
+        self.assertEqual(T.canon_article('5 مكرر 1'), '5 مكرر 1'); self.assertNotEqual(T.canon_article('5 مكرر 1'), T.canon_article('5 مكرر 2'))
+    def test_bis_article_numbers_are_distinct(self):
+        from pipeline import chunk_final as CF
+        a, b, c = (CF.detect_article(t, 'AR') for t in ('المادة 5 مكرر : x', 'المادة 5 مكرر 1 : x', 'المادة 5 مكرر2 : x'))
+        self.assertEqual((a, b, c), ('5 مكرر', '5 مكرر 1', '5 مكرر 2'))
+        self.assertEqual(CF.detect_article('Article 3 bis. x', 'FR'), '3 bis')
+    def test_exact_article_lookup_returns_only_that_article(self):
+        r = self.eng.search('ماذا تنص المادة 3 من المرسوم الرئاسي رقم 24-433؟')
+        self.assertEqual({h['citation']['article_number'] for h in r['chunks']}, {'3'}); self.assertTrue(any('article 3 of document' in n for n in r['notes']))
+    def test_french_article_premier_matches_1er_metadata(self):
+        c = next(x for x in self.eng.chunks if x['language'] == 'FR' and x['unit_type'] == 'ARTICLE' and x['article_number'] == '1er' and x['document_number'] and x['document_type'] in ('presidential_decree', 'executive_decree'))
+        t = 'décret présidentiel' if c['document_type'] == 'presidential_decree' else 'décret exécutif'
+        r = self.eng.search(f"Que prévoit l'article premier du {t} n° {c['document_number']} ?")
+        self.assertIn(c['chunk_id'], {h['chunk_id'] for h in r['chunks']}); self.assertEqual({h['citation']['article_number'] for h in r['chunks']}, {'1er'})
+    def test_missing_article_falls_back_with_note(self):
+        r = self.eng.search('ماذا تنص المادة 999 من المرسوم الرئاسي رقم 24-433؟'); self.assertTrue(r['chunks']); self.assertTrue(any('not found in document' in n for n in r['notes']))
+    def test_chunk_final_guards(self):
+        from pipeline import chunk_final as CF
+        d = Path(tempfile.mkdtemp()); (d/'docs.jsonl').write_text(''); (d/'pages.jsonl').write_text('')
+        old = (CF.IN_DOCS, CF.IN_PAGES); CF.IN_DOCS, CF.IN_PAGES = d/'docs.jsonl', d/'pages.jsonl'
+        try:
+            with self.assertRaises(SystemExit) as cm: CF.main(d/'out')
+            self.assertIn('No chunks produced', str(cm.exception)); self.assertFalse((d/'out'/'legal_chunks_final_v1.jsonl').exists())
+            (d/'out2').mkdir(); (d/'out2'/'unassigned_pages_v1.jsonl').write_text('KEEP')
+            with self.assertRaises(SystemExit) as cm: CF.main(d/'out2')
+            self.assertIn('REFUSING', str(cm.exception)); self.assertEqual((d/'out2'/'unassigned_pages_v1.jsonl').read_text(), 'KEEP')
+        finally: CF.IN_DOCS, CF.IN_PAGES = old
+    def test_repair_refuses_overwrite_and_creates_dir(self):
+        import subprocess
+        d = Path(tempfile.mkdtemp())/'new'/'nested'; d.parent.mkdir(); (d.parent/'x').mkdir()
+        (d).mkdir(); (d/'pages_cleaned_v3_1.jsonl').write_text('KEEP')
+        p = subprocess.run([sys.executable, str(ROOT/'pipeline/repair_arabic_v3_1.py'), str(d)], capture_output=True, text=True, env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'})
+        self.assertNotEqual(p.returncode, 0); self.assertIn('REFUSING', p.stderr + p.stdout); self.assertEqual((d/'pages_cleaned_v3_1.jsonl').read_text(), 'KEEP')
+    def test_run_all_verify_is_read_only_and_checks_environment_first(self):
+        import subprocess
+        before = sorted(p.name for p in (ROOT/'logs').glob('*')) if (ROOT/'logs').exists() else None
+        p = subprocess.run([sys.executable, str(ROOT/'pipeline/run_all.py'), '--verify'], capture_output=True, text=True, env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'})
+        self.assertIn(p.returncode, (0, 1)); self.assertEqual(before, sorted(p.name for p in (ROOT/'logs').glob('*')) if (ROOT/'logs').exists() else None)
+        if Path('/usr/bin/python3').exists():
+            q = subprocess.run(['/usr/bin/python3', str(ROOT/'pipeline/run_all.py'), '--verify'], capture_output=True, text=True); self.assertEqual(q.returncode, 2); self.assertNotIn('legal-aware chunking', q.stdout)
+    def test_ui_evidence_rendered_once(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT/'app.py'), default_timeout=180).run(); at.chat_input[0].set_value('ماذا تنص المادة 3 من المرسوم الرئاسي رقم 24-433؟').run()
+        self.assertEqual(sum(m.value.count('[E1]') for m in at.markdown), 0); self.assertEqual(sum(1 for e in at.expander if e.label.startswith('[E1]')), 1); self.assertEqual(len(at.exception), 0)
+        at.run(); self.assertEqual(sum(1 for e in at.expander if e.label.startswith('[E1]')), 1)
+
 if __name__ == '__main__': unittest.main()

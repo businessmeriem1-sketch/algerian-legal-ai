@@ -2,7 +2,7 @@
 """Compute metrics ONLY from filled HUMAN_* columns. Blank columns => 'NOT REVIEWED' (never invented)."""
 import csv, json, collections
 from pathlib import Path
-D = Path('/Users/sa/projects/algerian_legal_ai/artifacts_final/evaluation/validation_sample')
+D = Path(__file__).resolve().parent.parent/'artifacts_final/evaluation/validation_sample'
 def prf(y_true, y_pred):
     labels = sorted(set(y_true) | set(y_pred)); cm = collections.Counter(zip(y_true, y_pred)); out = {}
     for l in labels:

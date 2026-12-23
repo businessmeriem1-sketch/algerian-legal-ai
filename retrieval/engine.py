@@ -6,7 +6,7 @@ import numpy as np
 from scipy import sparse
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import config
-from retrieval.textproc import tokenize, analyse_query, number_year, norm_number, detect_language
+from retrieval.textproc import tokenize, analyse_query, number_year, norm_number, detect_language, canon_article
 
 TYPE_AR = {'presidential_decree': 'مرسوم رئاسي', 'presidential_decrees': 'مراسيم رئاسية', 'executive_decree': 'مرسوم تنفيذي', 'executive_decrees': 'مراسيم تنفيذية',
            'legislative_decree': 'مرسوم تشريعي', 'organic_law': 'قانون عضوي', 'law': 'قانون', 'ordinance': 'أمر', 'joint_ministerial_order': 'قرار وزاري مشترك',
@@ -101,12 +101,16 @@ class Engine:
     def search(self, query, k_docs=5, filters=None, mode='hybrid', chunks_per_doc=3, language=None):
         filters = filters or {}; info = analyse_query(query); lang = language or filters.get('language') or info['language'] or 'AR'
         idx = self.lang_idx[lang]; keep, notes = self._allowed(lang, info, filters)
-        num = norm_number(filters.get('document_number') or info['document_number'])
+        num = norm_number(filters.get('document_number') or info['document_number']); num_matched = False
         if num:
             nk = np.array([norm_number(self.chunks[i].get('document_number')) == num for i in idx])
-            if nk.any(): keep &= nk; notes.append(f'document number {num} matched by metadata')
+            if nk.any(): keep &= nk; num_matched = True; notes.append(f'document number {num} matched by metadata')
             else: notes.append(f'document number {num} not present in the indexed corpus; ranking without number filter')
-        art = filters.get('article_number') or info['article_number']
+        art = canon_article(filters.get('article_number') or info['article_number'])
+        if art and num_matched:        # exact lookup "article N of decree X": return that article only (all its parts)
+            ak = np.array([self.chunks[i]['unit_type'] == 'ARTICLE' and canon_article(self.chunks[i].get('article_number')) == art for i in idx])
+            if (keep & ak).any(): keep &= ak; notes.append(f'article {art} of document {num} matched by metadata')
+            else: notes.append(f'article {art} not found in document {num}; returning other chunks of the document')
         qtok = tokenize(query, lang); bm = self.bm25[lang].scores(qtok)
         bm_m = np.where(keep, bm, -1.0); dn = None
         if mode in ('hybrid', 'dense'):
@@ -121,7 +125,7 @@ class Engine:
         if art:
             for j in fused:
                 c = self.chunks[idx[j]]
-                if c['unit_type'] == 'ARTICLE' and str(c.get('article_number')) == art: fused[j] += 0.02
+                if c['unit_type'] == 'ARTICLE' and canon_article(c.get('article_number')) == art: fused[j] += 0.02
         seen, per_doc = set(), collections.OrderedDict()
         for j, s in sorted(fused.items(), key=lambda kv: -kv[1]):
             c = self.chunks[idx[j]]; h = hashlib.md5(re.sub(r'\s+', ' ', c['chunk_text']).encode()).hexdigest()

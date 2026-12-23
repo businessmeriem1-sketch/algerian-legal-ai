@@ -28,7 +28,7 @@
     "chunk_hit@5": 1.0,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.004
+    "median_seconds": 0.013
    },
    "article_lookup|FR": {
     "n": 10,
@@ -42,7 +42,7 @@
     "chunk_hit@5": 1.0,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.004
+    "median_seconds": 0.011
    },
    "document_number_lookup|AR": {
     "n": 15,
@@ -72,7 +72,7 @@
     "n": 4,
     "language_correct": 1,
     "citation_valid_rate": 0.75,
-    "median_seconds": 0.008
+    "median_seconds": 0.009
    },
    "negative_absent_topic|FR": {
     "n": 4,
@@ -130,7 +130,7 @@
     "chunk_hit@5": 1.0,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.035
+    "median_seconds": 0.05
    },
    "article_lookup|FR": {
     "n": 10,
@@ -144,7 +144,7 @@
     "chunk_hit@5": 1.0,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.036
+    "median_seconds": 0.045
    },
    "document_number_lookup|AR": {
     "n": 15,
@@ -180,7 +180,7 @@
     "n": 4,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.041
+    "median_seconds": 0.042
    },
    "topical_text_phrase|AR": {
     "n": 1,
@@ -192,7 +192,7 @@
     "mrr": 0.333,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.038
+    "median_seconds": 0.039
    },
    "topical_title_phrase|AR": {
     "n": 5,
@@ -204,7 +204,7 @@
     "mrr": 0.4,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.038
+    "median_seconds": 0.037
    },
    "topical_title_phrase|FR": {
     "n": 4,
@@ -216,7 +216,7 @@
     "mrr": 0.375,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.042
+    "median_seconds": 0.044
    }
   },
   "hybrid": {
@@ -232,7 +232,7 @@
     "chunk_hit@5": 1.0,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.034
+    "median_seconds": 0.047
    },
    "article_lookup|FR": {
     "n": 10,
@@ -246,7 +246,7 @@
     "chunk_hit@5": 1.0,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.035
+    "median_seconds": 0.045
    },
    "document_number_lookup|AR": {
     "n": 15,
@@ -258,7 +258,7 @@
     "mrr": 1.0,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.033
+    "median_seconds": 0.034
    },
    "document_number_lookup|FR": {
     "n": 15,
@@ -276,13 +276,13 @@
     "n": 4,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.048
+    "median_seconds": 0.046
    },
    "negative_absent_topic|FR": {
     "n": 4,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.051
+    "median_seconds": 0.048
    },
    "topical_text_phrase|AR": {
     "n": 1,
@@ -294,7 +294,7 @@
     "mrr": 1.0,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.043
+    "median_seconds": 0.044
    },
    "topical_title_phrase|AR": {
     "n": 5,
@@ -318,7 +318,7 @@
     "mrr": 0.55,
     "language_correct": 1,
     "citation_valid_rate": 1.0,
-    "median_seconds": 0.05
+    "median_seconds": 0.052
    }
   }
  },
@@ -420,7 +420,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.005,
    "top_docs": [
     "arabe_2025_JORADP_16_D002"
    ],
@@ -466,7 +466,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.005,
    "top_docs": [
     "arabe_2025_JORADP_53_D003"
    ],
@@ -788,7 +788,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.004,
    "top_docs": [
     "arabe_2025_JORADP_01_D002"
    ],
@@ -834,7 +834,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.004,
    "top_docs": [
     "arabe_2025_JORADP_14_D004"
    ],
@@ -926,7 +926,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.004,
    "top_docs": [
     "arabe_2025_JORADP_29_D002"
    ],
@@ -1018,7 +1018,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.005,
    "top_docs": [
     "arabe_2025_JORADP_16_D001"
    ],
@@ -1064,7 +1064,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.013,
    "top_docs": [
     "arabe_2025_JORADP_25_D003"
    ],
@@ -1074,23 +1074,12 @@
      0.03639,
      25.027,
      null
-    ],
-    [
-     "arabe_2025_JORADP_25_D003_F1_C002",
-     0.01613,
-     22.953,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_25_D003_F1_C001",
-     0.01587,
-     18.66,
-     null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-124 matched by metadata"
+    "document number 25-124 matched by metadata",
+    "article 2 of document 25-124 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -1112,33 +1101,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.013,
    "top_docs": [
     "arabe_2025_JORADP_17_D001"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_17_D001_F1_C003",
-     0.03471,
+     0.03639,
      17.592,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_17_D001_F1_C006",
-     0.01639,
-     20.99,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_17_D001_F1_C009",
-     0.01613,
-     20.377,
      null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-95 matched by metadata"
+    "document number 25-95 matched by metadata",
+    "article 2 of document 25-95 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -1160,33 +1138,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.014,
    "top_docs": [
     "arabe_2025_JORADP_24_D003"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_24_D003_F1_C003",
-     0.03515,
+     0.03639,
      21.488,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_24_D003_F1_C004",
-     0.01639,
-     24.654,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_24_D003_F1_C005",
-     0.01613,
-     24.247,
      null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-113 matched by metadata"
+    "document number 25-113 matched by metadata",
+    "article 2 of document 25-113 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -1208,7 +1175,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.013,
    "top_docs": [
     "arabe_2025_JORADP_38_D008"
    ],
@@ -1218,23 +1185,12 @@
      0.03639,
      22.198,
      null
-    ],
-    [
-     "arabe_2025_JORADP_38_D008_F1_C009",
-     0.01613,
-     20.96,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_38_D008_F1_C006",
-     0.01587,
-     20.776,
-     null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-161 matched by metadata"
+    "document number 25-161 matched by metadata",
+    "article 2 of document 25-161 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -1256,7 +1212,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.013,
    "top_docs": [
     "arabe_2025_JORADP_43_D003"
    ],
@@ -1266,23 +1222,12 @@
      0.03639,
      23.87,
      null
-    ],
-    [
-     "arabe_2025_JORADP_43_D003_F1_C009",
-     0.01613,
-     23.203,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_43_D003_F1_C010",
-     0.01587,
-     22.614,
-     null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-165 matched by metadata"
+    "document number 25-165 matched by metadata",
+    "article 2 of document 25-165 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -1304,7 +1249,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.013,
    "top_docs": [
     "arabe_2025_JORADP_25_D001"
    ],
@@ -1314,23 +1259,12 @@
      0.03639,
      26.39,
      null
-    ],
-    [
-     "arabe_2025_JORADP_25_D001_F1_C002",
-     0.01613,
-     24.356,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_25_D001_F1_C004",
-     0.01587,
-     20.068,
-     null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-122 matched by metadata"
+    "document number 25-122 matched by metadata",
+    "article 2 of document 25-122 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -1352,7 +1286,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.013,
    "top_docs": [
     "arabe_2025_JORADP_01_D003"
    ],
@@ -1362,23 +1296,12 @@
      0.03639,
      27.533,
      null
-    ],
-    [
-     "arabe_2025_JORADP_01_D003_F1_C004",
-     0.01613,
-     26.416,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_01_D003_F1_C002",
-     0.01587,
-     25.669,
-     null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 24-434 matched by metadata"
+    "document number 24-434 matched by metadata",
+    "article 2 of document 24-434 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -1400,33 +1323,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.014,
    "top_docs": [
     "arabe_2025_JORADP_25_D005"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_25_D005_F1_C003",
-     0.03613,
+     0.03639,
      23.997,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_25_D005_F1_C004",
-     0.01639,
-     24.026,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_25_D005_F1_C002",
-     0.01587,
-     22.805,
      null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-126 matched by metadata"
+    "document number 25-126 matched by metadata",
+    "article 2 of document 25-126 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -1448,7 +1360,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.013,
    "top_docs": [
     "arabe_2025_JORADP_21_D001"
    ],
@@ -1461,20 +1373,15 @@
     ],
     [
      "arabe_2025_JORADP_21_D001_F1_C002",
-     0.03449,
+     0.03613,
      20.348,
-     null
-    ],
-    [
-     "arabe_2025_JORADP_21_D001_F1_C009",
-     0.01613,
-     22.864,
      null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-106 matched by metadata"
+    "document number 25-106 matched by metadata",
+    "article 2 of document 25-106 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -1680,7 +1587,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.003,
    "top_docs": [
     "francais_2025_JORADP_07_D004"
    ],
@@ -2048,7 +1955,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.006,
    "top_docs": [
     "francais_2025_JORADP_45_D005"
    ],
@@ -2140,7 +2047,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.006,
+   "seconds": 0.005,
    "top_docs": [
     "francais_2025_JORADP_51_D001"
    ],
@@ -2186,7 +2093,7 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_49_D002"
    ],
@@ -2196,23 +2103,12 @@
      0.03639,
      19.152,
      null
-    ],
-    [
-     "francais_2025_JORADP_49_D002_F1_C007",
-     0.01613,
-     18.775,
-     null
-    ],
-    [
-     "francais_2025_JORADP_49_D002_F1_C008",
-     0.01587,
-     18.688,
-     null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-195 matched by metadata"
+    "document number 25-195 matched by metadata",
+    "article 2 of document 25-195 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -2234,7 +2130,7 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_03_D001"
    ],
@@ -2244,23 +2140,12 @@
      0.03639,
      22.588,
      null
-    ],
-    [
-     "francais_2025_JORADP_03_D001_F1_C005",
-     0.01613,
-     19.262,
-     null
-    ],
-    [
-     "francais_2025_JORADP_03_D001_F1_C003",
-     0.01587,
-     19.002,
-     null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-53 matched by metadata"
+    "document number 25-53 matched by metadata",
+    "article 2 of document 25-53 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -2282,7 +2167,7 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_14_D004"
    ],
@@ -2295,20 +2180,15 @@
     ],
     [
      "francais_2025_JORADP_14_D004_F1_C003",
-     0.03538,
+     0.03613,
      14.424,
-     null
-    ],
-    [
-     "francais_2025_JORADP_14_D004_F1_C005",
-     0.01613,
-     18.858,
      null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-90 matched by metadata"
+    "document number 25-90 matched by metadata",
+    "article 2 of document 25-90 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -2330,33 +2210,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_28_D001"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_28_D001_F1_C004",
-     0.03587,
+     0.03639,
      18.162,
-     null
-    ],
-    [
-     "francais_2025_JORADP_28_D001_F1_C005",
-     0.01639,
-     20.542,
-     null
-    ],
-    [
-     "francais_2025_JORADP_28_D001_F1_C003",
-     0.01613,
-     19.233,
      null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-135 matched by metadata"
+    "document number 25-135 matched by metadata",
+    "article 2 of document 25-135 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -2378,33 +2247,28 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_46_D006"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_46_D006_F1_C003",
-     0.03587,
+     0.03639,
      21.137,
      null
     ],
     [
      "francais_2025_JORADP_46_D006_F1_C005",
-     0.03563,
+     0.03613,
      19.219,
-     null
-    ],
-    [
-     "francais_2025_JORADP_46_D006_F1_C002",
-     0.01639,
-     22.856,
      null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-194 matched by metadata"
+    "document number 25-194 matched by metadata",
+    "article 2 of document 25-194 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -2426,7 +2290,7 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.006,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_37_D003"
    ],
@@ -2436,23 +2300,12 @@
      0.03639,
      19.969,
      null
-    ],
-    [
-     "francais_2025_JORADP_37_D003_F1_C004",
-     0.01613,
-     18.584,
-     null
-    ],
-    [
-     "francais_2025_JORADP_37_D003_F1_C002",
-     0.01587,
-     18.133,
-     null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-155 matched by metadata"
+    "document number 25-155 matched by metadata",
+    "article 2 of document 25-155 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -2474,7 +2327,7 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_49_D005"
    ],
@@ -2484,23 +2337,12 @@
      0.03639,
      19.468,
      null
-    ],
-    [
-     "francais_2025_JORADP_49_D005_F1_C018",
-     0.01613,
-     18.581,
-     null
-    ],
-    [
-     "francais_2025_JORADP_49_D005_F1_C016",
-     0.01587,
-     17.977,
-     null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-198 matched by metadata"
+    "document number 25-198 matched by metadata",
+    "article 2 of document 25-198 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -2522,33 +2364,34 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.005,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_45_D004"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_45_D004_F1_C004",
-     0.03563,
+     0.03639,
      17.544,
      null
     ],
     [
      "francais_2025_JORADP_45_D004_F1_C019",
-     0.03389,
+     0.03613,
      14.546,
      null
     ],
     [
      "francais_2025_JORADP_45_D004_F1_C003",
-     0.0337,
+     0.03587,
      14.272,
      null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-187 matched by metadata"
+    "document number 25-187 matched by metadata",
+    "article 2 of document 25-187 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -2570,7 +2413,7 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_45_D006"
    ],
@@ -2580,23 +2423,12 @@
      0.03639,
      20.55,
      null
-    ],
-    [
-     "francais_2025_JORADP_45_D006_F1_C006",
-     0.01613,
-     19.493,
-     null
-    ],
-    [
-     "francais_2025_JORADP_45_D006_F1_C012",
-     0.01587,
-     19.379,
-     null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-189 matched by metadata"
+    "document number 25-189 matched by metadata",
+    "article 2 of document 25-189 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -2618,7 +2450,7 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.004,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_14_D001"
    ],
@@ -2631,20 +2463,15 @@
     ],
     [
      "francais_2025_JORADP_14_D001_F1_C006",
-     0.03538,
+     0.03613,
      20.992,
-     null
-    ],
-    [
-     "francais_2025_JORADP_14_D001_F1_C007",
-     0.01613,
-     23.007,
      null
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 24-442 matched by metadata"
+    "document number 24-442 matched by metadata",
+    "article 2 of document 24-442 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -2714,7 +2541,7 @@
    "category": "topical_title_phrase",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.011,
+   "seconds": 0.01,
    "top_docs": [
     "arabe_2025_JORADP_02_D013",
     "arabe_2025_JORADP_02_D005",
@@ -2954,7 +2781,7 @@
    "category": "topical_title_phrase",
    "language": "FR",
    "mode": "bm25",
-   "seconds": 0.01,
+   "seconds": 0.011,
    "top_docs": [
     "francais_2025_JORADP_45_D008",
     "francais_2025_JORADP_46_D007",
@@ -3184,7 +3011,7 @@
    "category": "negative_absent_topic",
    "language": "AR",
    "mode": "bm25",
-   "seconds": 0.008,
+   "seconds": 0.009,
    "top_docs": [
     "arabe_2025_JORADP_18_D003",
     "arabe_2025_JORADP_18_D001",
@@ -3425,7 +3252,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 11.582,
+   "seconds": 11.609,
    "top_docs": [
     "arabe_2025_JORADP_18_D002"
    ],
@@ -3471,7 +3298,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.04,
+   "seconds": 0.042,
    "top_docs": [
     "arabe_2025_JORADP_16_D002"
    ],
@@ -3609,7 +3436,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.032,
+   "seconds": 0.036,
    "top_docs": [
     "arabe_2025_JORADP_40_D002"
    ],
@@ -3655,7 +3482,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.036,
+   "seconds": 0.038,
    "top_docs": [
     "arabe_2025_JORADP_46_D002"
    ],
@@ -3701,7 +3528,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.033,
+   "seconds": 0.035,
    "top_docs": [
     "arabe_2025_JORADP_14_D003"
    ],
@@ -3747,7 +3574,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.037,
+   "seconds": 0.035,
    "top_docs": [
     "arabe_2025_JORADP_45_D004"
    ],
@@ -3793,7 +3620,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.036,
+   "seconds": 0.035,
    "top_docs": [
     "arabe_2025_JORADP_44_D001"
    ],
@@ -3839,7 +3666,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.032,
+   "seconds": 0.034,
    "top_docs": [
     "arabe_2025_JORADP_01_D002"
    ],
@@ -3885,7 +3712,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.035,
+   "seconds": 0.032,
    "top_docs": [
     "arabe_2025_JORADP_14_D004"
    ],
@@ -3931,7 +3758,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.035,
+   "seconds": 0.034,
    "top_docs": [
     "arabe_2025_JORADP_01_D001"
    ],
@@ -3977,7 +3804,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.034,
+   "seconds": 0.033,
    "top_docs": [
     "arabe_2025_JORADP_29_D002"
    ],
@@ -4069,7 +3896,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.034,
+   "seconds": 0.035,
    "top_docs": [
     "arabe_2025_JORADP_16_D001"
    ],
@@ -4115,7 +3942,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.037,
+   "seconds": 0.053,
    "top_docs": [
     "arabe_2025_JORADP_25_D003"
    ],
@@ -4125,23 +3952,12 @@
      0.03639,
      25.027,
      0.6884
-    ],
-    [
-     "arabe_2025_JORADP_25_D003_F1_C002",
-     0.01613,
-     22.953,
-     0.63
-    ],
-    [
-     "arabe_2025_JORADP_25_D003_F1_C001",
-     0.01587,
-     18.66,
-     0.5544
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-124 matched by metadata"
+    "document number 25-124 matched by metadata",
+    "article 2 of document 25-124 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -4163,33 +3979,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.036,
+   "seconds": 0.049,
    "top_docs": [
     "arabe_2025_JORADP_17_D001"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_17_D001_F1_C003",
-     0.03449,
+     0.03639,
      17.592,
      0.5075
-    ],
-    [
-     "arabe_2025_JORADP_17_D001_F1_C001",
-     0.01639,
-     18.141,
-     0.621
-    ],
-    [
-     "arabe_2025_JORADP_17_D001_F1_C008",
-     0.01613,
-     20.019,
-     0.5881
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-95 matched by metadata"
+    "document number 25-95 matched by metadata",
+    "article 2 of document 25-95 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -4211,33 +4016,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.034,
+   "seconds": 0.049,
    "top_docs": [
     "arabe_2025_JORADP_24_D003"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_24_D003_F1_C003",
-     0.03493,
+     0.03639,
      21.488,
      0.1723
-    ],
-    [
-     "arabe_2025_JORADP_24_D003_F1_C002",
-     0.01639,
-     23.182,
-     0.5973
-    ],
-    [
-     "arabe_2025_JORADP_24_D003_F1_C005",
-     0.01613,
-     24.247,
-     0.5945
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-113 matched by metadata"
+    "document number 25-113 matched by metadata",
+    "article 2 of document 25-113 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -4259,33 +4053,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.037,
+   "seconds": 0.046,
    "top_docs": [
     "arabe_2025_JORADP_38_D008"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_38_D008_F1_C018",
-     0.03538,
+     0.03639,
      22.198,
      0.5862
-    ],
-    [
-     "arabe_2025_JORADP_38_D008_F1_C022",
-     0.01639,
-     19.659,
-     0.6096
-    ],
-    [
-     "arabe_2025_JORADP_38_D008_F1_C024",
-     0.01613,
-     20.469,
-     0.6074
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-161 matched by metadata"
+    "document number 25-161 matched by metadata",
+    "article 2 of document 25-161 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -4307,7 +4090,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.036,
+   "seconds": 0.052,
    "top_docs": [
     "arabe_2025_JORADP_43_D003"
    ],
@@ -4317,23 +4100,12 @@
      0.03639,
      23.87,
      0.7464
-    ],
-    [
-     "arabe_2025_JORADP_43_D003_F1_C010",
-     0.01613,
-     22.614,
-     0.7123
-    ],
-    [
-     "arabe_2025_JORADP_43_D003_F1_C011",
-     0.01587,
-     21.457,
-     0.7099
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-165 matched by metadata"
+    "document number 25-165 matched by metadata",
+    "article 2 of document 25-165 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -4355,7 +4127,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.034,
+   "seconds": 0.051,
    "top_docs": [
     "arabe_2025_JORADP_25_D001"
    ],
@@ -4365,23 +4137,12 @@
      0.03639,
      26.39,
      0.6753
-    ],
-    [
-     "arabe_2025_JORADP_25_D001_F1_C002",
-     0.01613,
-     24.356,
-     0.6551
-    ],
-    [
-     "arabe_2025_JORADP_25_D001_F1_C001",
-     0.01587,
-     19.905,
-     0.5763
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-122 matched by metadata"
+    "document number 25-122 matched by metadata",
+    "article 2 of document 25-122 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -4403,33 +4164,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.035,
+   "seconds": 0.05,
    "top_docs": [
     "arabe_2025_JORADP_01_D003"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_01_D003_F1_C003",
-     0.03563,
+     0.03639,
      27.533,
      0.5904
-    ],
-    [
-     "arabe_2025_JORADP_01_D003_F1_C004",
-     0.01639,
-     26.416,
-     0.6701
-    ],
-    [
-     "arabe_2025_JORADP_01_D003_F1_C002",
-     0.01613,
-     25.669,
-     0.5997
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 24-434 matched by metadata"
+    "document number 24-434 matched by metadata",
+    "article 2 of document 24-434 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -4451,33 +4201,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.034,
+   "seconds": 0.05,
    "top_docs": [
     "arabe_2025_JORADP_25_D005"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_25_D005_F1_C003",
-     0.03563,
+     0.03639,
      23.997,
      0.5833
-    ],
-    [
-     "arabe_2025_JORADP_25_D005_F1_C004",
-     0.01639,
-     24.026,
-     0.6273
-    ],
-    [
-     "arabe_2025_JORADP_25_D005_F1_C002",
-     0.01613,
-     22.805,
-     0.5935
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-126 matched by metadata"
+    "document number 25-126 matched by metadata",
+    "article 2 of document 25-126 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -4499,33 +4238,28 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.035,
+   "seconds": 0.048,
    "top_docs": [
     "arabe_2025_JORADP_21_D001"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_21_D001_F1_C011",
-     0.03538,
+     0.03639,
      24.179,
      0.6404
     ],
     [
      "arabe_2025_JORADP_21_D001_F1_C002",
-     0.03471,
+     0.03613,
      20.348,
      0.5384
-    ],
-    [
-     "arabe_2025_JORADP_21_D001_F1_C010",
-     0.01639,
-     21.177,
-     0.714
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-106 matched by metadata"
+    "document number 25-106 matched by metadata",
+    "article 2 of document 25-106 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -4547,7 +4281,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.045,
+   "seconds": 0.04,
    "top_docs": [
     "francais_2025_JORADP_47_D006"
    ],
@@ -4593,7 +4327,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.036,
+   "seconds": 0.037,
    "top_docs": [
     "francais_2025_JORADP_29_D002"
    ],
@@ -4639,7 +4373,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.032,
+   "seconds": 0.033,
    "top_docs": [
     "francais_2025_JORADP_14_D003"
    ],
@@ -4731,7 +4465,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.035,
+   "seconds": 0.034,
    "top_docs": [
     "francais_2025_JORADP_07_D004"
    ],
@@ -4777,7 +4511,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.038,
+   "seconds": 0.037,
    "top_docs": [
     "francais_2025_JORADP_45_D001"
    ],
@@ -4823,7 +4557,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.037,
+   "seconds": 0.036,
    "top_docs": [
     "francais_2025_JORADP_50_D002"
    ],
@@ -4869,7 +4603,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.033,
+   "seconds": 0.032,
    "top_docs": [
     "francais_2025_JORADP_53_D003"
    ],
@@ -4915,7 +4649,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.034,
+   "seconds": 0.035,
    "top_docs": [
     "francais_2025_JORADP_04_D002"
    ],
@@ -4961,7 +4695,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.047,
+   "seconds": 0.045,
    "top_docs": [
     "francais_2025_JORADP_45_D002"
    ],
@@ -5053,7 +4787,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.037,
+   "seconds": 0.035,
    "top_docs": [
     "francais_2025_JORADP_49_D003"
    ],
@@ -5099,7 +4833,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.037,
+   "seconds": 0.038,
    "top_docs": [
     "francais_2025_JORADP_45_D005"
    ],
@@ -5145,7 +4879,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.035,
+   "seconds": 0.036,
    "top_docs": [
     "francais_2025_JORADP_49_D004"
    ],
@@ -5191,7 +4925,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.039,
+   "seconds": 0.036,
    "top_docs": [
     "francais_2025_JORADP_51_D001"
    ],
@@ -5237,33 +4971,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.038,
+   "seconds": 0.046,
    "top_docs": [
     "francais_2025_JORADP_49_D002"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_49_D002_F1_C004",
-     0.03389,
+     0.03639,
      19.152,
      0.5579
-    ],
-    [
-     "francais_2025_JORADP_49_D002_F1_C018",
-     0.01639,
-     17.431,
-     0.6647
-    ],
-    [
-     "francais_2025_JORADP_49_D002_F1_C008",
-     0.01613,
-     18.688,
-     0.6611
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-195 matched by metadata"
+    "document number 25-195 matched by metadata",
+    "article 2 of document 25-195 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -5285,33 +5008,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.035,
+   "seconds": 0.044,
    "top_docs": [
     "francais_2025_JORADP_03_D001"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_03_D001_F1_C004",
-     0.03587,
+     0.03639,
      22.588,
      0.6777
-    ],
-    [
-     "francais_2025_JORADP_03_D001_F1_C003",
-     0.01639,
-     19.002,
-     0.688
-    ],
-    [
-     "francais_2025_JORADP_03_D001_F1_C001",
-     0.01613,
-     12.495,
-     0.6866
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-53 matched by metadata"
+    "document number 25-53 matched by metadata",
+    "article 2 of document 25-53 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -5333,33 +5045,28 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.033,
+   "seconds": 0.045,
    "top_docs": [
     "francais_2025_JORADP_14_D004"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_14_D004_F1_C004",
-     0.03613,
+     0.03639,
      21.387,
      0.6119
     ],
     [
      "francais_2025_JORADP_14_D004_F1_C003",
-     0.03538,
+     0.03613,
      14.424,
      0.5676
-    ],
-    [
-     "francais_2025_JORADP_14_D004_F1_C002",
-     0.01639,
-     18.352,
-     0.6374
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-90 matched by metadata"
+    "document number 25-90 matched by metadata",
+    "article 2 of document 25-90 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -5381,33 +5088,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.035,
+   "seconds": 0.046,
    "top_docs": [
     "francais_2025_JORADP_28_D001"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_28_D001_F1_C004",
-     0.03613,
+     0.03639,
      18.162,
      0.6807
-    ],
-    [
-     "francais_2025_JORADP_28_D001_F1_C005",
-     0.01639,
-     20.542,
-     0.6935
-    ],
-    [
-     "francais_2025_JORADP_28_D001_F1_C003",
-     0.01587,
-     19.233,
-     0.6592
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-135 matched by metadata"
+    "document number 25-135 matched by metadata",
+    "article 2 of document 25-135 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -5429,33 +5125,28 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.036,
+   "seconds": 0.045,
    "top_docs": [
     "francais_2025_JORADP_46_D006"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_46_D006_F1_C005",
-     0.03563,
+     0.03639,
      19.219,
      0.5708
     ],
     [
      "francais_2025_JORADP_46_D006_F1_C003",
-     0.03515,
+     0.03613,
      21.137,
      0.4519
-    ],
-    [
-     "francais_2025_JORADP_46_D006_F1_C002",
-     0.01639,
-     22.856,
-     0.6365
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-194 matched by metadata"
+    "document number 25-194 matched by metadata",
+    "article 2 of document 25-194 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -5477,7 +5168,7 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.038,
+   "seconds": 0.044,
    "top_docs": [
     "francais_2025_JORADP_37_D003"
    ],
@@ -5487,23 +5178,12 @@
      0.03639,
      19.969,
      0.6085
-    ],
-    [
-     "francais_2025_JORADP_37_D003_F1_C001",
-     0.01613,
-     11.175,
-     0.6025
-    ],
-    [
-     "francais_2025_JORADP_37_D003_F1_C004",
-     0.01587,
-     18.584,
-     0.5567
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-155 matched by metadata"
+    "document number 25-155 matched by metadata",
+    "article 2 of document 25-155 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -5525,33 +5205,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.036,
+   "seconds": 0.045,
    "top_docs": [
     "francais_2025_JORADP_49_D005"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_49_D005_F1_C003",
-     0.03351,
+     0.03639,
      19.468,
      0.6128
-    ],
-    [
-     "francais_2025_JORADP_49_D005_F1_C022",
-     0.01639,
-     17.168,
-     0.6999
-    ],
-    [
-     "francais_2025_JORADP_49_D005_F1_C021",
-     0.01613,
-     17.482,
-     0.6695
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-198 matched by metadata"
+    "document number 25-198 matched by metadata",
+    "article 2 of document 25-198 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -5573,33 +5242,34 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.036,
+   "seconds": 0.044,
    "top_docs": [
     "francais_2025_JORADP_45_D004"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_45_D004_F1_C004",
-     0.03429,
+     0.03639,
      17.544,
      0.5256
     ],
     [
      "francais_2025_JORADP_45_D004_F1_C003",
-     0.03408,
+     0.03613,
      14.272,
      0.5247
     ],
     [
      "francais_2025_JORADP_45_D004_F1_C019",
-     0.03266,
+     0.03587,
      14.546,
      0.3811
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-187 matched by metadata"
+    "document number 25-187 matched by metadata",
+    "article 2 of document 25-187 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -5621,33 +5291,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.035,
+   "seconds": 0.046,
    "top_docs": [
     "francais_2025_JORADP_45_D006"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_45_D006_F1_C013",
-     0.03613,
+     0.03639,
      20.55,
      0.6198
-    ],
-    [
-     "francais_2025_JORADP_45_D006_F1_C001",
-     0.01639,
-     18.057,
-     0.6312
-    ],
-    [
-     "francais_2025_JORADP_45_D006_F1_C012",
-     0.01587,
-     19.379,
-     0.6096
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-189 matched by metadata"
+    "document number 25-189 matched by metadata",
+    "article 2 of document 25-189 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -5669,33 +5328,28 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.036,
+   "seconds": 0.041,
    "top_docs": [
     "francais_2025_JORADP_14_D001"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_14_D001_F1_C006",
-     0.03587,
+     0.03639,
      20.992,
      0.6742
     ],
     [
      "francais_2025_JORADP_14_D001_F1_C003",
-     0.03563,
+     0.03613,
      25.271,
      0.6696
-    ],
-    [
-     "francais_2025_JORADP_14_D001_F1_C007",
-     0.01639,
-     23.007,
-     0.7676
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 24-442 matched by metadata"
+    "document number 24-442 matched by metadata",
+    "article 2 of document 24-442 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -5717,7 +5371,7 @@
    "category": "topical_title_phrase",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.038,
+   "seconds": 0.037,
    "top_docs": [
     "arabe_2025_JORADP_01_D003",
     "arabe_2025_JORADP_25_D001",
@@ -5765,7 +5419,7 @@
    "category": "topical_title_phrase",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.04,
+   "seconds": 0.041,
    "top_docs": [
     "arabe_2025_JORADP_36_D031",
     "arabe_2025_JORADP_40_D002",
@@ -5813,7 +5467,7 @@
    "category": "topical_title_phrase",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.037,
+   "seconds": 0.038,
    "top_docs": [
     "arabe_2025_JORADP_36_D031",
     "arabe_2025_JORADP_43_D003",
@@ -5861,7 +5515,7 @@
    "category": "topical_title_phrase",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.039,
+   "seconds": 0.036,
    "top_docs": [
     "arabe_2025_JORADP_53_D037",
     "arabe_2025_JORADP_44_D001",
@@ -5909,7 +5563,7 @@
    "category": "topical_title_phrase",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.037,
+   "seconds": 0.035,
    "top_docs": [
     "arabe_2025_JORADP_37_D013",
     "arabe_2025_JORADP_19_D020",
@@ -5957,7 +5611,7 @@
    "category": "topical_title_phrase",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.045,
+   "seconds": 0.043,
    "top_docs": [
     "francais_2025_JORADP_05_D004",
     "francais_2025_JORADP_14_D001",
@@ -6005,7 +5659,7 @@
    "category": "topical_title_phrase",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.041,
+   "seconds": 0.045,
    "top_docs": [
     "francais_2025_JORADP_03_D002",
     "francais_2025_JORADP_45_D008",
@@ -6101,7 +5755,7 @@
    "category": "topical_title_phrase",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.043,
+   "seconds": 0.046,
    "top_docs": [
     "francais_2025_JORADP_14_D001",
     "francais_2025_JORADP_05_D004",
@@ -6149,7 +5803,7 @@
    "category": "topical_text_phrase",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.038,
+   "seconds": 0.039,
    "top_docs": [
     "arabe_2025_JORADP_08_D013",
     "arabe_2025_JORADP_36_D031",
@@ -6197,7 +5851,7 @@
    "category": "negative_absent_topic",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.041,
+   "seconds": 0.04,
    "top_docs": [
     "arabe_2025_JORADP_43_D001",
     "arabe_2025_JORADP_08_D013",
@@ -6235,7 +5889,7 @@
    "category": "negative_absent_topic",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.039,
+   "seconds": 0.038,
    "top_docs": [
     "arabe_2025_JORADP_53_D004",
     "arabe_2025_JORADP_24_D029",
@@ -6273,7 +5927,7 @@
    "category": "negative_absent_topic",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.036,
+   "seconds": 0.038,
    "top_docs": [
     "arabe_2025_JORADP_09_D002",
     "arabe_2025_JORADP_09_D003",
@@ -6311,7 +5965,7 @@
    "category": "negative_absent_topic",
    "language": "AR",
    "mode": "dense",
-   "seconds": 0.037,
+   "seconds": 0.038,
    "top_docs": [
     "arabe_2025_JORADP_09_D005",
     "arabe_2025_JORADP_24_D029",
@@ -6349,7 +6003,7 @@
    "category": "negative_absent_topic",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.035,
+   "seconds": 0.036,
    "top_docs": [
     "francais_2025_JORADP_47_D001",
     "francais_2025_JORADP_47_D002",
@@ -6387,7 +6041,7 @@
    "category": "negative_absent_topic",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.04,
+   "seconds": 0.041,
    "top_docs": [
     "francais_2025_JORADP_47_D004",
     "francais_2025_JORADP_47_D002",
@@ -6425,7 +6079,7 @@
    "category": "negative_absent_topic",
    "language": "FR",
    "mode": "dense",
-   "seconds": 0.044,
+   "seconds": 0.045,
    "top_docs": [
     "francais_2025_JORADP_47_D002",
     "francais_2025_JORADP_52_D001",
@@ -6501,7 +6155,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.039,
    "top_docs": [
     "arabe_2025_JORADP_18_D002"
    ],
@@ -6547,7 +6201,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.034,
    "top_docs": [
     "arabe_2025_JORADP_16_D002"
    ],
@@ -6639,7 +6293,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.035,
    "top_docs": [
     "arabe_2025_JORADP_44_D003"
    ],
@@ -6685,7 +6339,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.034,
+   "seconds": 0.035,
    "top_docs": [
     "arabe_2025_JORADP_40_D002"
    ],
@@ -6731,7 +6385,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.034,
    "top_docs": [
     "arabe_2025_JORADP_46_D002"
    ],
@@ -6777,7 +6431,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.032,
+   "seconds": 0.033,
    "top_docs": [
     "arabe_2025_JORADP_14_D003"
    ],
@@ -6823,7 +6477,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.034,
    "top_docs": [
     "arabe_2025_JORADP_45_D004"
    ],
@@ -6869,7 +6523,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.034,
+   "seconds": 0.033,
    "top_docs": [
     "arabe_2025_JORADP_44_D001"
    ],
@@ -6915,7 +6569,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.031,
    "top_docs": [
     "arabe_2025_JORADP_01_D002"
    ],
@@ -6961,7 +6615,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.032,
+   "seconds": 0.034,
    "top_docs": [
     "arabe_2025_JORADP_14_D004"
    ],
@@ -7007,7 +6661,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.032,
    "top_docs": [
     "arabe_2025_JORADP_01_D001"
    ],
@@ -7053,7 +6707,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.037,
+   "seconds": 0.034,
    "top_docs": [
     "arabe_2025_JORADP_29_D002"
    ],
@@ -7099,7 +6753,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.032,
+   "seconds": 0.036,
    "top_docs": [
     "arabe_2025_JORADP_38_D002"
    ],
@@ -7145,7 +6799,7 @@
    "category": "document_number_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.034,
    "top_docs": [
     "arabe_2025_JORADP_16_D001"
    ],
@@ -7191,7 +6845,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.035,
+   "seconds": 0.047,
    "top_docs": [
     "arabe_2025_JORADP_25_D003"
    ],
@@ -7201,23 +6855,12 @@
      0.05279,
      25.027,
      0.6884
-    ],
-    [
-     "arabe_2025_JORADP_25_D003_F1_C002",
-     0.03226,
-     22.953,
-     0.63
-    ],
-    [
-     "arabe_2025_JORADP_25_D003_F1_C001",
-     0.03175,
-     18.66,
-     0.5544
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-124 matched by metadata"
+    "document number 25-124 matched by metadata",
+    "article 2 of document 25-124 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -7239,33 +6882,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.035,
+   "seconds": 0.049,
    "top_docs": [
     "arabe_2025_JORADP_17_D001"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_17_D001_F1_C003",
-     0.0492,
+     0.05279,
      17.592,
      0.5075
-    ],
-    [
-     "arabe_2025_JORADP_17_D001_F1_C008",
-     0.032,
-     20.019,
-     0.5881
-    ],
-    [
-     "arabe_2025_JORADP_17_D001_F1_C006",
-     0.03154,
-     20.99,
-     0.5429
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-95 matched by metadata"
+    "document number 25-95 matched by metadata",
+    "article 2 of document 25-95 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -7287,33 +6919,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.034,
+   "seconds": 0.046,
    "top_docs": [
     "arabe_2025_JORADP_24_D003"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_24_D003_F1_C003",
-     0.05008,
+     0.05279,
      21.488,
      0.1723
-    ],
-    [
-     "arabe_2025_JORADP_24_D003_F1_C005",
-     0.03226,
-     24.247,
-     0.5945
-    ],
-    [
-     "arabe_2025_JORADP_24_D003_F1_C004",
-     0.03202,
-     24.654,
-     0.5584
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-113 matched by metadata"
+    "document number 25-113 matched by metadata",
+    "article 2 of document 25-113 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -7335,33 +6956,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.038,
+   "seconds": 0.046,
    "top_docs": [
     "arabe_2025_JORADP_38_D008"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_38_D008_F1_C018",
-     0.05178,
+     0.05279,
      22.198,
      0.5862
-    ],
-    [
-     "arabe_2025_JORADP_38_D008_F1_C024",
-     0.03151,
-     20.469,
-     0.6074
-    ],
-    [
-     "arabe_2025_JORADP_38_D008_F1_C003",
-     0.03125,
-     20.627,
-     0.5936
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-161 matched by metadata"
+    "document number 25-161 matched by metadata",
+    "article 2 of document 25-161 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -7383,7 +6993,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.034,
+   "seconds": 0.048,
    "top_docs": [
     "arabe_2025_JORADP_43_D003"
    ],
@@ -7393,23 +7003,12 @@
      0.05279,
      23.87,
      0.7464
-    ],
-    [
-     "arabe_2025_JORADP_43_D003_F1_C010",
-     0.032,
-     22.614,
-     0.7123
-    ],
-    [
-     "arabe_2025_JORADP_43_D003_F1_C009",
-     0.03175,
-     23.203,
-     0.7057
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-165 matched by metadata"
+    "document number 25-165 matched by metadata",
+    "article 2 of document 25-165 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -7431,7 +7030,7 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.032,
+   "seconds": 0.05,
    "top_docs": [
     "arabe_2025_JORADP_25_D001"
    ],
@@ -7441,23 +7040,12 @@
      0.05279,
      26.39,
      0.6753
-    ],
-    [
-     "arabe_2025_JORADP_25_D001_F1_C002",
-     0.03226,
-     24.356,
-     0.6551
-    ],
-    [
-     "arabe_2025_JORADP_25_D001_F1_C004",
-     0.0315,
-     20.068,
-     0.4678
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-122 matched by metadata"
+    "document number 25-122 matched by metadata",
+    "article 2 of document 25-122 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -7479,33 +7067,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.034,
+   "seconds": 0.046,
    "top_docs": [
     "arabe_2025_JORADP_01_D003"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_01_D003_F1_C003",
-     0.05202,
+     0.05279,
      27.533,
      0.5904
-    ],
-    [
-     "arabe_2025_JORADP_01_D003_F1_C004",
-     0.03252,
-     26.416,
-     0.6701
-    ],
-    [
-     "arabe_2025_JORADP_01_D003_F1_C002",
-     0.032,
-     25.669,
-     0.5997
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 24-434 matched by metadata"
+    "document number 24-434 matched by metadata",
+    "article 2 of document 24-434 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -7527,33 +7104,22 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.034,
+   "seconds": 0.044,
    "top_docs": [
     "arabe_2025_JORADP_25_D005"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_25_D005_F1_C003",
-     0.05175,
+     0.05279,
      23.997,
      0.5833
-    ],
-    [
-     "arabe_2025_JORADP_25_D005_F1_C004",
-     0.03279,
-     24.026,
-     0.6273
-    ],
-    [
-     "arabe_2025_JORADP_25_D005_F1_C002",
-     0.032,
-     22.805,
-     0.5935
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-126 matched by metadata"
+    "document number 25-126 matched by metadata",
+    "article 2 of document 25-126 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -7575,33 +7141,28 @@
    "category": "article_lookup",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.034,
+   "seconds": 0.047,
    "top_docs": [
     "arabe_2025_JORADP_21_D001"
    ],
    "top_chunk_scores": [
     [
      "arabe_2025_JORADP_21_D001_F1_C011",
-     0.05178,
+     0.05279,
      24.179,
      0.6404
     ],
     [
      "arabe_2025_JORADP_21_D001_F1_C002",
-     0.0492,
+     0.05226,
      20.348,
      0.5384
-    ],
-    [
-     "arabe_2025_JORADP_21_D001_F1_C009",
-     0.032,
-     22.864,
-     0.672
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-106 matched by metadata"
+    "document number 25-106 matched by metadata",
+    "article 2 of document 25-106 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -7623,7 +7184,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.03,
+   "seconds": 0.031,
    "top_docs": [
     "francais_2025_JORADP_47_D006"
    ],
@@ -7669,7 +7230,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.032,
+   "seconds": 0.034,
    "top_docs": [
     "francais_2025_JORADP_29_D002"
    ],
@@ -7715,7 +7276,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.032,
+   "seconds": 0.035,
    "top_docs": [
     "francais_2025_JORADP_14_D003"
    ],
@@ -7761,7 +7322,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.038,
+   "seconds": 0.037,
    "top_docs": [
     "francais_2025_JORADP_07_D006"
    ],
@@ -7853,7 +7414,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.037,
+   "seconds": 0.034,
    "top_docs": [
     "francais_2025_JORADP_45_D001"
    ],
@@ -7899,7 +7460,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.037,
+   "seconds": 0.04,
    "top_docs": [
     "francais_2025_JORADP_50_D002"
    ],
@@ -7945,7 +7506,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.034,
    "top_docs": [
     "francais_2025_JORADP_53_D003"
    ],
@@ -7991,7 +7552,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.034,
+   "seconds": 0.036,
    "top_docs": [
     "francais_2025_JORADP_04_D002"
    ],
@@ -8037,7 +7598,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.044,
+   "seconds": 0.045,
    "top_docs": [
     "francais_2025_JORADP_45_D002"
    ],
@@ -8129,7 +7690,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.035,
+   "seconds": 0.036,
    "top_docs": [
     "francais_2025_JORADP_49_D003"
    ],
@@ -8175,7 +7736,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.037,
+   "seconds": 0.035,
    "top_docs": [
     "francais_2025_JORADP_45_D005"
    ],
@@ -8221,7 +7782,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.034,
    "top_docs": [
     "francais_2025_JORADP_49_D004"
    ],
@@ -8267,7 +7828,7 @@
    "category": "document_number_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.035,
+   "seconds": 0.039,
    "top_docs": [
     "francais_2025_JORADP_51_D001"
    ],
@@ -8313,33 +7874,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.036,
+   "seconds": 0.043,
    "top_docs": [
     "francais_2025_JORADP_49_D002"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_49_D002_F1_C004",
-     0.05028,
+     0.05279,
      19.152,
      0.5579
-    ],
-    [
-     "francais_2025_JORADP_49_D002_F1_C008",
-     0.032,
-     18.688,
-     0.6611
-    ],
-    [
-     "francais_2025_JORADP_49_D002_F1_C017",
-     0.03125,
-     18.265,
-     0.6304
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-195 matched by metadata"
+    "document number 25-195 matched by metadata",
+    "article 2 of document 25-195 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -8361,33 +7911,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.045,
    "top_docs": [
     "francais_2025_JORADP_03_D001"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_03_D001_F1_C004",
-     0.05227,
+     0.05279,
      22.588,
      0.6777
-    ],
-    [
-     "francais_2025_JORADP_03_D001_F1_C003",
-     0.03227,
-     19.002,
-     0.688
-    ],
-    [
-     "francais_2025_JORADP_03_D001_F1_C005",
-     0.03151,
-     19.262,
-     0.5919
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-53 matched by metadata"
+    "document number 25-53 matched by metadata",
+    "article 2 of document 25-53 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -8409,33 +7948,28 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.035,
+   "seconds": 0.044,
    "top_docs": [
     "francais_2025_JORADP_14_D004"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_14_D004_F1_C004",
-     0.05252,
+     0.05279,
      21.387,
      0.6119
     ],
     [
      "francais_2025_JORADP_14_D004_F1_C003",
-     0.05077,
+     0.05226,
      14.424,
      0.5676
-    ],
-    [
-     "francais_2025_JORADP_14_D004_F1_C002",
-     0.03227,
-     18.352,
-     0.6374
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-90 matched by metadata"
+    "document number 25-90 matched by metadata",
+    "article 2 of document 25-90 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -8457,33 +7991,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.033,
+   "seconds": 0.044,
    "top_docs": [
     "francais_2025_JORADP_28_D001"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_28_D001_F1_C004",
-     0.052,
+     0.05279,
      18.162,
      0.6807
-    ],
-    [
-     "francais_2025_JORADP_28_D001_F1_C005",
-     0.03279,
-     20.542,
-     0.6935
-    ],
-    [
-     "francais_2025_JORADP_28_D001_F1_C003",
-     0.032,
-     19.233,
-     0.6592
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-135 matched by metadata"
+    "document number 25-135 matched by metadata",
+    "article 2 of document 25-135 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -8505,33 +8028,28 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.035,
+   "seconds": 0.049,
    "top_docs": [
     "francais_2025_JORADP_46_D006"
    ],
    "top_chunk_scores": [
     [
-     "francais_2025_JORADP_46_D006_F1_C005",
-     0.05125,
-     19.219,
-     0.5708
-    ],
-    [
      "francais_2025_JORADP_46_D006_F1_C003",
-     0.05102,
+     0.05252,
      21.137,
      0.4519
     ],
     [
-     "francais_2025_JORADP_46_D006_F1_C002",
-     0.03279,
-     22.856,
-     0.6365
+     "francais_2025_JORADP_46_D006_F1_C005",
+     0.05252,
+     19.219,
+     0.5708
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-194 matched by metadata"
+    "document number 25-194 matched by metadata",
+    "article 2 of document 25-194 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -8553,7 +8071,7 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.038,
+   "seconds": 0.048,
    "top_docs": [
     "francais_2025_JORADP_37_D003"
    ],
@@ -8563,23 +8081,12 @@
      0.05279,
      19.969,
      0.6085
-    ],
-    [
-     "francais_2025_JORADP_37_D003_F1_C004",
-     0.032,
-     18.584,
-     0.5567
-    ],
-    [
-     "francais_2025_JORADP_37_D003_F1_C002",
-     0.0315,
-     18.133,
-     0.5459
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-155 matched by metadata"
+    "document number 25-155 matched by metadata",
+    "article 2 of document 25-155 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -8601,33 +8108,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.035,
+   "seconds": 0.045,
    "top_docs": [
     "francais_2025_JORADP_49_D005"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_49_D005_F1_C003",
-     0.04991,
+     0.05279,
      19.468,
      0.6128
-    ],
-    [
-     "francais_2025_JORADP_49_D005_F1_C021",
-     0.03105,
-     17.482,
-     0.6695
-    ],
-    [
-     "francais_2025_JORADP_49_D005_F1_C022",
-     0.03089,
-     17.168,
-     0.6999
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-198 matched by metadata"
+    "document number 25-198 matched by metadata",
+    "article 2 of document 25-198 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -8649,33 +8145,34 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.036,
+   "seconds": 0.048,
    "top_docs": [
     "francais_2025_JORADP_45_D004"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_45_D004_F1_C004",
-     0.04991,
+     0.05279,
      17.544,
      0.5256
     ],
     [
-     "francais_2025_JORADP_45_D004_F1_C003",
-     0.04778,
-     14.272,
-     0.5247
-    ],
-    [
      "francais_2025_JORADP_45_D004_F1_C019",
-     0.04655,
+     0.052,
      14.546,
      0.3811
+    ],
+    [
+     "francais_2025_JORADP_45_D004_F1_C003",
+     0.052,
+     14.272,
+     0.5247
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-187 matched by metadata"
+    "document number 25-187 matched by metadata",
+    "article 2 of document 25-187 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -8697,33 +8194,22 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.035,
+   "seconds": 0.045,
    "top_docs": [
     "francais_2025_JORADP_45_D006"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_45_D006_F1_C013",
-     0.05252,
+     0.05279,
      20.55,
      0.6198
-    ],
-    [
-     "francais_2025_JORADP_45_D006_F1_C012",
-     0.03175,
-     19.379,
-     0.6096
-    ],
-    [
-     "francais_2025_JORADP_45_D006_F1_C004",
-     0.03125,
-     19.314,
-     0.6089
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 25-189 matched by metadata"
+    "document number 25-189 matched by metadata",
+    "article 2 of document 25-189 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -8745,33 +8231,28 @@
    "category": "article_lookup",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.034,
+   "seconds": 0.044,
    "top_docs": [
     "francais_2025_JORADP_14_D001"
    ],
    "top_chunk_scores": [
     [
      "francais_2025_JORADP_14_D001_F1_C003",
-     0.05202,
+     0.05252,
      25.271,
      0.6696
     ],
     [
      "francais_2025_JORADP_14_D001_F1_C006",
-     0.05126,
+     0.05252,
      20.992,
      0.6742
-    ],
-    [
-     "francais_2025_JORADP_14_D001_F1_C007",
-     0.03252,
-     23.007,
-     0.7676
     ]
    ],
    "language_correct": true,
    "notes": [
-    "document number 24-442 matched by metadata"
+    "document number 24-442 matched by metadata",
+    "article 2 of document 24-442 matched by metadata"
    ],
    "hit@1": 1.0,
    "precision@1": 1.0,
@@ -8793,7 +8274,7 @@
    "category": "topical_title_phrase",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.042,
+   "seconds": 0.041,
    "top_docs": [
     "arabe_2025_JORADP_01_D003",
     "arabe_2025_JORADP_36_D001",
@@ -8841,7 +8322,7 @@
    "category": "topical_title_phrase",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.054,
+   "seconds": 0.052,
    "top_docs": [
     "arabe_2025_JORADP_02_D035",
     "arabe_2025_JORADP_02_D048",
@@ -8889,7 +8370,7 @@
    "category": "topical_title_phrase",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.042,
+   "seconds": 0.044,
    "top_docs": [
     "arabe_2025_JORADP_19_D020",
     "arabe_2025_JORADP_53_D039",
@@ -8985,7 +8466,7 @@
    "category": "topical_title_phrase",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.05,
+   "seconds": 0.048,
    "top_docs": [
     "arabe_2025_JORADP_37_D013",
     "arabe_2025_JORADP_21_D010",
@@ -9081,7 +8562,7 @@
    "category": "topical_title_phrase",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.056,
+   "seconds": 0.054,
    "top_docs": [
     "francais_2025_JORADP_45_D008",
     "francais_2025_JORADP_53_D040",
@@ -9129,7 +8610,7 @@
    "category": "topical_title_phrase",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.048,
+   "seconds": 0.047,
    "top_docs": [
     "francais_2025_JORADP_28_D004",
     "francais_2025_JORADP_49_D003",
@@ -9177,7 +8658,7 @@
    "category": "topical_title_phrase",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.048,
+   "seconds": 0.054,
    "top_docs": [
     "francais_2025_JORADP_14_D001",
     "francais_2025_JORADP_05_D004",
@@ -9225,7 +8706,7 @@
    "category": "topical_text_phrase",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.043,
+   "seconds": 0.044,
    "top_docs": [
     "arabe_2025_JORADP_02_D013",
     "arabe_2025_JORADP_08_D013",
@@ -9273,7 +8754,7 @@
    "category": "negative_absent_topic",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.044,
+   "seconds": 0.048,
    "top_docs": [
     "arabe_2025_JORADP_43_D001",
     "arabe_2025_JORADP_18_D002",
@@ -9311,7 +8792,7 @@
    "category": "negative_absent_topic",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.052,
+   "seconds": 0.05,
    "top_docs": [
     "arabe_2025_JORADP_18_D003",
     "arabe_2025_JORADP_24_D029",
@@ -9349,7 +8830,7 @@
    "category": "negative_absent_topic",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.034,
+   "seconds": 0.036,
    "top_docs": [
     "arabe_2025_JORADP_09_D002",
     "arabe_2025_JORADP_09_D003",
@@ -9387,7 +8868,7 @@
    "category": "negative_absent_topic",
    "language": "AR",
    "mode": "hybrid",
-   "seconds": 0.053,
+   "seconds": 0.045,
    "top_docs": [
     "arabe_2025_JORADP_09_D005",
     "arabe_2025_JORADP_37_D001",
@@ -9425,7 +8906,7 @@
    "category": "negative_absent_topic",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.042,
+   "seconds": 0.044,
    "top_docs": [
     "francais_2025_JORADP_47_D002",
     "francais_2025_JORADP_47_D001",
@@ -9501,7 +8982,7 @@
    "category": "negative_absent_topic",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.058,
+   "seconds": 0.051,
    "top_docs": [
     "francais_2025_JORADP_47_D002",
     "francais_2025_JORADP_04_D001",
@@ -9539,7 +9020,7 @@
    "category": "negative_absent_topic",
    "language": "FR",
    "mode": "hybrid",
-   "seconds": 0.051,
+   "seconds": 0.046,
    "top_docs": [
     "francais_2025_JORADP_04_D001",
     "francais_2025_JORADP_28_D004",

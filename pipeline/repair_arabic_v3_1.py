@@ -6,9 +6,25 @@ Fixes detached Arabic letter fragments caused by shadda/kashida extraction split
                         rare (f(a) < 0.5 f(a+b))  -> joined ('المؤر خ' -> 'المؤرخ')
 Applied per LINE so that paragraph<->page exact matching used by the chunker is preserved.
 Outputs -> artifacts_final/cleaning/"""
-import json, re, collections, random, hashlib
+import json, re, collections, random, hashlib, os, sys, contextlib
 from pathlib import Path
-R = Path(__file__).resolve().parent.parent; OUT = R/'artifacts_final/cleaning'
+R = Path(__file__).resolve().parent.parent
+_args = [a for a in sys.argv[1:] if not a.startswith('--')]; FORCE = '--force' in sys.argv
+OUT = Path(_args[0]) if _args else R/'artifacts_final/cleaning'      # usage: repair_arabic_v3_1.py [OUT_DIR] [--force]
+OUT.mkdir(parents=True, exist_ok=True)
+_TARGETS = ['pages_cleaned_v3_1.jsonl', 'documents_v3_1.jsonl', 'repair_report.json', 'repair_pairs.json', 'repair_review_sample_100.jsonl']
+_existing = [t for t in _TARGETS if (OUT/t).exists()]
+if _existing and not FORCE:
+    sys.exit(f'REFUSING to overwrite existing outputs in {OUT}: {_existing}. Use a new OUT_DIR, or --force to replace them.')
+@contextlib.contextmanager
+def AW(path):
+    """atomic write: a failed run never leaves a half-written output"""
+    tmp = path.with_name(path.name + '.tmp'); f = open(tmp, 'w', encoding='utf-8')
+    try: yield f
+    except BaseException:
+        f.close(); tmp.unlink(missing_ok=True); raise
+    else: f.close(); os.replace(tmp, path)
+_ws = lambda t: re.sub(r'\s+', '', t)
 AR = '\u0621-\u064A'
 TA = re.compile(rf'(?<=[{AR}]) ة(?=$|[\s\.,،:؛)\]»"\'”])')
 WORD = re.compile(rf'([{AR}]+) ([{AR}]{{1,2}})(?![{AR}])')
@@ -46,15 +62,17 @@ def repair_line(s, language):
     return WORD.sub(rep, s)
 def repair_text(t, language): return '\n'.join(repair_line(l, language) for l in t.split('\n'))
 
-with open(OUT/'pages_cleaned_v3_1.jsonl', 'w', encoding='utf-8') as f:
+with AW(OUT/'pages_cleaned_v3_1.jsonl') as f:
     for p in pages:
         q = dict(p); before = p['cleaned_text']; q['cleaned_text'] = repair_text(before, p['language'])
         q['repair_version'] = 'v3_1'; q['repaired'] = q['cleaned_text'] != before
+        assert _ws(q['cleaned_text']) == _ws(before) and re.findall(r'\d', q['cleaned_text']) == re.findall(r'\d', before), f"repair altered content on {p['pdf_id']} p{p['page']}"
         stats['pages_changed'] += q['repaired']; f.write(json.dumps(q, ensure_ascii=False) + '\n')
 random.seed(42); dchanged = 0
-with open(OUT/'documents_v3_1.jsonl', 'w', encoding='utf-8') as f:
+with AW(OUT/'documents_v3_1.jsonl') as f:
     for d in docs:
         q = dict(d); q['title'] = repair_text(d['title'], d['language']); q['document_body'] = repair_text(d['document_body'], d['language'])
+        assert _ws(q['title']) == _ws(d['title']) and _ws(q['document_body']) == _ws(d['document_body']), f"repair altered content in {d['document_id']}"
         q['repair_version'] = 'v3_1'; dchanged += (q['title'] != d['title'] or q['document_body'] != d['document_body']); f.write(json.dumps(q, ensure_ascii=False) + '\n')
 # human-reviewable sample of replacements
 sample = []
@@ -66,8 +84,8 @@ for p in pages:
 random.shuffle(sample)
 stats_out = {'version': 'v3_1', 'inputs_md5': src_md5, 'pairs_learned': len(pairs), 'pairs_applied': len(applied), 'documents_changed': dchanged, **stats,
              'top_pairs_applied': [[a + ' ' + b, '->', a + b, n] for (a, b), n in applied.most_common(40)], 'rule': 'see module docstring'}
-json.dump(stats_out, open(OUT/'repair_report.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-json.dump([{'a': a, 'b': b, 'joined_freq': n} for (a, b), n in sorted(pairs.items(), key=lambda kv: -kv[1])], open(OUT/'repair_pairs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-with open(OUT/'repair_review_sample_100.jsonl', 'w', encoding='utf-8') as f:
+with AW(OUT/'repair_report.json') as _f: json.dump(stats_out, _f, ensure_ascii=False, indent=1)
+with AW(OUT/'repair_pairs.json') as _f: json.dump([{'a': a, 'b': b, 'joined_freq': n} for (a, b), n in sorted(pairs.items(), key=lambda kv: -kv[1])], _f, ensure_ascii=False, indent=0)
+with AW(OUT/'repair_review_sample_100.jsonl') as f:
     for s in sample[:100]: f.write(json.dumps(s, ensure_ascii=False) + '\n')
 print(json.dumps({k: v for k, v in stats_out.items() if k != 'top_pairs_applied'}, ensure_ascii=False, indent=1)); print(stats_out['top_pairs_applied'][:15])
