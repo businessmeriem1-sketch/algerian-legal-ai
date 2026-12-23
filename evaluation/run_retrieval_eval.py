@@ -29,6 +29,8 @@ def main():
     for mode in ('bm25', 'dense', 'hybrid'):
         per = []
         for q in ES:
+            # lookups by document number / article are answered by an exact metadata match (retrieval mode is irrelevant): evaluate them once, as 'metadata_lookup'
+            if q['category'] in ('document_number_lookup', 'article_lookup') and mode != 'hybrid': continue
             t0 = time.time(); r = eng.search(q['question'], k_docs=10, mode=mode); dt = time.time() - t0
             ranked_docs = [d['document_id'] for d in r['documents']]; chunks_sorted = sorted(r['chunks'], key=lambda h: -h['score'])
             rec = {'id': q['id'], 'category': q['category'], 'language': q['language'], 'mode': mode, 'seconds': round(dt, 3), 'top_docs': ranked_docs[:5],
@@ -62,6 +64,6 @@ def main():
     for mode, agg in res['modes'].items():
         md.append(f'\n## mode = {mode}\n\n| category | n | Hit@1 | Hit@3 | Hit@5 | P@5 | R@5 | MRR | chunkHit@3 | lang ok | citation valid | median s |\n|---|---|---|---|---|---|---|---|---|---|---|---|')
         for k, a in agg.items(): md.append(f"| {k} | {a['n']} | {a.get('hit@1', '-')} | {a.get('hit@3', '-')} | {a.get('hit@5', '-')} | {a.get('precision@5', '-')} | {a.get('recall@5', '-')} | {a.get('mrr', '-')} | {a.get('chunk_hit@3', '-')} | {a['language_correct']} | {a['citation_valid_rate']} | {a['median_seconds']} |")
-    md.append('\n## Exploratory cross-lingual (dense, n=2)\n' + json.dumps(cl, ensure_ascii=False, indent=1))
+    md.append('\nNote: `document_number_lookup` and `article_lookup` are exact metadata lookups (mode-independent), reported under `hybrid` only; they do not measure BM25 or dense retrieval.\n\n## Exploratory cross-lingual (dense, n=2)\n' + json.dumps(cl, ensure_ascii=False, indent=1))
     open(R/'artifacts_final/evaluation/retrieval_eval_v1.md', 'w', encoding='utf-8').write('\n'.join(md)); print('\n'.join(md)[:6000])
 if __name__ == '__main__': main()

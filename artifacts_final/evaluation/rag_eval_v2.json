@@ -286,8 +286,14 @@
     "arabe_2025_JORADP_18_D002"
    ],
    "retrieved_articles": [
-    "25-102:25",
-    "25-102:23"
+    "25-102:7",
+    "25-102:9",
+    "25-102:8",
+    "25-102:16",
+    "25-102:21",
+    "25-102:23",
+    "25-102:24",
+    "25-102:25"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -310,8 +316,14 @@
     "arabe_2025_JORADP_16_D002"
    ],
    "retrieved_articles": [
+    "25-93:PREAMBLE",
+    "25-93:الأولى",
+    "25-93:الأولى",
+    "25-93:3",
     "25-93:4",
-    "25-93:5"
+    "25-93:5",
+    "25-93:6",
+    "25-93:7"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -334,8 +346,12 @@
     "arabe_2025_JORADP_53_D003"
    ],
    "retrieved_articles": [
-    "25-225:5",
-    "25-225:4"
+    "25-225:PREAMBLE",
+    "25-225:الأولى",
+    "25-225:2",
+    "25-225:3",
+    "25-225:4",
+    "25-225:5"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -358,8 +374,14 @@
     "arabe_2025_JORADP_44_D003"
    ],
    "retrieved_articles": [
-    "25-179:٨",
-    "25-179:الأولى"
+    "25-179:PREAMBLE",
+    "25-179:الأولى",
+    "25-179:الأولى",
+    "25-179:٣",
+    "25-179:٤",
+    "25-179:٦",
+    "25-179:٧",
+    "25-179:٨"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -382,8 +404,14 @@
     "arabe_2025_JORADP_40_D002"
    ],
    "retrieved_articles": [
+    "25-170:3",
     "25-170:7",
-    "25-170:8"
+    "25-170:8",
+    "25-170:10",
+    "25-170:11",
+    "25-170:12",
+    "25-170:13",
+    "25-170:16"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -406,6 +434,10 @@
     "arabe_2025_JORADP_46_D002"
    ],
    "retrieved_articles": [
+    "25-191:PREAMBLE",
+    "25-191:الأولى",
+    "25-191:2",
+    "25-191:3",
     "25-191:4",
     "25-191:5"
    ],
@@ -430,8 +462,12 @@
     "arabe_2025_JORADP_14_D003"
    ],
    "retrieved_articles": [
-    "25-89:5",
-    "25-89:الأولى"
+    "25-89:PREAMBLE",
+    "25-89:الأولى",
+    "25-89:2",
+    "25-89:3",
+    "25-89:4",
+    "25-89:5"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -454,8 +490,14 @@
     "arabe_2025_JORADP_45_D004"
    ],
    "retrieved_articles": [
+    "25-187:4",
+    "25-187:6",
+    "25-187:7",
+    "25-187:12",
     "25-187:13",
-    "25-187:4"
+    "25-187:14",
+    "25-187:15",
+    "25-187:16"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -478,7 +520,13 @@
     "arabe_2025_JORADP_44_D001"
    ],
    "retrieved_articles": [
+    "25-177:PREAMBLE",
+    "25-177:الأولى",
+    "25-177:الأولى",
+    "25-177:4",
+    "25-177:7",
     "25-177:9",
+    "25-177:10",
     "25-177:11"
    ],
    "mode": "extractive_evidence_only",
@@ -502,8 +550,10 @@
     "arabe_2025_JORADP_01_D002"
    ],
    "retrieved_articles": [
-    "24-433:3",
-    "24-433:2"
+    "24-433:PREAMBLE",
+    "24-433:الأولى",
+    "24-433:2",
+    "24-433:3"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -526,8 +576,10 @@
     "arabe_2025_JORADP_14_D004"
    ],
    "retrieved_articles": [
-    "25-90:3",
-    "25-90:الأولى"
+    "25-90:PREAMBLE",
+    "25-90:الأولى",
+    "25-90:2",
+    "25-90:3"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -550,8 +602,11 @@
     "arabe_2025_JORADP_01_D001"
    ],
    "retrieved_articles": [
+    "24-432:PREAMBLE",
+    "24-432:الأولى",
+    "24-432:2",
     "24-432:3",
-    "24-432:2"
+    "24-432:TABLE"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -574,8 +629,14 @@
     "arabe_2025_JORADP_29_D002"
    ],
    "retrieved_articles": [
-    "25-136:7",
-    "25-136:الأولى"
+    "25-136:PREAMBLE",
+    "25-136:الأولى",
+    "25-136:2",
+    "25-136:3",
+    "25-136:4",
+    "25-136:5",
+    "25-136:6",
+    "25-136:7"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -598,8 +659,14 @@
     "arabe_2025_JORADP_38_D002"
    ],
    "retrieved_articles": [
+    "25-156:الأولى",
+    "25-156:الأولى",
+    "25-156:2",
     "25-156:3",
-    "25-156:الأولى"
+    "25-156:4",
+    "25-156:الأولى",
+    "25-156:2",
+    "25-156:3"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -622,7 +689,13 @@
     "arabe_2025_JORADP_16_D001"
    ],
    "retrieved_articles": [
+    "25-92:PREAMBLE",
+    "25-92:الأولى",
+    "25-92:3",
+    "25-92:5",
+    "25-92:6",
     "25-92:7",
+    "25-92:8",
     "25-92:9"
    ],
    "mode": "extractive_evidence_only",
@@ -854,7 +927,11 @@
     "francais_2025_JORADP_47_D006"
    ],
    "retrieved_articles": [
+    "25-208:PREAMBLE",
     "25-208:1er",
+    "25-208:2",
+    "25-208:3",
+    "25-208:4",
     "25-208:3"
    ],
    "mode": "extractive_evidence_only",
@@ -879,7 +956,13 @@
    ],
    "retrieved_articles": [
     "25-136:1er",
-    "25-136:3"
+    "25-136:2",
+    "25-136:2",
+    "25-136:3",
+    "25-136:4",
+    "25-136:5",
+    "25-136:6",
+    "25-136:7"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -903,7 +986,13 @@
    ],
    "retrieved_articles": [
     "25-89:PREAMBLE",
-    "25-89:1er"
+    "25-89:4",
+    "25-89:5",
+    "25-89:3",
+    "25-89:4",
+    "25-89:5",
+    "25-89:1er",
+    "25-89:2"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -926,8 +1015,14 @@
     "francais_2025_JORADP_07_D006"
    ],
    "retrieved_articles": [
+    "25-63:1er",
+    "25-63:2",
+    "25-63:5",
+    "25-63:6",
+    "25-63:11",
+    "25-63:13",
     "25-63:16",
-    "25-63:6"
+    "25-63:30"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -950,8 +1045,11 @@
     "francais_2025_JORADP_07_D004"
    ],
    "retrieved_articles": [
+    "25-61:PREAMBLE",
     "25-61:1er",
-    "25-61:6"
+    "25-61:2",
+    "25-61:6",
+    "25-61:7"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -974,8 +1072,14 @@
     "francais_2025_JORADP_45_D001"
    ],
    "retrieved_articles": [
-    "25-184:14",
-    "25-184:12"
+    "25-184:2",
+    "25-184:7",
+    "25-184:5",
+    "25-184:6",
+    "25-184:11",
+    "25-184:12",
+    "25-184:13",
+    "25-184:14"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -998,8 +1102,14 @@
     "francais_2025_JORADP_50_D002"
    ],
    "retrieved_articles": [
-    "25-200:49",
-    "25-200:1er"
+    "25-200:1er",
+    "25-200:16",
+    "25-200:17",
+    "25-200:18",
+    "25-200:34",
+    "25-200:36",
+    "25-200:41",
+    "25-200:49"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -1022,7 +1132,11 @@
     "francais_2025_JORADP_53_D003"
    ],
    "retrieved_articles": [
+    "25-225:PREAMBLE",
     "25-225:1er",
+    "25-225:2",
+    "25-225:3",
+    "25-225:4",
     "25-225:5"
    ],
    "mode": "extractive_evidence_only",
@@ -1046,8 +1160,14 @@
     "francais_2025_JORADP_04_D002"
    ],
    "retrieved_articles": [
+    "25-55:1er",
+    "25-55:4",
+    "25-55:9",
+    "25-55:12",
+    "25-55:13",
+    "25-55:14",
     "25-55:15",
-    "25-55:1er"
+    "25-55:17"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -1071,7 +1191,13 @@
    ],
    "retrieved_articles": [
     "25-185:6",
-    "25-185:12"
+    "25-185:12",
+    "25-185:13",
+    "25-185:14",
+    "25-185:4",
+    "25-185:6",
+    "25-185:7",
+    "25-185:8"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -1095,7 +1221,13 @@
    ],
    "retrieved_articles": [
     "25-62:4",
-    "25-62:9"
+    "25-62:1er",
+    "25-62:2",
+    "25-62:5",
+    "25-62:6",
+    "25-62:8",
+    "25-62:9",
+    "25-62:10"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -1118,8 +1250,14 @@
     "francais_2025_JORADP_49_D003"
    ],
    "retrieved_articles": [
-    "25-196:22",
-    "25-196:21"
+    "25-196:1er",
+    "25-196:2",
+    "25-196:3",
+    "25-196:4",
+    "25-196:7",
+    "25-196:16",
+    "25-196:17",
+    "25-196:22"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -1142,7 +1280,13 @@
     "francais_2025_JORADP_45_D005"
    ],
    "retrieved_articles": [
+    "25-188:PREAMBLE",
+    "25-188:3",
+    "25-188:4",
+    "25-188:5",
     "25-188:7",
+    "25-188:8",
+    "25-188:9",
     "25-188:10"
    ],
    "mode": "extractive_evidence_only",
@@ -1166,8 +1310,14 @@
     "francais_2025_JORADP_49_D004"
    ],
    "retrieved_articles": [
+    "25-197:1er",
     "25-197:4",
-    "25-197:10"
+    "25-197:5",
+    "25-197:9",
+    "25-197:10",
+    "25-197:11",
+    "25-197:12",
+    "25-197:16"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -1190,8 +1340,14 @@
     "francais_2025_JORADP_51_D001"
    ],
    "retrieved_articles": [
-    "25-201:31",
-    "25-201:22"
+    "25-201:1er",
+    "25-201:2",
+    "25-201:9",
+    "25-201:10",
+    "25-201:12",
+    "25-201:13",
+    "25-201:19",
+    "25-201:24"
    ],
    "mode": "extractive_evidence_only",
    "assessment": [
@@ -1377,6 +1533,7 @@
     "francais_2025_JORADP_45_D004"
    ],
    "retrieved_articles": [
+    "25-187:2",
     "25-187:2",
     "25-187:2"
    ],
@@ -2271,7 +2428,7 @@
    "retrieved_articles": [],
    "mode": "abstained",
    "assessment": [
-    "document number 99-999 is not in the corpus"
+    "document_not_found: document number 99-999 not present in the indexed corpus"
    ],
    "low_confidence_flag": false,
    "citation_valid_rate": null,
@@ -2290,7 +2447,7 @@
    "retrieved_articles": [],
    "mode": "abstained",
    "assessment": [
-    "document number 98-777 is not in the corpus"
+    "document_not_found: document number 98-777 not present in the indexed corpus"
    ],
    "low_confidence_flag": false,
    "citation_valid_rate": null,
