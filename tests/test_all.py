@@ -73,8 +73,27 @@ class Fixes(unittest.TestCase):
         t = 'décret présidentiel' if c['document_type'] == 'presidential_decree' else 'décret exécutif'
         r = self.eng.search(f"Que prévoit l'article premier du {t} n° {c['document_number']} ?")
         self.assertIn(c['chunk_id'], {h['chunk_id'] for h in r['chunks']}); self.assertEqual({h['citation']['article_number'] for h in r['chunks']}, {'1er'})
-    def test_missing_article_falls_back_with_note(self):
-        r = self.eng.search('ماذا تنص المادة 999 من المرسوم الرئاسي رقم 24-433؟'); self.assertTrue(r['chunks']); self.assertTrue(any('not found in document' in n for n in r['notes']))
+    def test_missing_article_abstains(self):
+        a = P.answer('ما مضمون المادة 999 من المرسوم 24-433؟', self.eng, force_extractive=True)
+        self.assertEqual((a['status'], a['mode'], a['evidence']), ('article_not_found', 'abstained', []))
+    def test_spelled_out_article_numbers(self):
+        for q, n in (('المادة الثالثة', '3'), ('للمادة الثانية عشرة', '12'), ('المادة الحادية والعشرين', '21'), ('المادة 5 مكرر 1', '5 مكرر 1'),
+                     ("l'article troisième", '3'), ("l'article 3 bis", '3 bis')):
+            self.assertEqual(T.analyse_query(q)['article_number'], n, q)
+    def test_arabic_ordinal_returns_only_that_article(self):
+        r = self.eng.search('ما مضمون المادة الثالثة من المرسوم 24-433؟')
+        self.assertEqual([h['citation']['article_number'] for h in r['chunks']], ['3'])
+    def test_document_lookup_has_metadata(self):
+        r = self.eng.search('ابحث عن المرسوم 24-433'); m = r['documents'][0]['metadata']
+        self.assertEqual((r['status'], m['number'], m['issue'], m['publication_year']), ('document', '24-433', 'JORADP_01', '2025'))
+        self.assertIn('2024', m['date'])
+    def test_cross_language_document_shows_original_text(self):
+        ar_only = [c for c in self.eng.chunks if c['language'] == 'AR']
+        eng = Engine(ar_only, self.eng.emb[:len(ar_only)])
+        a = P.answer("Quel est le contenu de l'article 3 du décret 24-433 ?", eng, force_extractive=True)
+        self.assertEqual((a['status'], a['mode']), ('article_found', 'extractive_evidence_only'))
+        self.assertEqual({(e['citation']['language'], e['citation']['article_number']) for e in a['evidence']}, {('AR', '3')})
+        self.assertIn('sans traduction', a['answer'])
     def test_chunk_final_guards(self):
         from pipeline import chunk_final as CF
         d = Path(tempfile.mkdtemp()); (d/'docs.jsonl').write_text(''); (d/'pages.jsonl').write_text('')

@@ -9,8 +9,16 @@ import numpy as np
 
 SYSTEM_PROMPT = ("You are an Algerian legal information assistant. Answer only from the supplied retrieved evidence. "
                  "Do not invent laws, articles, dates, legal interpretations, or citations. If the evidence is insufficient, say so clearly.")
-ABSTAIN = {'AR': 'لا تتوفر في المدونة الحالية أدلة كافية للإجابة عن هذا السؤال. (المدونة لا تغطي كامل أرشيف الجريدة الرسمية: العربية لسنة 2025 فقط، والفرنسية من 2002 إلى 2025.)',
-           'FR': "Le corpus actuel ne contient pas de preuves suffisantes pour répondre à cette question. (Le corpus ne couvre pas toutes les archives : arabe 2025 seulement, français 2002 à 2025.)"}
+ABSTAIN = {'AR': 'لا تتوفر في المدونة المفهرسة أدلة كافية للإجابة عن هذا السؤال. (المدونة لا تغطي كامل أرشيف الجريدة الرسمية.)',
+           'FR': "Le corpus indexé ne contient pas de preuves suffisantes pour répondre à cette question. (Il ne couvre pas toutes les archives du Journal officiel.)"}
+STATUS_MSG = {
+    'document_not_found': {'AR': 'الوثيقة رقم {num} غير موجودة في المدونة المفهرسة.', 'FR': "Le document n° {num} est absent du corpus indexé."},
+    'article_not_found': {'AR': 'الوثيقة رقم {num} موجودة، لكن المادة {art} غير موجودة ضمن موادها المستخرجة.',
+                          'FR': "Le document n° {num} a été trouvé, mais l'article {art} ne figure pas parmi ses articles extraits."},
+    'article_empty': {'AR': 'الوثيقة رقم {num} والمادة {art} موجودتان، لكن نص المادة المستخرج فارغ.',
+                      'FR': "L'article {art} du document n° {num} existe, mais son texte extrait est vide."}}
+CROSS_NOTE = {'AR': 'النسخة العربية لهذه الوثيقة غير موجودة في المدونة المفهرسة؛ يُعرض النص الفرنسي الأصلي دون ترجمة.',
+              'FR': "La version française de ce document n'est pas dans le corpus indexé ; le texte arabe original est affiché sans traduction."}
 GENERIC = {'AR': set(map(lambda w: norm_ar(w), 'شروط شرط احكام حكم متعلق المتعلقه ماذا تنص موضوع قانون مرسوم قرار مادة الماده كيف يتم تتم يتم نص نصوص هل مبلغ'.split())),
            'FR': set('conditions condition dispositions disposition quel quelle quels quelles prevu prevoit objet texte textes article loi decret arrete comment quelle'.split())}
 
@@ -41,10 +49,10 @@ THRESH = {'warn_cov': 0.5, 'warn_cos': 0.45}
 
 def assess(eng, res):
     info = res['analysis']; feats = evidence_features(eng, res)
+    status = res.get('status', 'ranked')
+    if status in ('document', 'article_found') and res['chunks']: return True, ['document number matched by metadata'], feats
+    if status in STATUS_MSG: return False, [f"{status}: {res['notes'][-1]}"], feats
     if not res['chunks']: return False, ['no chunks retrieved'], feats
-    if info['document_number']:
-        if any('matched by metadata' in n for n in res['notes']): return True, ['document number matched by metadata'], feats
-        return False, [f"document number {info['document_number']} is not in the corpus"], feats
     if feats['n_terms'] == 0: return False, ['no content terms in the question'], feats
     if feats['unknown_ratio'] > 0: return False, [f"question terms absent from the whole corpus: {', '.join(feats['unknown_terms'])}"], feats
     warn = []
@@ -101,15 +109,24 @@ def extractive(question, hits, lang):
 def answer(question, eng, llm=None, k_docs=4, chunks_per_doc=2, filters=None, force_extractive=False):
     res = eng.search(question, k_docs=k_docs, filters=filters, chunks_per_doc=chunks_per_doc, mode='hybrid'); lang = res['language_used']
     ok, reasons, feats = assess(eng, res)
-    out = {'question': question, 'language': lang, 'sufficient_evidence': ok, 'assessment': reasons, 'features': feats, 'retrieval_notes': res['notes'], 'analysis': res['analysis']}
+    status = res['status']
+    out = {'status': status, 'documents_metadata': [d['metadata'] for d in res['documents'] if 'metadata' in d], 'question': question, 'language': lang, 'sufficient_evidence': ok, 'assessment': reasons, 'features': feats, 'retrieval_notes': res['notes'], 'analysis': res['analysis']}
     if not ok:
-        out.update(mode='abstained', answer=ABSTAIN[lang], evidence=[], citations=[]); return out
-    hits = sorted(res['chunks'], key=lambda h: -h['score'])[:max(3, k_docs + 1)]
+        msg = ABSTAIN[lang]
+        if status in STATUS_MSG:
+            num = res['analysis']['document_number'] or (filters or {}).get('document_number')
+            msg = STATUS_MSG[status][lang].format(num=num, art=res['analysis']['article_number'] or (filters or {}).get('article_number'))
+        out.update(mode='abstained', answer=msg, evidence=[], citations=[]); return out
+    # lookups keep every part in document order; ranked search keeps the best few
+    hits = res['chunks'] if status != 'ranked' else sorted(res['chunks'], key=lambda h: -h['score'])[:max(3, k_docs + 1)]
     out['evidence'] = [{'ref': f'E{i}', 'chunk_id': h['chunk_id'], 'text': h['text'], 'citation': h['citation'], 'score': h['score']} for i, h in enumerate(hits, 1)]
     out['citations'] = [{'ref': f'E{i}', **h['citation']} for i, h in enumerate(hits, 1)]
     llm = llm or Ollama(); st = llm.status(); out['llm_status'] = st
-    if force_extractive or st != 'ready':
-        out.update(mode='extractive_evidence_only', answer=extractive(question, hits, lang)); return out
+    cross = res.get('evidence_language', lang) != lang
+    if force_extractive or cross or st != 'ready':   # never let a model translate legal text
+        text = extractive(question, hits, lang)
+        if cross: text = CROSS_NOTE[lang] + '\n' + text
+        out.update(mode='extractive_evidence_only', answer=text); return out
     try:
         txt = llm.generate(build_prompt(question, hits, lang), SYSTEM_PROMPT); problems = verify_answer(txt, hits)
         if problems: out.update(mode='extractive_evidence_only', answer=extractive(question, hits, lang), llm_rejected_reasons=problems, llm_raw_answer=txt)

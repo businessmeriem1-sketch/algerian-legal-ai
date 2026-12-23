@@ -40,8 +40,26 @@ TYPE_PATTERNS = [   # explicit phrases only; generic words never trigger a filte
  (re.compile(r'قرار\s+وزاري\s+مشترك|arrêté\s+interminist[ée]riel', re.I), {'joint_ministerial_order'}),
  (re.compile(r'قانون\s+عضوي|loi\s+organique', re.I), {'organic_law'}),
 ]
-ART_AR = re.compile(r'الماد[ةه]\s*(الأولى|الاولى|[0-9٠-٩]+)')
-ART_FR = re.compile(r'\b(?:article|art\.?)\s*(premier|1er|\d+)', re.I)
+def _ordinals():
+    """Spelled-out article numbers (1-99 Arabic, 1-20 French) -> digits. Arabic keys are in norm_ar() form."""
+    u = 'الاولي الثانيه الثالثه الرابعه الخامسه السادسه السابعه الثامنه التاسعه العاشره'.split()
+    ar = {w: i for i, w in enumerate(u, 1)}
+    units = ['الحاديه'] + u[1:9]
+    for i, w in enumerate(units, 1):
+        ar[f'{w} عشره'] = 10 + i
+    for t, name in enumerate('عشر ثلاث اربع خمس ست سبع ثمان تسع'.split(), 2):
+        for suf in ('ون', 'ين'):
+            ten = ('ال' + name + suf) if name != 'عشر' else 'العشر' + suf
+            ar[ten] = t * 10
+            for i, w in enumerate(units, 1): ar[f'{w} و{ten}'] = t * 10 + i
+    fr = 'premier deuxieme troisieme quatrieme cinquieme sixieme septieme huitieme neuvieme dixieme onzieme douzieme treizieme quatorzieme quinzieme seizieme'.split()
+    fr = {w: i for i, w in enumerate(fr, 1)}; fr.update({'premiere': 1, 'second': 2, 'seconde': 2, 'vingtieme': 20})
+    return ar, fr
+ORD_AR, ORD_FR = _ordinals()
+def _alt(d): return '|'.join(sorted(d, key=len, reverse=True))
+# Both are applied to normalised text (see analyse_query).
+ART_AR = re.compile(rf'ماده\s*(?:رقم\s*)?((?:{_alt(ORD_AR)})(?!\w)|\d+)(\s*مكرر(?:\s*\d+)?)?')
+ART_FR = re.compile(rf'\b(?:article|art\.?)\s*(?:n[°o]\s*)?(1er|(?:{_alt(ORD_FR)})\b|\d+)(\s+(?:bis|ter|quater)\b)?')
 YEAR_RE = re.compile(r'(?<!\d)(19[6-9]\d|20[0-3]\d)(?!\d)')
 def analyse_query(q):
     q0 = _digits(q); lang = detect_language(q)
@@ -50,10 +68,8 @@ def analyse_query(q):
     if m: info['document_number'] = f'{int(m.group(1)):02d}-{int(m.group(2)):02d}' if int(m.group(1)) < 100 else f'{int(m.group(1))}-{int(m.group(2))}'
     for pat, types in TYPE_PATTERNS:
         if pat.search(q): info['document_types'] = types; break
-    a = (ART_AR if lang == 'AR' else ART_FR).search(q0)
-    if a:
-        v = a.group(1)
-        info['article_number'] = canon_article(v)
+    a = ART_AR.search(norm_ar(q)) if lang == 'AR' else ART_FR.search(strip_accents(q0.lower()))
+    if a: info['article_number'] = canon_article(a.group(1) + (' ' + a.group(2).strip() if a.group(2) else ''))
     y = YEAR_RE.search(q0)
     if y and not (m and y.group(1) in m.group(0)): info['year'] = int(y.group(1))
     return info
@@ -61,13 +77,16 @@ def canon_article(a):
     """Canonical form of an article number so that metadata ('1er', 'الأولى', 'premier', '1') and queries compare equal.
     'مكرر'/'bis' suffixes (and their digit) are kept: '5 مكرر 1' != '5 مكرر'."""
     if a is None: return None
-    s = re.sub(r'\s+', ' ', _digits(str(a))).strip().lower().replace('الاولى', 'الأولى')
-    s = re.sub(r'^(?:1er|premier|الأولى)(?=\s|$)', '1', s)
-    return s or None
+    s = re.sub(r'\s+', ' ', _digits(str(a))).strip().lower()
+    s = re.sub(r'(مكرر)\s*(\d)', r'\1 \2', s)
+    m = re.match(r'(.*?)(\s+(?:مكرر|bis|ter|quater)(?:\s+\d+)?)?$', s)
+    base, suffix = m.group(1), m.group(2) or ''
+    n = 1 if base == '1er' else ORD_AR.get(norm_ar(base), ORD_FR.get(strip_accents(base)))
+    return (str(n) if n else base) + suffix or None
 def number_year(number):
     """Enactment year encoded in a document number like '25-05' -> 2025. None if no number."""
     if not number: return None
     yy = int(number.split('-')[0]); return yy if yy > 999 else (2000 + yy if yy <= 40 else 1900 + yy)
 def norm_number(n):
-    if not n: return None
-    a, b = n.split('-'); return f'{int(a)}-{int(b)}'
+    m = NUM_RE.search(_digits(str(n))) if n else None
+    return f'{int(m.group(1))}-{int(m.group(2))}' if m else None
