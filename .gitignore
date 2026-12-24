@@ -86,3 +86,5 @@ artifacts_final/cleaning/repair_review_sample_100.jsonl
 # Backups created by scripts/setup_new_data.py
 *_50pdf_backup.jsonl
 artifacts_final/embeddings/retrieval_v2_50pdf_backup/
+
+artifacts_full/
