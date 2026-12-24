@@ -4,6 +4,7 @@ import json, re, sys, requests
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import config
+from retrieval.engine import index_text
 from retrieval.textproc import tokenize, analyse_query, norm_ar, strip_accents
 import numpy as np
 
@@ -19,6 +20,26 @@ STATUS_MSG = {
                       'FR': "L'article {art} du document n° {num} existe, mais son texte extrait est vide."}}
 CROSS_NOTE = {'AR': 'النسخة العربية لهذه الوثيقة غير موجودة في المدونة المفهرسة؛ يُعرض النص الفرنسي الأصلي دون ترجمة.',
               'FR': "La version française de ce document n'est pas dans le corpus indexé ; le texte arabe original est affiché sans traduction."}
+AR_TO_FR_NOTE = 'لم يوجد نص عربي ذو صلة كافية في المدونة المفهرسة؛ هذه نصوص فرنسية أصلية دون ترجمة.'
+_reranker = None
+def get_reranker():
+    global _reranker
+    if _reranker is None:
+        import torch
+        from sentence_transformers import CrossEncoder
+        _reranker = CrossEncoder(config.RERANKER, device='cuda' if torch.cuda.is_available() else 'cpu', max_length=1024)
+    return _reranker
+
+def rerank_search(question, eng, filters, language=None):
+    """Wide hybrid search, then cross-encoder ordering. Returns (result, [(score, hit), ...])."""
+    f = dict(filters or {})
+    if language: f['language'] = language
+    res = eng.search(question, k_docs=50, chunks_per_doc=3, filters=f)
+    hits = res['chunks']
+    if not hits: return res, []
+    scores = get_reranker().predict([(question, index_text(eng.chunks[eng.by_id[h['chunk_id']]])) for h in hits])
+    return res, sorted(((float(s), h) for s, h in zip(scores, hits)), key=lambda x: -x[0])
+
 GENERIC = {'AR': set(map(lambda w: norm_ar(w), 'شروط شرط احكام حكم متعلق المتعلقه ماذا تنص موضوع قانون مرسوم قرار مادة الماده كيف يتم تتم يتم نص نصوص هل مبلغ'.split())),
            'FR': set('conditions condition dispositions disposition quel quelle quels quelles prevu prevoit objet texte textes article loi decret arrete comment quelle'.split())}
 
@@ -108,8 +129,18 @@ def extractive(question, hits, lang):
 
 def answer(question, eng, llm=None, k_docs=4, chunks_per_doc=2, filters=None, force_extractive=False):
     res = eng.search(question, k_docs=k_docs, filters=filters, chunks_per_doc=chunks_per_doc, mode='hybrid'); lang = res['language_used']
+    lang = res['language_used']; ranked, fallback = None, False
+    if config.RERANKER and res['status'] == 'ranked':
+        res, ranked = rerank_search(question, eng, filters)
+        # Arabic text covers fewer years: try the French corpus before abstaining
+        if lang == 'AR' and not (filters or {}).get('language') and (not ranked or ranked[0][0] < config.RERANK_THRESHOLD):
+            fr_res, fr_ranked = rerank_search(question, eng, filters, 'FR')
+            if fr_ranked and fr_ranked[0][0] >= config.RERANK_THRESHOLD: res, ranked, fallback = fr_res, fr_ranked, True
     ok, reasons, feats = assess(eng, res)
     status = res['status']
+    if ranked is not None:
+        top = ranked[0][0] if ranked else 0.0
+        ok = top >= config.RERANK_THRESHOLD; reasons = [f'reranker top score {top:.3f} (threshold {config.RERANK_THRESHOLD})']
     out = {'status': status, 'documents_metadata': [d['metadata'] for d in res['documents'] if 'metadata' in d], 'question': question, 'language': lang, 'sufficient_evidence': ok, 'assessment': reasons, 'features': feats, 'retrieval_notes': res['notes'], 'analysis': res['analysis']}
     if not ok:
         msg = ABSTAIN[lang]
@@ -118,14 +149,14 @@ def answer(question, eng, llm=None, k_docs=4, chunks_per_doc=2, filters=None, fo
             msg = STATUS_MSG[status][lang].format(num=num, art=res['analysis']['article_number'] or (filters or {}).get('article_number'))
         out.update(mode='abstained', answer=msg, evidence=[], citations=[]); return out
     # lookups keep every part in document order; ranked search keeps the best few
-    hits = res['chunks'] if status != 'ranked' else sorted(res['chunks'], key=lambda h: -h['score'])[:max(3, k_docs + 1)]
+    hits = [h for _, h in ranked[:max(3, k_docs + 1)]] if ranked is not None else res['chunks'] if status != 'ranked' else sorted(res['chunks'], key=lambda h: -h['score'])[:max(3, k_docs + 1)]
     out['evidence'] = [{'ref': f'E{i}', 'chunk_id': h['chunk_id'], 'text': h['text'], 'citation': h['citation'], 'score': h['score']} for i, h in enumerate(hits, 1)]
     out['citations'] = [{'ref': f'E{i}', **h['citation']} for i, h in enumerate(hits, 1)]
     llm = llm or Ollama(); st = llm.status(); out['llm_status'] = st
-    cross = res.get('evidence_language', lang) != lang
+    cross = fallback or res.get('evidence_language', lang) != lang
     if force_extractive or cross or st != 'ready':   # never let a model translate legal text
         text = extractive(question, hits, lang)
-        if cross: text = CROSS_NOTE[lang] + '\n' + text
+        if cross: text = (AR_TO_FR_NOTE if fallback else CROSS_NOTE[lang]) + '\n' + text
         out.update(mode='extractive_evidence_only', answer=text); return out
     try:
         txt = llm.generate(build_prompt(question, hits, lang), SYSTEM_PROMPT); problems = verify_answer(txt, hits)
