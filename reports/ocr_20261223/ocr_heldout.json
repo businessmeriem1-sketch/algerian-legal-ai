@@ -1,0 +1,52 @@
+[
+ {
+  "issue": "05",
+  "pages": 12,
+  "dpi": 200,
+  "ref_numbers": 29,
+  "found_as_is": 0,
+  "found_after_swap": 28,
+  "missing": [
+   "22-10"
+  ]
+ },
+ {
+  "issue": "05",
+  "pages": 12,
+  "dpi": 300,
+  "ref_numbers": 29,
+  "found_as_is": 0,
+  "found_after_swap": 26,
+  "missing": [
+   "22-19",
+   "24-29",
+   "71-57"
+  ]
+ },
+ {
+  "issue": "10",
+  "pages": 12,
+  "dpi": 200,
+  "ref_numbers": 13,
+  "found_as_is": 0,
+  "found_after_swap": 11,
+  "missing": [
+   "20-128",
+   "20-82"
+  ]
+ },
+ {
+  "issue": "10",
+  "pages": 12,
+  "dpi": 300,
+  "ref_numbers": 13,
+  "found_as_is": 0,
+  "found_after_swap": 9,
+  "missing": [
+   "20-128",
+   "20-82",
+   "25-75",
+   "25-76"
+  ]
+ }
+]

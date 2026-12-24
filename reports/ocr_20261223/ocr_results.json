@@ -1,0 +1,68 @@
+[
+ {
+  "model": "fast",
+  "dpi": 200,
+  "preprocessing": "none",
+  "ar_numbers_correct": 0,
+  "ar_numbers_reversed": 24,
+  "ar_numbers_total": 24,
+  "ar_sec_per_page": 2.4,
+  "fr_word_f1_vs_textlayer": 0.9946,
+  "fr_sec_per_page": 2.7
+ },
+ {
+  "model": "fast",
+  "dpi": 300,
+  "preprocessing": "none",
+  "ar_numbers_correct": 0,
+  "ar_numbers_reversed": 22,
+  "ar_numbers_total": 24,
+  "ar_sec_per_page": 2.7,
+  "fr_word_f1_vs_textlayer": 0.9937,
+  "fr_sec_per_page": 3.1
+ },
+ {
+  "model": "fast",
+  "dpi": 300,
+  "preprocessing": "binarize",
+  "ar_numbers_correct": 0,
+  "ar_numbers_reversed": 21,
+  "ar_numbers_total": 24,
+  "ar_sec_per_page": 2.7,
+  "fr_word_f1_vs_textlayer": 0.9939,
+  "fr_sec_per_page": 3.3
+ },
+ {
+  "model": "best",
+  "dpi": 200,
+  "preprocessing": "none",
+  "ar_numbers_correct": 0,
+  "ar_numbers_reversed": 24,
+  "ar_numbers_total": 24,
+  "ar_sec_per_page": 6.2,
+  "fr_word_f1_vs_textlayer": 0.9954,
+  "fr_sec_per_page": 3.9
+ },
+ {
+  "model": "best",
+  "dpi": 300,
+  "preprocessing": "none",
+  "ar_numbers_correct": 0,
+  "ar_numbers_reversed": 21,
+  "ar_numbers_total": 24,
+  "ar_sec_per_page": 7.3,
+  "fr_word_f1_vs_textlayer": 0.9949,
+  "fr_sec_per_page": 4.6
+ },
+ {
+  "model": "best",
+  "dpi": 300,
+  "preprocessing": "binarize",
+  "ar_numbers_correct": 0,
+  "ar_numbers_reversed": 21,
+  "ar_numbers_total": 24,
+  "ar_sec_per_page": 7.5,
+  "fr_word_f1_vs_textlayer": 0.9952,
+  "fr_sec_per_page": 4.6
+ }
+]
