@@ -30,3 +30,10 @@ Do NOT use `extracted_text/pages.jsonl`, `cleaned_text/{cleaned_pages,pages_clea
 
 ## Manual work still required
 Fill `artifacts_final/evaluation/validation_sample/{pages,documents}_review_100.csv` (HUMAN_* columns), then `python3 pipeline/evaluate_validation.py`. Until then no accuracy figure for page classification, segmentation or chunking is manually validated.
+
+## التشغيل على المدونة الكاملة (1,964 ملف PDF)
+```
+pip install -r requirements.txt
+python run_full.py
+```
+أول تشغيل يفك ضغط `data_new/` وينزّل الفهرس الجاهز (إصدار `full-index-v1`). يلزم Python 3.13 وذاكرة 8GB على الأقل (16GB أفضل)، ومساحة نحو 3GB. التحميل يستغرق بضع دقائق. `python -m streamlit run app.py` وحده يشغّل نسخة الـ50 عدداً.

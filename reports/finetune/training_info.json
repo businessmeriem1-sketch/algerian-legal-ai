@@ -1,0 +1,1 @@
+{"base": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", "pairs": 20960, "cross_pairs": 49, "epochs": 2, "batch": 64, "lr": 2e-05, "seed": 13, "unseen_test_docs": 500}

@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times,graphicx,booktabs,amsmath,url,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\title{Grounded Bilingual Retrieval over the Algerian Official Gazette:\\ Exact Lookup, Abstention and Embedding Fine-Tuning}
+\author{[Member 1] \quad [Member 2] \\ {[Department, University]} \\ \texttt{[emails]}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Finding a provision in the Algerian Official Gazette (JORADP) is hard: the archive is large, published in Arabic and French, and available as PDFs whose Arabic text is difficult to extract. We present a retrieval-augmented system that returns \emph{quoted evidence with citations} and abstains when evidence is missing. It combines deterministic lookup by legal number and article with hybrid BM25 and dense retrieval. We process 1,964 gazette issues (250,001 chunks), compare three multilingual embedding models and a cross-encoder reranker, and fine-tune a small encoder with weak supervision from document titles. Fine-tuning raised hybrid nDCG@10 on all three question sets (e.g.\ 0.71 to 0.79), although these sets are small and a lexical BM25 baseline remains competitive. We also identify a systematic digit-order error in Arabic OCR: after correcting it, 39 of 42 decree numbers were recovered on unseen issues, compared with none before.
+\end{abstract}
+
+\section{Introduction}
+Citizens, students and practitioners need to locate the exact text of a law or decree. A general chatbot can invent an article or cite the wrong one, and studies of commercial legal assistants report that retrieval augmentation reduces but does not remove hallucination \citep{magesh2024hallucination}. We therefore prioritise verifiability over fluency: the deployed system is extractive, shows the source text, and prefers to say that it does not know.
+
+The setting raises several NLP challenges: two languages with unequal coverage in our data; long, formulaic legal documents that cite one another; queries that mix identifiers with free text; and noisy Arabic text. We ask:
+\begin{itemize}
+\item \textbf{RQ1:} Can rule-based lookup remove errors that similarity search makes on exact references?
+\item \textbf{RQ2:} Which multilingual encoder and ranking pipeline work best on this corpus?
+\item \textbf{RQ3:} Does weakly supervised fine-tuning improve a small encoder?
+\item \textbf{RQ4:} What limits the quality of Arabic text obtained by OCR?
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Lexical and dense retrieval.} BM25 \citep{robertson2009bm25} remains a strong baseline, and zero-shot benchmarks show that dense models often fail to beat it outside their training domain \citep{thakur2021beir}. Dense passage retrieval learns a dual encoder with contrastive objectives \citep{karpukhin2020dpr}. Sentence-BERT \citep{reimers2019sbert} made such encoders practical for semantic search, building on BERT \citep{devlin2019bert}, often trained with in-batch negatives \citep{henderson2017efficient}. Cross-encoder rerankers score query and passage jointly and are more accurate but costlier \citep{nogueira2019passage}. Reciprocal rank fusion combines rankings without calibrating scores \citep{cormack2009rrf}.
+
+\paragraph{Multilingual representations.} XLM-R \citep{conneau2020xlmr} provides cross-lingual representations, and knowledge distillation transfers monolingual sentence embeddings to other languages \citep{reimers2020multilingual}. Multilingual E5 \citep{wang2024e5} and BGE-M3 \citep{chen2024bgem3} are recent multilingual retrieval encoders. Language-specific encoders such as AraBERT \citep{antoun2020arabert} and CamemBERT \citep{martin2020camembert} are alternatives, but each covers only one of our two languages.
+
+\paragraph{Legal NLP.} Domain pretraining helps several legal tasks \citep{chalkidis2020legalbert}, and benchmarks such as LexGLUE standardise evaluation in English \citep{chalkidis2022lexglue}. JEC-QA studies legal question answering and shows its difficulty \citep{zhong2020jecqa}. The closest work is BSARD, an expert-annotated French statutory article retrieval dataset for Belgian law, on which fine-tuned dense retrievers clearly outperform other approaches \citep{louis2022bsard}. Unlike BSARD we have no expert annotations; in exchange we study a bilingual corpus, exact-reference behaviour and abstention.
+
+\paragraph{Grounded generation and abstention.} Retrieval-augmented generation conditions a generator on retrieved passages \citep{lewis2020rag}. Unanswerable questions were made a standard evaluation target by SQuAD 2.0 \citep{rajpurkar2018squad2}.
+
+\section{Data}
+The source is a public GitHub mirror of JORADP\footnote{\url{https://github.com/dz-open-data/dz-open-data}}. Its manifest lists 10,241 PDFs (5,034 Arabic, 5,207 French). We use 1,964 extracted issues (Table~\ref{tab:corpus}); the remaining files were not processed. Documents are segmented into preambles, articles and tables, and each chunk keeps its document number, type, article number, issue and page. Coverage is strongly unbalanced: Arabic covers only 2025. The corpus contains 96 empty documents, and the text was processed automatically without manual review.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrl}
+\toprule
+ & PDFs & Chunks & Years \\
+\midrule
+Arabic & 53 & 5,005 & 2025 \\
+French & 1,911 & 244,996 & 2002--2025 \\
+\midrule
+Total & 1,964 & 250,001 & \\
+\bottomrule
+\end{tabular}
+\caption{Processed corpus (45,229 document records).}
+\label{tab:corpus}
+\end{table}
+
+A 50-issue subset (5,385 chunks) carries the question sets used for evaluation: a development set (59 answerable, 8 unanswerable) and two held-out sets (6+10 and 8+16). Relevance is judged at document level. The labels were built automatically or by the project team and were not validated by a legal expert.
+
+\section{System}
+Figure~\ref{fig:arch} shows the pipeline.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=5mm, every node/.style={draw,rounded corners,align=center,font=\footnotesize,minimum width=4.2cm}, >=Stealth]
+\node (q) {Query (Arabic or French)};
+\node (a) [below=of q] {Query analysis\\language, number, article, year};
+\node (r) [below=of a] {Number present: metadata lookup\\Otherwise: BM25 + dense, RRF\\(optional cross-encoder)};
+\node (e) [below=of r] {Evidence check / abstention};
+\node (o) [below=of e] {Quoted text + citation\\(title, number, article, issue, page)};
+\foreach \x/\y in {q/a,a/r,r/e,e/o} \draw[->] (\x)--(\y);
+\end{tikzpicture}
+\caption{System architecture.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Query analysis and normalisation}
+Rules detect the query language, document type, legal number (with Arabic-Indic digits and several separators) and article number. Article numbers may be digits or spelled-out ordinals in both languages (e.g.\ \emph{troisi\`eme}), with suffixes such as \emph{bis} kept distinct.
+
+\subsection{Exact lookup}
+When a query names a document, we filter by metadata instead of ranking by similarity. An article request returns only that article. If the article is absent the system abstains with a specific message; it never substitutes another article. If the document exists only in the other language, the original text is shown with a notice and is not translated. No embedding model is involved.
+
+
+\subsection{Text units and indexing}
+The retrieval unit follows legal structure: a document preamble, an article or a table, with long units split into parts. Each unit is indexed together with its document metadata, which lets a short article such as a publication clause remain attributable to its decree. BM25 is computed separately per language after Arabic letter normalisation or French accent folding. Embeddings are L2-normalised, so cosine similarity is a dot product. The index records the encoder name, dimension and a checksum of the chunk file; loading fails if the index and the chunks do not match, which prevents mixing versions. The full BGE-M3 and MiniLM indexes were built in resumable shards of 10,000 chunks.
+
+\subsection{Hybrid retrieval and abstention}
+Other queries are ranked by language-specific BM25 and by cosine similarity of chunk embeddings, then fused with RRF ($k=60$). Without a reranker, the system abstains when a content term of the query is missing from the corpus vocabulary. An optional mode reranks candidates with \texttt{bge-reranker-v2-m3}, abstains below a score threshold, and lets an Arabic query fall back to French text.
+
+\subsection{Interface}
+A Streamlit application displays the evidence, document metadata and corpus coverage computed from the loaded index. The public demo serves the 50-issue subset because of free hosting memory limits; a launcher script runs the full corpus locally with a prebuilt index.\footnote{Code: \url{https://github.com/businessmeriem1-sketch/algerian-legal-ai}. Live demo: [LINK].} Generation with a local language model is supported by the code but was not evaluated.
+
+\section{Experimental Setup}
+We compare (a) BM25, (b) dense retrieval, (c) hybrid retrieval and (d) hybrid plus reranking, with three encoders: multilingual MiniLM (384 dimensions, 256-token limit), multilingual-e5-base (768, 512) and BGE-M3 (1024, limit set to 1024). E5 uses its query and passage prefixes. Neural comparisons exclude questions containing a document number, since those are handled by lookup; this leaves 10, 6 and 8 answerable questions. We report nDCG@10 \citep{jarvelin2002ndcg}, hit@k and MRR. Experiments ran on a Google Colab Tesla T4.
+
+For abstention, each method's threshold is chosen on the development set and evaluated on the pooled held-out sets. For cross-lingual retrieval we pair documents that share a number across languages (23 pairs), remove digits from the title of one and retrieve the other. This reference is automatic.
+
+\subsection{Fine-tuning}
+We fine-tune the MiniLM encoder with a multiple-negatives ranking loss \citep{henderson2017efficient}. Training pairs are (document title without digits, one of its articles), plus 49 pairs of Arabic and French titles of the same legal number, giving 20,960 pairs, mostly French. We train for 2 epochs with batch size 64, learning rate $2\times10^{-5}$, 100 warm-up steps, mixed precision and seed 13 (Figure~\ref{fig:loss}). To limit leakage, the gold documents of all evaluation questions and every document sharing their numbers are excluded. We also hold out 500 documents for a larger title-to-document test.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{finetune_loss.png}
+\caption{Training loss during fine-tuning.}
+\label{fig:loss}
+\end{figure}
+
+\section{Results}
+\subsection{Exact references (RQ1)}
+The initial prototype failed on five behaviours observed in the interface (Table~\ref{tab:bugs}). After the changes, the Arabic and French article requests and the missing-article request behave correctly on the full corpus. On the 50-issue subset, BM25 retrieval metrics for general questions were identical before and after (development nDCG@10 0.963 with all questions), so the changes did not cause a measured regression.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{p{3.1cm}p{4.2cm}}
+\toprule
+Before & After \\
+\midrule
+Spelled-out ``third article'' also returned article 2 & Only article 3 \\
+Missing article 999 returned other articles & Abstains: article not found \\
+French lookup reported decree as absent & Found (French text in the large corpus) \\
+No document metadata & Title, type, date, issue, pages \\
+Outdated fixed coverage message & Computed from the index \\
+\bottomrule
+\end{tabular}
+\caption{Observed failures and behaviour after correction (qualitative).}
+\label{tab:bugs}
+\end{table}
+
+
+\subsection{Qualitative examples}
+Table~\ref{tab:examples} shows the system on the full corpus with the BGE-M3 index.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{p{6.2cm}p{9cm}}
+\toprule
+Query (translated when Arabic) & System behaviour \\
+\midrule
+Arabic: content of article 3 of decree 24-433 & Article 3 only (publication clause), Arabic gazette issue 1 of 2025, p.~6 \\
+French: \emph{contenu de l'article 3 du d\'ecret 24-433} & Article 3 only, French issue 1 of 2025, p.~5 \\
+Arabic: find decree 24-433 & Document-level result: preamble and articles with citations \\
+Arabic: content of article 999 of decree 24-433 & Abstains: the document exists, the article was not found \\
+Arabic: best diet for gaining muscle & Abstains (out of domain) \\
+Arabic: conditions for creating an association & Returns unrelated general-assembly provisions (failure) \\
+\bottomrule
+\end{tabular}
+\caption{Observed behaviour on the full corpus.}
+\label{tab:examples}
+\end{table*}
+
+\subsection{Models and ranking (RQ2)}
+Table~\ref{tab:models} shows that the MiniLM encoder is the weakest dense retriever and truncates 30\% of chunks. BGE-M3 almost never truncates but encodes about eight times more slowly (67 vs.\ 531 chunks/s). Reranking with the E5 candidates gives the highest nDCG@10 on all three sets. Notably, BM25 beats MiniLM hybrid retrieval on the development set and on held-out set 2.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+Model & Method & Dev & Held-out 1 & Held-out 2 & Truncated \\
+\midrule
+-- & BM25 & 0.802 & 0.612 & 0.714 & -- \\
+\midrule
+MiniLM & dense & 0.364 & 0.400 & 0.122 & 30.2\% \\
+ & hybrid & 0.638 & 0.708 & 0.360 & \\
+ & + rerank & 0.847 & 0.876 & 0.700 & \\
+\midrule
+E5-base & dense & 0.752 & 0.516 & 0.392 & 9.6\% \\
+ & hybrid & 0.827 & 0.707 & 0.573 & \\
+ & + rerank & \textbf{0.902} & \textbf{0.934} & \textbf{0.734} & \\
+\midrule
+BGE-M3 & dense & 0.736 & 0.682 & 0.471 & 0.1\% \\
+ & hybrid & 0.819 & 0.837 & 0.579 & \\
+ & + rerank & 0.860 & 0.871 & 0.710 & \\
+\bottomrule
+\end{tabular}
+\caption{nDCG@10 by encoder and method (questions without document numbers; 10, 6 and 8 answerable).}
+\label{tab:models}
+\end{table*}
+
+Cross-lingually, BGE-M3 is clearly best (Table~\ref{tab:cross}). Reranking also gives the most balanced abstention (Table~\ref{tab:abst}), but took 3--4 seconds per query on a GPU, against tens of milliseconds for hybrid retrieval, so it is disabled by default. We chose BGE-M3 for the full-corpus index because of its cross-lingual and truncation behaviour, and keep MiniLM in the lightweight demo.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Arabic$\to$French} & \multicolumn{2}{c}{French$\to$Arabic} \\
+Model & hit@1 & hit@5 & hit@1 & hit@5 \\
+\midrule
+MiniLM & 0.435 & 0.826 & 0.435 & 0.739 \\
+E5-base & 0.696 & 0.957 & 0.478 & 0.826 \\
+BGE-M3 & \textbf{0.783} & 0.957 & \textbf{0.696} & 0.957 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-lingual title retrieval (23 automatic pairs).}
+\label{tab:cross}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Score used & Abstain (neg.) & Answer (pos.) \\
+\midrule
+BM25 & 0.750 & 0.714 \\
+MiniLM cosine & 0.583 & 0.571 \\
+E5 cosine & 1.000 & 0.214 \\
+BGE-M3 cosine & 0.917 & 0.571 \\
+BGE-M3 + reranker & 0.958 & 0.786 \\
+\bottomrule
+\end{tabular}
+\caption{Threshold-based abstention on held-out sets (24 unanswerable, 14 answerable).}
+\label{tab:abst}
+\end{table}
+
+\subsection{Fine-tuning (RQ3)}
+Table~\ref{tab:ft} and Figure~\ref{fig:ft} compare the encoder before and after training. Hybrid nDCG@10 and MRR increased on all three question sets. On the 490 held-out French documents, hit@1 rose from 0.398 to 0.786. This larger test uses the same title-style queries as training, so it overstates the benefit for real user questions. The gain is not uniform: dense hit@1 on held-out set 2 fell from 0.25 to 0.125 (one question of eight). The fine-tuned hybrid system (0.705, 0.792, 0.479) still does not surpass BM25 on the development set or held-out set 2. The fine-tuned model was not used to build the full index or the demo.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llr cc cc cc}
+\toprule
+ & & & \multicolumn{2}{c}{hit@1} & \multicolumn{2}{c}{MRR} & \multicolumn{2}{c}{nDCG@10} \\
+Test set & Method & $n$ & base & tuned & base & tuned & base & tuned \\
+\midrule
+Dev & dense & 10 & 0.200 & 0.600 & 0.383 & 0.686 & 0.357 & 0.543 \\
+Dev & hybrid & 10 & 0.700 & 0.800 & 0.731 & 0.850 & 0.638 & 0.705 \\
+Held-out 1 & dense & 6 & 0.333 & 0.333 & 0.444 & 0.506 & 0.400 & 0.557 \\
+Held-out 1 & hybrid & 6 & 0.833 & 1.000 & 0.889 & 1.000 & 0.707 & 0.792 \\
+Held-out 2 & dense & 8 & 0.250 & 0.125 & 0.250 & 0.146 & 0.122 & 0.138 \\
+Held-out 2 & hybrid & 8 & 0.125 & 0.250 & 0.287 & 0.497 & 0.360 & 0.479 \\
+Unseen titles (AR) & dense & 10 & 0.400 & 0.800 & 0.460 & 0.900 & 0.492 & 0.926 \\
+Unseen titles (FR) & dense & 490 & 0.398 & 0.786 & 0.480 & 0.846 & 0.523 & 0.871 \\
+\bottomrule
+\end{tabular}
+\caption{MiniLM before and after weakly supervised fine-tuning.}
+\label{tab:ft}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{finetune_ndcg.png}
+\caption{nDCG@10 before and after fine-tuning.}
+\label{fig:ft}
+\end{figure}
+
+\subsection{Arabic OCR (RQ4)}
+We compared Tesseract \citep{smith2007tesseract} ``fast'' and ``best'' models at 200 and 300 DPI. We found that hyphenated numbers in Arabic pages come out in visual order: decree 24-433 is read as 433-24. On two tuning pages (24 numbers read from the page images), both models recovered all numbers at 200 DPI once the order was reversed, and fewer at 300 DPI; the fast model was over twice as fast. On two unseen issues we used numbers from the French text layer of the same issue as reference (Table~\ref{tab:ocr}). This measures recall only. Character and word error rates are not reported because no verified transcription exists.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Resolution & As read & Order corrected \\
+\midrule
+200 DPI & 0 / 42 & \textbf{39 / 42} \\
+300 DPI & 0 / 42 & 35 / 42 \\
+\bottomrule
+\end{tabular}
+\caption{Decree numbers recovered on unseen issues (first 12 pages each, fast model).}
+\label{tab:ocr}
+\end{table}
+
+\section{Error Analysis}
+\paragraph{Corrupted identifiers.} In the existing Arabic extraction, 70 of 244 dated and numbered documents from 2025 have a number inconsistent with their date; for example, decree 25-56 is stored as 56-5. Exact lookup then fails even though the text is present. The pattern resembles the OCR error above, but the provenance of that extraction was not verified, and the stored data were not modified.
+
+\paragraph{Vocabulary mismatch.} For ``What are the conditions for creating an association?'' the governing text (Law 12-06, available only in French) was not ranked first. In French, after reranking with metadata, it appeared at rank 16 of 79: passages about the constitutional right of association scored higher than the law defining the procedure, which uses \emph{constitution} rather than \emph{cr\'eation}. The Arabic query, searched over French text, reached it at rank 2. Over Arabic text, which covers 2025 only, the same Arabic word for ``association'' also retrieved unrelated general assemblies of cooperatives.
+
+\paragraph{Abstention.} The vocabulary rule is brittle: in a large corpus most everyday words occur somewhere, so a French question about diet still returned legal passages. A semantic score is more robust but requires a threshold, and ours was fitted on very few questions.
+
+
+
+\section{Discussion}
+\paragraph{RQ1.} Rules solve the reference errors we observed because a legal number and an article number are identifiers, not meanings: two articles of the same decree can be almost identical in embedding space while only one is the correct answer. The price is a dependency on metadata quality, as the corrupted Arabic numbers show.
+
+\paragraph{RQ2.} No configuration wins on every criterion. Reranked E5 is best on our monolingual questions, BGE-M3 is best across languages and truncates least, and BM25 is fast and competitive. Legal questions often reuse the wording of the statute, which favours lexical matching; this is one plausible reason for the strength of BM25, which we did not test separately. A deployment without a GPU should prefer hybrid retrieval with a small encoder, and a server with a GPU can afford reranking.
+
+\paragraph{RQ3.} Titles provide thousands of free training pairs, and the improvement on unseen documents shows that the encoder learned the link between how a decree is titled and what its articles say. Real questions are phrased differently from titles, which may explain the much smaller and uneven gains on the question sets. Harder negatives, such as other articles of similar decrees, and manually written questions would be the next step.
+
+\paragraph{RQ4.} For Arabic, the dominant problem we could measure was not character recognition but the handling of digit order across right-to-left and left-to-right runs. A simple deterministic correction recovers most identifiers, but it must be validated on more issues and older scans before being applied to stored data, and the raw output should always be kept.
+
+\section{Reproducibility}
+The repository contains the retrieval code, unit tests, the processed text of the 1,964 issues, a processing manifest for all 10,241 files, the question sets and two Colab notebooks (model comparison and fine-tuning). The application is started on the 50-issue subset with \texttt{streamlit run app.py} and on the full corpus with \texttt{python run\_full.py}, which needs about 8\,GB of memory (an estimate extrapolated from a partial measurement). BM25 figures are recomputed with \texttt{scripts/eval\_bm25.py} and the OCR checks with the scripts \texttt{ocr\_experiment.py} and \texttt{ocr\_heldout.py}. The software environment is pinned in \texttt{requirements.txt}; model weights are downloaded from the Hugging Face hub and their revisions are not pinned, which is a limit on exact replication.
+
+\section{Limitations and Future Work}
+The evaluation sets are small and not expert-annotated, so differences of one or two questions are not significant and no significance tests are reported. Relevance is at document level and does not measure whether the correct article is ranked first. Only 1,964 of 10,241 issues are included, Arabic is limited to 2025, and text quality is uneven. Generative answering was not evaluated. Future work includes an expert-annotated article-level benchmark in both languages, re-extraction of Arabic with number-order correction, hard-negative fine-tuning of BGE-M3 or E5, calibration of the abstention threshold on the full corpus, and a faithfulness evaluation of a grounded generator.
+
+\section{Ethical Considerations}
+The system is a search aid, not legal advice. It may miss amendments or repeals: it does not determine whether a text is still in force. Users must check the official gazette. Showing quoted text with page references, and abstaining, are intended to reduce misplaced trust.
+
+\section{Conclusion}
+For legal references, deterministic lookup is more dependable than similarity search. Among the neural pipelines, reranked E5 ranked best on our questions and BGE-M3 was strongest across languages, while BM25 stayed competitive. Weakly supervised fine-tuning gave encouraging gains that need confirmation on a larger annotated benchmark. Data quality, especially Arabic identifiers, is at least as important as model choice.
+
+\section*{Team Contributions}
+[Member 1]: [contribution]. [Member 2]: [contribution].
+
+\section*{Acknowledgments}
+An AI assistant (Claude, by Anthropic) was used to help write code, design experiments and draft this paper. [Adapt to the course policy.]
+
+\bibliographystyle{acl_natbib}
+\bibliography{refs}
+\end{document}

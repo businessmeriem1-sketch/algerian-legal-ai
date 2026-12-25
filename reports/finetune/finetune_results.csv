@@ -1,0 +1,17 @@
+model,set,method,n,hit@1,hit@5,mrr,ndcg@10
+base,eval_set_v1,dense,10,0.2,0.6,0.383,0.357
+base,eval_set_v1,hybrid,10,0.7,0.8,0.731,0.638
+base,heldout_v1,dense,6,0.333,0.667,0.444,0.4
+base,heldout_v1,hybrid,6,0.833,1.0,0.889,0.707
+base,heldout_v2,dense,8,0.25,0.25,0.25,0.122
+base,heldout_v2,hybrid,8,0.125,0.5,0.287,0.36
+base,unseen_titles_AR,dense,10,0.4,0.5,0.46,0.492
+base,unseen_titles_FR,dense,490,0.398,0.582,0.48,0.523
+fine-tuned,eval_set_v1,dense,10,0.6,0.8,0.686,0.543
+fine-tuned,eval_set_v1,hybrid,10,0.8,0.9,0.85,0.705
+fine-tuned,heldout_v1,dense,6,0.333,0.833,0.506,0.557
+fine-tuned,heldout_v1,hybrid,6,1.0,1.0,1.0,0.792
+fine-tuned,heldout_v2,dense,8,0.125,0.125,0.146,0.138
+fine-tuned,heldout_v2,hybrid,8,0.25,0.75,0.497,0.479
+fine-tuned,unseen_titles_AR,dense,10,0.8,1.0,0.9,0.926
+fine-tuned,unseen_titles_FR,dense,490,0.786,0.927,0.846,0.871
