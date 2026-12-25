@@ -1,15 +1,17 @@
 """Evidence-grounded RAG. Never answers without retrieved evidence; abstains when evidence is insufficient;
-falls back to extractive evidence-only output when no local LLM is available or the LLM output fails verification."""
-import json, re, sys, requests
+falls back to extractive evidence-only output when no LLM is available, the provider fails or the output fails validation."""
+import json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import config
 from retrieval.engine import index_text
 from retrieval.textproc import tokenize, analyse_query, norm_ar, strip_accents
+from llm import create_provider, OllamaProvider, LLMError, READY
+from rag.prompting import SYSTEM_PROMPT, build_prompt
+from rag.validation import validate_answer, cited_refs, check_references as verify_answer
 import numpy as np
 
-SYSTEM_PROMPT = ("You are an Algerian legal information assistant. Answer only from the supplied retrieved evidence. "
-                 "Do not invent laws, articles, dates, legal interpretations, or citations. If the evidence is insufficient, say so clearly.")
+Ollama = OllamaProvider      # kept name: app code and tests may still refer to P.Ollama
 ABSTAIN = {'AR': 'لا تتوفر في المدونة المفهرسة أدلة كافية للإجابة عن هذا السؤال. (المدونة لا تغطي كامل أرشيف الجريدة الرسمية.)',
            'FR': "Le corpus indexé ne contient pas de preuves suffisantes pour répondre à cette question. (Il ne couvre pas toutes les archives du Journal officiel.)"}
 STATUS_MSG = {
@@ -96,44 +98,6 @@ def assess(eng, res):
     if feats['max_cos'] < THRESH['warn_cos']: warn.append(f"LOW_CONFIDENCE: max dense similarity {feats['max_cos']} < {THRESH['warn_cos']}")
     return True, (warn or ['all content terms occur in the corpus; supported by retrieved chunks']), feats
 
-class Ollama:
-    def __init__(self, url=None, model=None): self.url = (url or config.OLLAMA_URL).rstrip('/'); self.model = model or config.LLM_MODEL
-    def models(self):
-        try: return [m['name'] for m in requests.get(self.url + '/api/tags', timeout=3).json().get('models', [])]
-        except Exception: return None
-    def status(self):
-        ms = self.models()
-        if ms is None: return 'ollama_server_unreachable'
-        if not self.model: return 'no_model_configured' if ms else 'no_models_installed'
-        return 'ready' if self.model in ms or any(m.split(':')[0] == self.model for m in ms) else 'model_not_installed'
-    def generate(self, prompt, system):
-        r = requests.post(self.url + '/api/generate', json={'model': self.model, 'prompt': prompt, 'system': system, 'stream': False,
-                          'options': {'temperature': 0, 'num_ctx': 6144}}, timeout=config.LLM_TIMEOUT); r.raise_for_status(); return r.json()['response']
-
-def build_prompt(question, hits, lang):
-    blocks = [f"[E{i}] {h['citation']['formatted']}\n{h['text'][:1400]}" for i, h in enumerate(hits, 1)]
-    if lang == 'AR':
-        instr = ("أجب بالعربية فقط اعتمادا على الأدلة أدناه. استعمل الصيغة: «النص القانوني:» (اقتباس مباشر مع المرجع [E#]) ثم «الشرح:» (تلخيص موجز لا يضيف معلومة). "
-                 "لا تذكر مادة أو رقم مرسوم أو تاريخ غير وارد في الأدلة. إن لم تكف الأدلة فقل ذلك صراحة.")
-    else:
-        instr = ("Répondez en français uniquement à partir des preuves ci-dessous. Format : « Texte juridique : » (citation directe avec référence [E#]) puis « Explication : » (résumé bref sans information ajoutée). "
-                 "Ne mentionnez aucun article, numéro de décret ou date absent des preuves. Si les preuves sont insuffisantes, dites-le explicitement.")
-    return f"{instr}\n\nEVIDENCE:\n" + '\n\n'.join(blocks) + f"\n\nQUESTION: {question}\nANSWER:"
-
-NUMPAT = re.compile(r'\d{2,4}\s*[-–]\s*\d{1,4}'); ARTPAT = re.compile(r'(?:المادة|Article|article|art\.)\s*(\d+)')
-def verify_answer(answer, hits):
-    """Reject answers citing evidence ids that do not exist, or document numbers / article numbers absent from the evidence."""
-    ev_text = ' '.join(h['text'] + ' ' + h['citation']['formatted'] for h in hits); problems = []
-    for m in re.findall(r'\[E(\d+)\]', answer):
-        if not (1 <= int(m) <= len(hits)): problems.append(f'unknown evidence id E{m}')
-    ev_nums = {re.sub(r'\s', '', n) for n in NUMPAT.findall(ev_text)}
-    for n in NUMPAT.findall(answer):
-        if re.sub(r'\s', '', n) not in ev_nums: problems.append(f'number {n} not in evidence')
-    ev_arts = set(ARTPAT.findall(ev_text)) | set(re.findall(r'الأولى|premier|1er', ev_text))
-    for a in ARTPAT.findall(answer):
-        if a not in ev_arts: problems.append(f'article {a} not in evidence')
-    return problems
-
 def extractive(question, hits, lang):
     head = 'الأدلة المسترجعة من النصوص القانونية (عرض استخراجي دون توليد أو استنتاج):' if lang == 'AR' else 'Preuves extraites des textes juridiques (affichage extractif, sans génération ni interprétation) :'
     lines = [head]
@@ -175,16 +139,34 @@ def answer(question, eng, llm=None, k_docs=4, chunks_per_doc=2, filters=None, fo
     hits = [h for _, h in ranked[:max(3, k_docs + 1)]] if ranked is not None else res['chunks'] if status != 'ranked' else sorted(res['chunks'], key=lambda h: -h['score'])[:max(3, k_docs + 1)]
     out['evidence'] = [{'ref': f'E{i}', 'chunk_id': h['chunk_id'], 'text': h['text'], 'citation': h['citation'], 'score': h['score']} for i, h in enumerate(hits, 1)]
     out['citations'] = [{'ref': f'E{i}', **h['citation']} for i, h in enumerate(hits, 1)]
-    llm = llm or Ollama(); st = llm.status(); out['llm_status'] = st
+    llm = llm or create_provider()
+    try: st = llm.status()
+    except Exception as e: st = f'status_check_failed: {type(e).__name__}'
+    out['llm_status'] = st
     cross = fallback or res.get('evidence_language', lang) != lang
-    if force_extractive or cross or st != 'ready':   # never let a model translate legal text
+    if force_extractive or cross or st != READY:   # never let a model translate legal text
         text = extractive(question, hits, lang)
         if cross: text = (AR_TO_FR_NOTE if fallback else CROSS_NOTE[lang]) + '\n' + text
         out.update(mode='extractive_evidence_only', answer=text); return out
-    try:
-        txt = llm.generate(build_prompt(question, hits, lang), SYSTEM_PROMPT); problems = verify_answer(txt, hits)
-        if problems: out.update(mode='extractive_evidence_only', answer=extractive(question, hits, lang), llm_rejected_reasons=problems, llm_raw_answer=txt)
-        else: out.update(mode='llm_grounded', answer=txt, llm_model=llm.model)
-    except Exception as e:
-        out.update(mode='extractive_evidence_only', answer=extractive(question, hits, lang), llm_error=str(e)[:200])
+    generate_answer(out, question, hits, lang, llm)
     return out
+
+SOURCES_HEAD = {'AR': 'المصادر:', 'FR': 'Sources :'}
+
+def generate_answer(out, question, hits, lang, llm):
+    """Generate and validate. Any failure yields the quoted evidence plus the reason, never unchecked model text."""
+    def fall_back(**why): out.update(mode='extractive_evidence_only', answer=extractive(question, hits, lang), **why)
+    try:
+        txt = llm.generate(build_prompt(question, hits, lang), SYSTEM_PROMPT)
+    except LLMError as e:
+        return fall_back(llm_error=str(e)[:200], llm_error_code=e.code)
+    except Exception as e:
+        return fall_back(llm_error=f'{type(e).__name__}: {e}'[:200], llm_error_code='provider_error')
+    code, problems = validate_answer(txt, hits, lang)
+    if code:
+        return fall_back(llm_rejected_code=code, llm_rejected_reasons=problems, llm_raw_answer=txt)
+    used = [out['citations'][n - 1] for n in cited_refs(txt)]
+    # the source list is written from retrieval metadata, not by the model
+    footer = '\n'.join(f"[{c['ref']}] {c['formatted']}" for c in used)
+    out.update(mode='llm_grounded', answer=f'{txt.strip()}\n\n{SOURCES_HEAD[lang]}\n{footer}', cited_sources=used,
+               llm_provider=llm.name, llm_model=llm.model)

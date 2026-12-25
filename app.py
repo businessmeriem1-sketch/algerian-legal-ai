@@ -50,13 +50,13 @@ n_docs = sum(v['documents'] for v in cov.values())
 lines = ' · '.join(f"{l}: {v['pdfs']:,} PDF, {v['documents']:,} documents, {v['chunks']:,} chunks, {span(v['years'])}" for l, v in cov.items())
 st.markdown(f"<div class='cov'><b>Couverture indexée / التغطية المفهرسة :</b> {len(pdfs):,} PDF / {total_pdfs:,} ({100 * len(pdfs) / total_pdfs:.1f} %) · {n_docs:,} documents · {len(chunks):,} chunks<br>"
             f"{lines}<br>Version: {html.escape(eng.manifest['index_version'])} · indexé le {html.escape(eng.manifest.get('built_at', '—'))} · Embedding: {html.escape(eng.manifest.get('model', '—'))}</div>", unsafe_allow_html=True)
-llm = P.Ollama(); llm_models = llm.models()
+llm = P.create_provider(); llm_models = llm.models()
 with st.sidebar:
     st.header('Génération / التوليد')
     opts = ['(none — extractive evidence only)'] + (llm_models or [])
-    pick = st.selectbox('Ollama model', opts, help='No model is assumed. Without a model the app only shows retrieved evidence with citations.')
+    pick = st.selectbox(f'{llm.name} model', opts, index=opts.index(llm.model) if llm.model in opts else 0, help='No model is assumed. Without a model the app only shows retrieved evidence with citations.')
     llm.model = '' if pick.startswith('(none') else pick
-    st.caption(f'Ollama: {llm.status()}')
+    st.caption(f'{llm.name}: {llm.status()}')
     st.caption(f"Index: {eng.manifest['index_version']} · {eng.manifest['n_chunks']} chunks · {eng.manifest['model'].split('/')[-1]}")
 
 def show_metadata(m, ui_lang):
@@ -86,6 +86,7 @@ def render_assistant(a):
         with st.expander(f"[{e['ref']}] {e['citation']['formatted']}", expanded=True):
             block(e['citation']['document_title'], e['citation']['language']); block(e['text'], e['citation']['language'])
     if a.get('llm_rejected_reasons'): st.warning('LLM answer rejected by the verifier: ' + '; '.join(a['llm_rejected_reasons']))
+    if a.get('llm_error'): st.warning(f"LLM unavailable ({a['llm_error_code']}): {a['llm_error']}")
 with tab_chat:
     if 'history' not in st.session_state: st.session_state.history = []
     for m in st.session_state.history:

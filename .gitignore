@@ -88,3 +88,6 @@ artifacts_final/cleaning/repair_review_sample_100.jsonl
 artifacts_final/embeddings/retrieval_v2_50pdf_backup/
 
 artifacts_full/
+
+# Local full-corpus working folder
+corpus_full/

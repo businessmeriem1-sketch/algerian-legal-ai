@@ -19,6 +19,13 @@ $PY -m streamlit run app.py                         # UI (Chat, Search, Sources,
 
 Optional generation: install an Ollama model yourself, then pick it in the sidebar (or `ALAI_LLM_MODEL=...`). Without one, the app shows **extractive evidence with citations only**; it never fabricates an answer.
 
+### LLM settings (environment variables)
+`ALAI_LLM_PROVIDER` (`ollama`, or `mock` for tests) · `ALAI_LLM_MODEL` · `ALAI_OLLAMA_URL` · `ALAI_LLM_TIMEOUT` · `ALAI_LLM_TEMPERATURE` · `ALAI_LLM_NUM_CTX` · `ALAI_LLM_MAX_TOKENS` · `ALAI_LLM_EVIDENCE_CHARS` · `ALAI_LLM_MIN_SUPPORT`.
+Generated text is shown only if it passes `rag/validation.py` (lexical checks, not proof of correctness); otherwise the app shows the quoted evidence and the reason.
+
+### Arabic OCR
+`scripts/bulk_extract.py` OCRs Arabic at 200 dpi and repairs number order. Issues already in `bulk/parts` are skipped, so re-extract into a **new** `--out` folder. OCR still drops some repeated digits.
+
 ## Authoritative files (V3 baseline → final)
 `extracted_text/batch_50_v1.jsonl` → `cleaned_text/pages_cleaned_v3.jsonl` → `processed_documents/documents_v3.jsonl` (read-only baseline, md5-checked)
 → `artifacts_final/cleaning/{pages_cleaned,documents}_v3_1.jsonl` → `artifacts_final/chunking/legal_chunks_final_v1.jsonl`
