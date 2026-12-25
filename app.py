@@ -75,13 +75,13 @@ tab_chat, tab_search, tab_src, tab_dash = st.tabs(['💬 Legal AI Chat', '🔎 L
 def render_assistant(a):
     """One renderer for live and replayed answers. Extractive answers: only the header line is shown as text,
     the evidence itself is shown ONCE, in the expanders (the answer text also contains it, so it must not be printed twice)."""
-    color = {'abstained': '#b91c1c', 'extractive_evidence_only': '#0369a1', 'llm_grounded': '#15803d'}[a['mode']]
+    color = {'abstained': '#b91c1c', 'extractive_evidence_only': '#0369a1', 'llm_grounded': '#15803d', 'metadata_lookup': '#7c3aed'}[a['mode']]
     st.markdown(f"<span class='badge' style='background:{color}'>{a['mode']}</span>", unsafe_allow_html=True)
     block(a['answer'].split('\n', 1)[0] if a['mode'] == 'extractive_evidence_only' else a['answer'], a['language'])
     for w in [x for x in a['assessment'] if x.startswith('LOW_CONFIDENCE')]: st.markdown(f"<div class='warn'>{html.escape(w)}</div>", unsafe_allow_html=True)
     if a['mode'] == 'abstained': st.caption('Reason: ' + '; '.join(a['assessment']))
     for n in a.get('retrieval_notes', []): st.caption(n)
-    for m in a.get('documents_metadata', []) if a['mode'] != 'abstained' else []: show_metadata(m, a['language'])
+    for m in a.get('documents_metadata', []) if a['mode'] not in ('abstained', 'metadata_lookup') else []: show_metadata(m, a['language'])
     for e in a['evidence']:
         with st.expander(f"[{e['ref']}] {e['citation']['formatted']}", expanded=True):
             block(e['citation']['document_title'], e['citation']['language']); block(e['text'], e['citation']['language'])

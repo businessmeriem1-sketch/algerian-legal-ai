@@ -21,6 +21,7 @@ DATE_RE = {'AR': re.compile(r'الموافق\s*(\d{1,2}\s*\S+(?:\s+\S+)?\s+سن�
 ART_HEAD = re.compile(r'^\s*(?:الماد\s*ة\s*\S+(?:\s*مكرر(?:\s*\d+)?)?|(?:Article|Art\.)\s*\S+(?:\s+(?:bis|ter|quater))?)\s*[.:：\-–—]*', re.I)
 MAX_DOC_CHUNKS = 8
 
+INST_RE = {'AR': re.compile(r'(?:يوضع|توضع|موضوع[ةه]?)\s+تحت\s+تصرف\s+(.+?)\s*[.،]?\s*$', re.S), 'FR': re.compile(r"mis(?:e|es)?\s+à\s+la\s+disposition\s+(?:du|de la|de l'|des)\s*(.+?)\s*\.?\s*$", re.I | re.S)}
 def document_metadata(chunks):
     """Metadata of one document from its chunks. A value that cannot be read is None, never guessed."""
     c = chunks[0]; lang = c['language']; m = DATE_RE[lang].search(c['document_title']); parts = c['pdf_id'].split('/')
@@ -29,6 +30,7 @@ def document_metadata(chunks):
             'type': (TYPE_AR if lang == 'AR' else TYPE_FR).get(c['document_type']), 'date': m.group(1) if m else None,
             'language': lang, 'issue': parts[-1], 'publication_year': parts[1] if parts[1].isdigit() else None,
             'pages': f'{pages[0]}–{pages[-1]}' if len(pages) > 1 else (str(pages[0]) if pages else None),
+            'institution': (lambda mm: mm.group(1).strip() if mm else None)(INST_RE[lang].search(' '.join(c['document_title'].split()))),
             'source_pdf': c['pdf_id'] + '.pdf', 'validation_status': c.get('validation_status')}
 
 def index_text(c):

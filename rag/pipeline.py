@@ -17,7 +17,22 @@ STATUS_MSG = {
     'article_not_found': {'AR': 'الوثيقة رقم {num} موجودة، لكن المادة {art} غير موجودة ضمن موادها المستخرجة.',
                           'FR': "Le document n° {num} a été trouvé, mais l'article {art} ne figure pas parmi ses articles extraits."},
     'article_empty': {'AR': 'الوثيقة رقم {num} والمادة {art} موجودتان، لكن نص المادة المستخرج فارغ.',
-                      'FR': "L'article {art} du document n° {num} existe, mais son texte extrait est vide."}}
+                      'FR': "L'article {art} du document n° {num} existe, mais son texte extrait est vide."},
+    'ambiguous_question': {'AR': 'السؤال لا يحدد الوثيقة: اذكر رقم الوثيقة (مثل المرسوم 24-433) أو عنوانها حتى أتمكن من البحث عن المادة المطلوبة.',
+                           'FR': "La question ne précise pas le document : indiquez son numéro (par ex. décret 24-433) ou son titre pour que je puisse chercher l'article demandé."}}
+META_LABELS = {'AR': {'title': 'العنوان', 'number': 'الرقم', 'type': 'النوع', 'date': 'التاريخ', 'language': 'اللغة', 'institution': 'المؤسسة المعنية', 'issue': 'عدد الجريدة الرسمية', 'year': 'سنة النشر (مجلد الملف)', 'pages': 'الصفحات', 'source': 'المصدر'},
+               'FR': {'title': 'Titre', 'number': 'Numéro', 'type': 'Type', 'date': 'Date', 'language': 'Langue', 'institution': 'Institution concernée', 'issue': 'Numéro du JO', 'year': 'Année de publication (dossier du fichier)', 'pages': 'Pages', 'source': 'Source'}}
+META_KEY = {'title': 'title', 'number': 'number', 'type': 'type', 'date': 'date', 'language': 'language', 'institution': 'institution', 'issue': 'issue', 'year': 'publication_year', 'pages': 'pages', 'source': 'source_pdf'}
+NA = {'AR': 'غير متوفر', 'FR': 'non disponible'}
+LANG_NAME = {'AR': {'AR': 'العربية', 'FR': 'الفرنسية'}, 'FR': {'AR': 'arabe', 'FR': 'français'}}
+def metadata_answer(metas, fields, lang):
+    order = ['title', 'number', 'type', 'date', 'institution', 'language', 'issue', 'year', 'pages', 'source']
+    want = [f for f in order if (not fields or f in fields or f in ('number', 'type'))]
+    blocks = []
+    for m in metas:
+        val = lambda f: LANG_NAME[lang].get(m.get('language'), m.get('language')) if f == 'language' else (m.get(META_KEY[f]) or NA[lang])
+        blocks.append('\n'.join(f"{META_LABELS[lang][f]} : {val(f)}" for f in want))
+    return ('\n\n').join(blocks)
 CROSS_NOTE = {'AR': 'النسخة العربية لهذه الوثيقة غير موجودة في المدونة المفهرسة؛ يُعرض النص الفرنسي الأصلي دون ترجمة.',
               'FR': "La version française de ce document n'est pas dans le corpus indexé ; le texte arabe original est affiché sans traduction."}
 AR_TO_FR_NOTE = 'لم يوجد نص عربي ذو صلة كافية في المدونة المفهرسة؛ هذه نصوص فرنسية أصلية دون ترجمة.'
@@ -40,8 +55,8 @@ def rerank_search(question, eng, filters, language=None):
     scores = get_reranker().predict([(question, index_text(eng.chunks[eng.by_id[h['chunk_id']]])) for h in hits])
     return res, sorted(((float(s), h) for s, h in zip(scores, hits)), key=lambda x: -x[0])
 
-GENERIC = {'AR': set(map(lambda w: norm_ar(w), 'شروط شرط احكام حكم متعلق المتعلقه ماذا تنص موضوع قانون مرسوم قرار مادة الماده كيف يتم تتم يتم نص نصوص هل مبلغ'.split())),
-           'FR': set('conditions condition dispositions disposition quel quelle quels quelles prevu prevoit objet texte textes article loi decret arrete comment quelle'.split())}
+GENERIC = {'AR': set(map(lambda w: norm_ar(w), 'شروط شرط احكام حكم متعلق المتعلقه ماذا تنص تنصه مضمون محتوي محتواها موضوع قانون مرسوم قرار مادة الماده كيف يتم تتم يتم نص نصوص هل مبلغ ما هو هي'.split())),
+           'FR': set('conditions condition dispositions disposition quel quelle quels quelles prevu prevoit objet texte textes article loi decret arrete comment quelle dit dire contenu contient stipule indique precise dispose enonce'.split())}
 
 def _df_ratio(eng, lang, tok):
     b = eng.bm25[lang]; j = b.vocab.get(tok)
@@ -142,12 +157,20 @@ def answer(question, eng, llm=None, k_docs=4, chunks_per_doc=2, filters=None, fo
         top = ranked[0][0] if ranked else 0.0
         ok = top >= config.RERANK_THRESHOLD; reasons = [f'reranker top score {top:.3f} (threshold {config.RERANK_THRESHOLD})']
     out = {'status': status, 'documents_metadata': [d['metadata'] for d in res['documents'] if 'metadata' in d], 'question': question, 'language': lang, 'sufficient_evidence': ok, 'assessment': reasons, 'features': feats, 'retrieval_notes': res['notes'], 'analysis': res['analysis']}
+    if not ok and not res['analysis']['document_number'] and res['analysis']['article_number'] and feats['n_terms'] == 0:
+        status = out['status'] = 'ambiguous_question'      # an article number with no document and no other content terms
     if not ok:
         msg = ABSTAIN[lang]
         if status in STATUS_MSG:
             num = res['analysis']['document_number'] or (filters or {}).get('document_number')
             msg = STATUS_MSG[status][lang].format(num=num, art=res['analysis']['article_number'] or (filters or {}).get('article_number'))
         out.update(mode='abstained', answer=msg, evidence=[], citations=[]); return out
+    if status == 'document' and res['analysis'].get('intent') == 'metadata':       # RET-04: a document-level request returns metadata, not text
+        metas = [d['metadata'] for d in res['documents'] if 'metadata' in d]
+        out.update(mode='metadata_lookup', answer=metadata_answer(metas, res['analysis']['metadata_fields'], lang), evidence=[],
+                   citations=[{'ref': f'M{i}', 'document_id': m['document_id'], 'document_title': m['title'], 'document_number': m['number'], 'language': m['language'], 'source_pdf': m['source_pdf'], 'pages': m['pages']} for i, m in enumerate(metas, 1)])
+        if res.get('evidence_language', lang) != lang: out['answer'] = re.split(r'[;؛]', CROSS_NOTE[lang])[0].rstrip(' .') + '.\n' + out['answer']
+        return out
     # lookups keep every part in document order; ranked search keeps the best few
     hits = [h for _, h in ranked[:max(3, k_docs + 1)]] if ranked is not None else res['chunks'] if status != 'ranked' else sorted(res['chunks'], key=lambda h: -h['score'])[:max(3, k_docs + 1)]
     out['evidence'] = [{'ref': f'E{i}', 'chunk_id': h['chunk_id'], 'text': h['text'], 'citation': h['citation'], 'score': h['score']} for i, h in enumerate(hits, 1)]

@@ -124,4 +124,42 @@ class Fixes(unittest.TestCase):
         self.assertEqual(sum(m.value.count('[E1]') for m in at.markdown), 0); self.assertEqual(sum(1 for e in at.expander if e.label.startswith('[E1]')), 1); self.assertEqual(len(at.exception), 0)
         at.run(); self.assertEqual(sum(1 for e in at.expander if e.label.startswith('[E1]')), 1)
 
+class RetRegression(unittest.TestCase):
+    """RET-01..RET-05 with fixed ground truth (decree 24-433, JORADP_01 2025, page 6, Arabic only)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.eng = Engine.load(); cls.has = any(c['document_number'] == '24-433' for c in cls.eng.chunks)
+    def setUp(self):
+        if not self.has: self.skipTest('decree 24-433 is not in the installed corpus')
+    def test_ret01_missing_article_abstains_without_substitution(self):
+        a = P.answer('ما مضمون المادة 999 من المرسوم 24-433؟', self.eng); self.assertEqual((a['mode'], a['status'], a['evidence']), ('abstained', 'article_not_found', []))
+        f = P.answer("Que prévoit l'article 999 du décret 24-433 ?", self.eng); self.assertEqual((f['mode'], f['status'], f['evidence']), ('abstained', 'article_not_found', []))
+    def test_ret02_french_query_finds_arabic_document_without_translation(self):
+        a = P.answer("Quel est le contenu de l'article 3 du décret 24-433 ?", self.eng); self.assertEqual(a['status'], 'article_found')
+        self.assertEqual([(e['citation']['document_number'], e['citation']['article_number'], e['citation']['pages'], e['citation']['language']) for e in a['evidence']], [('24-433', '3', [6], 'AR')])
+        self.assertIn('arabe', a['answer'].lower()); self.assertTrue(a['evidence'][0]['text'].lstrip().startswith('المادة 3'))
+    def test_ret03_article_3_is_article_3(self):
+        for q in ('ماذا تنص المادة 3 من المرسوم الرئاسي رقم 24-433؟', 'المادة 3 من المرسوم 24-433'):
+            a = P.answer(q, self.eng); self.assertEqual(len(a['evidence']), 1); self.assertEqual(a['evidence'][0]['citation']['article_number'], '3'); self.assertTrue(a['evidence'][0]['text'].lstrip().startswith('المادة 3'))
+    def test_ret04_document_request_returns_metadata_not_chunks(self):
+        a = P.answer('ابحث عن المرسوم 24-433، واعرض عنوانه وتاريخه ولغته ومصدره', self.eng)
+        self.assertEqual((a['mode'], a['evidence']), ('metadata_lookup', []))
+        m = a['documents_metadata'][0]; self.assertEqual((m['number'], m['language'], m['source_pdf'], m['pages']), ('24-433', 'AR', 'arabe/2025/JORADP_01.pdf', '6'))
+        for needle in (m['title'], 'العربية', 'arabe/2025/JORADP_01.pdf', '31 ديسمبر سنة 2024'): self.assertIn(needle, a['answer'])
+        self.assertNotIn('المادة 3 :', a['answer']); self.assertNotIn('المؤسسة المعنية', a['answer'])          # fields not requested are not shown
+        full = P.answer('Quelles sont les informations sur le décret 24-433 ?', self.eng)['answer']; self.assertIn('Institution concernée : رئاسة الجمهورية', full)
+    def test_missing_metadata_is_reported_not_invented(self):
+        m = self.eng.document_by_number('24-433') if hasattr(self.eng, 'document_by_number') else None
+        a = P.answer('Donne la date du décret 24-433 et son institution', self.eng); self.assertNotIn('None', a['answer'])
+    def test_ambiguous_article_question_asks_for_the_document(self):
+        for q in ('ماذا تنص المادة 3؟', "Que dit l'article 3 ?"):
+            a = P.answer(q, self.eng); self.assertEqual((a['mode'], a['status'], a['evidence']), ('abstained', 'ambiguous_question', []))
+    def test_ret05_no_hardcoded_coverage_and_dynamic_header(self):
+        import re
+        for f in ('app.py', 'rag/pipeline.py', 'retrieval/engine.py', 'retrieval/textproc.py'):
+            src = (ROOT/f).read_text(encoding='utf-8'); self.assertIsNone(re.search(r'\b0\.49\b|\b1[,.]?964\b|\b50 (?:PDF|numéros|عدد)', src), f)
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(ROOT/'app.py'), default_timeout=180).run(); head = ' '.join(m.value for m in at.markdown if 'Couverture' in m.value)
+        self.assertIn(f"{len(self.eng.chunks):,}", head); self.assertEqual(len(at.exception), 0)
+
 if __name__ == '__main__': unittest.main()

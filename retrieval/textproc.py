@@ -61,9 +61,15 @@ def _alt(d): return '|'.join(sorted(d, key=len, reverse=True))
 ART_AR = re.compile(rf'ماده\s*(?:رقم\s*)?((?:{_alt(ORD_AR)})(?!\w)|\d+)(\s*مكرر(?:\s*\d+)?)?')
 ART_FR = re.compile(rf'\b(?:article|art\.?)\s*(?:n[°o]\s*)?(1er|(?:{_alt(ORD_FR)})\b|\d+)(\s+(?:bis|ter|quater)\b)?')
 YEAR_RE = re.compile(r'(?<!\d)(19[6-9]\d|20[0-3]\d)(?!\d)')
+META_FIELDS = {   # field -> trigger stems (matched on the normalised query)
+    'title': {'AR': ('عنوان',), 'FR': ('titre', 'intitule', 'objet')}, 'date': {'AR': ('تاريخ',), 'FR': ('date',)}, 'language': {'AR': ('لغه', 'لغت', 'لغات'), 'FR': ('langue',)},
+    'source': {'AR': ('مصدر',), 'FR': ('source', 'provenance')}, 'issue': {'AR': ('عدد الجريده', 'رقم الجريده'), 'FR': ('numero du jo', 'journal officiel n')},
+    'year': {'AR': ('سنه النشر',), 'FR': ('annee de publication',)}, 'institution': {'AR': ('المؤسسه', 'الجهه', 'الوزاره'), 'FR': ('institution', 'ministere', 'organisme')},
+    'pages': {'AR': ('صفحه', 'صفحات'), 'FR': ('page',)}, 'type': {'AR': ('نوع',), 'FR': ('nature', 'type de')}}
+META_ALL = {'AR': ('بيانات', 'معلومات', 'ميتاداتا'), 'FR': ('metadonnees', 'informations', 'fiche', 'metadata')}
 def analyse_query(q):
     q0 = _digits(q); lang = detect_language(q)
-    info = {'language': lang, 'document_number': None, 'article_number': None, 'document_types': None, 'year': None}
+    info = {'language': lang, 'document_number': None, 'article_number': None, 'document_types': None, 'year': None, 'intent': None, 'metadata_fields': []}
     m = NUM_RE.search(q0)
     if m: info['document_number'] = f'{int(m.group(1)):02d}-{int(m.group(2)):02d}' if int(m.group(1)) < 100 else f'{int(m.group(1))}-{int(m.group(2))}'
     for pat, types in TYPE_PATTERNS:
@@ -72,6 +78,12 @@ def analyse_query(q):
     if a: info['article_number'] = canon_article(a.group(1) + (' ' + a.group(2).strip() if a.group(2) else ''))
     y = YEAR_RE.search(q0)
     if y and not (m and y.group(1) in m.group(0)): info['year'] = int(y.group(1))
+    qn = norm_ar(q) if lang == 'AR' else strip_accents(q0.lower())
+    fields = [f for f, pats in META_FIELDS.items() if any(t in qn for t in pats.get(lang or 'AR', ()))]
+    if any(t in qn for t in META_ALL.get(lang or 'AR', ())): fields = list(META_FIELDS)
+    info['metadata_fields'] = fields
+    # "show title / date / language / source of decree N": a document-level request, not a request for its text
+    if info['document_number'] and not info['article_number'] and fields: info['intent'] = 'metadata'
     return info
 def canon_article(a):
     """Canonical form of an article number so that metadata ('1er', 'الأولى', 'premier', '1') and queries compare equal.
