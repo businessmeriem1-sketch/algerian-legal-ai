@@ -126,6 +126,15 @@ def clean(text, lang, stats, pdf=None):
 # ---------------- classification (rules re-implemented on clean text) ----------------
 LEGAL_AR = ['المادة', 'مرسوم', 'يرسم ما ياتي', 'قرار', 'قانون', 'بناء علي', 'الدستور', 'امر رقم', 'مقرر']
 LEGAL_FR = ['Art.', 'Décret', 'DECRET', 'Arrêté', 'ARRETE', 'Vu ', 'Le Président', 'Loi', 'Ordonnance', 'DECISION']
+# Contents pages of OCRed Arabic issues: the heading فهرس is often misread (فضرس) and the dot leaders become noise,
+# so they passed as legal text and every entry turned into an empty "document".
+AR_TOC_HEAD = re.compile(r'^\s*ف[هض]ر?س\s*$')
+AR_BODY = re.compile(r'يرسم ما ياتي|يقرر(?:ون|ان)? ما ياتي|بناء علي|بموجب (?:مرسوم|قرار|مقرر)|ان (?:رئيس الجمهوريه|الوزير)|الماده (?:الاولي|\d+) ?:')
+AR_ENTRY = re.compile(r'^(?:مرسوم|مراسيم|قرار|قانون|امر|مقرر|راي)\b.*(?:مورخ|مؤرخ)')
+def is_ar_contents(t, page):
+    if page > 3 or AR_BODY.search(nrm(t)): return False
+    lines = [nrm(x) for x in t.split('\n') if x.strip()]
+    return any(AR_TOC_HEAD.match(x) for x in lines[:8]) or sum(1 for x in lines if AR_ENTRY.match(x)) >= 4
 def classify(t, lang, page):
     n = nrm(t) if lang == 'ar' else t
     head = n[:300]
@@ -133,6 +142,7 @@ def classify(t, lang, page):
     leaders = sum(1 for x in L if '....' in x)
     digits = sum(ch.isdigit() for ch in t) / max(1, len(t))
     if page == 1 and re.search(r'joradp\.dz|الاشتراك|ABONNEMENT', n, re.I): return 'COVER'
+    if lang == 'ar' and is_ar_contents(t, page): return 'TOC'
     if re.search(r'فهرس|SOMMAIRE|TABLE DES MATI', head, re.I) or (leaders >= 6 and leaders / max(1, len(L)) >= 0.3 and len(t) / max(1, len(L)) > 55 and not re.match(r'^(المادة|Art\.|Article)', n.strip()) and not re.search(r'التسميه الاجتماعيه|DIRECTION GENERALE DES IMPOTS|Raison sociale|الوضعيه الماليه', n[:500], re.I)): return 'TOC'
     if re.match(r'^(الملحق|ANNEXE|Annexe)', head.strip()): return 'ANNEX'
     words = n.split()

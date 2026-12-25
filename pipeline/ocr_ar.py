@@ -11,6 +11,12 @@ def fix_number_order(text):
     """Tesseract (ara) emits hyphenated numbers in visual order: printed 24-433 comes out as 433-24. Swap them back."""
     return HYPHEN_NUM.sub(r'\2-\1', re.sub('[\u200e\u200f\u202a-\u202e]', '', text))
 
+# Seen on JORADP 12/2025 p.4: 'رئاسي' read as 'ركاسي' hid a whole decree from the segmenter. Title keyword only.
+MISREAD_TITLE = re.compile(r'(مرسوم\s+)ر[كنيى]اسي')
+
+def fix_title_keywords(text):
+    return MISREAD_TITLE.sub(r'\1رئاسي', text)
+
 def version():
     return subprocess.run(['tesseract', '--version'], capture_output=True, text=True).stdout.split('\n')[0]
 
@@ -44,7 +50,7 @@ def main():
                     except Exception as e: rec['failed_pages'].append({'page': i, 'error': repr(e)[:200]}); continue
                 s = raw.read_text(encoding='utf-8')
                 if len(s.strip()) < 20: rec['empty_pages'].append(i)
-                write(d / f'p{i:04d}.fixed.txt', fix_number_order(s))
+                write(d / f'p{i:04d}.fixed.txt', fix_title_keywords(fix_number_order(s)))
             rec['status'] = 'requires_manual_review' if rec['failed_pages'] or rec['empty_pages'] else 'processed'
         except Exception as e:
             rec['status'] = 'failed'; rec['error'] = repr(e)[:200]

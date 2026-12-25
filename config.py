@@ -14,8 +14,14 @@ RERANKER = os.environ.get('ALAI_RERANKER', '')            # e.g. BAAI/bge-rerank
 RERANK_THRESHOLD = float(os.environ.get('ALAI_RERANK_THRESHOLD', '0.145'))
 RRF_K = 60
 CANDIDATES = 100                   # per retriever before fusion
-# Generation (optional): local Ollama. No model is assumed to exist.
+# Generation (optional). No model is assumed to exist, and none is ever downloaded.
+LLM_PROVIDER = os.environ.get('ALAI_LLM_PROVIDER', 'ollama')   # ollama | mock (tests)
 OLLAMA_URL = os.environ.get('ALAI_OLLAMA_URL', 'http://localhost:11434')
 LLM_MODEL = os.environ.get('ALAI_LLM_MODEL', '')      # empty => extractive evidence-only mode
 LLM_TIMEOUT = int(os.environ.get('ALAI_LLM_TIMEOUT', '180'))
+LLM_TEMPERATURE = float(os.environ.get('ALAI_LLM_TEMPERATURE', '0'))
+LLM_NUM_CTX = int(os.environ.get('ALAI_LLM_NUM_CTX', '6144'))
+LLM_MAX_TOKENS = int(os.environ.get('ALAI_LLM_MAX_TOKENS', '0'))           # 0 => model default
+LLM_EVIDENCE_CHARS = int(os.environ.get('ALAI_LLM_EVIDENCE_CHARS', '1400'))  # per evidence block
+LLM_MIN_SUPPORT = float(os.environ.get('ALAI_LLM_MIN_SUPPORT', '0.5'))     # share of a sentence's words found in evidence; not calibrated
 EVAL_DIR = ROOT/'artifacts_final/evaluation'

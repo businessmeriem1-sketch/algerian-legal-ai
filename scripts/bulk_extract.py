@@ -13,6 +13,12 @@ import argparse, csv, hashlib, json, subprocess, sys, time, unicodedata, urllib.
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'pipeline'))
+from ocr_ar import fix_number_order, fix_title_keywords
+
+# Arabic is OCRed at 200 dpi: at 300 dpi Tesseract drops repeated digits more often (25-56 read as 56-5).
+OCR_DPI = {'ara': 200, 'fra': 300}
+
 def blob_sha(b):  # manifest 'sha' column is the git blob SHA-1
     return hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()
 
@@ -40,12 +46,13 @@ def find_gutter(pix):
 def ocr(page, lang):
     import pymupdf
     pix = page.get_pixmap(dpi=300, colorspace='gray')
-    x = find_gutter(pix)
+    x = find_gutter(pix)          # column detection is calibrated on the 300 dpi render
+    dpi = OCR_DPI[lang]
     if x is None:
-        return tesseract(pix.tobytes('png'), lang)
+        return tesseract(page.get_pixmap(dpi=dpi, colorspace='gray').tobytes('png'), lang)
     r, s = page.rect, 72 / 300
     cut, head = r.x0 + x * s, r.y0 + r.height * .075
-    part = lambda box: tesseract(page.get_pixmap(dpi=300, colorspace='gray', clip=box).tobytes('png'), lang)
+    part = lambda box: tesseract(page.get_pixmap(dpi=dpi, colorspace='gray', clip=box).tobytes('png'), lang)
     left = pymupdf.Rect(r.x0, head, cut - 1.5, r.y1)
     right = pymupdf.Rect(cut + 1.5, head, r.x1, r.y1)
     cols = (right, left) if lang == 'ara' else (left, right)   # reading order
@@ -81,8 +88,11 @@ def process(row, out, keep_pdf):
                 text, method = native, 'text_layer'
             else:
                 text, method = ocr(page, 'ara' if lang == 'arabe' else 'fra'), 'ocr'
+            # original_text stays exactly as extracted; only 'text' gets the Arabic OCR repairs.
+            fixed = fix_title_keywords(fix_number_order(text)) if method == 'ocr' and lang == 'arabe' else text
             records.append({'source': row['path'], 'file': name, 'page': i,
-                            'text': unicodedata.normalize('NFKC', text), 'original_text': text, 'method': method})
+                            'text': unicodedata.normalize('NFKC', fixed), 'original_text': text, 'method': method,
+                            **({'ocr_repaired': True, 'ocr_dpi': OCR_DPI['ara']} if method == 'ocr' and lang == 'arabe' else {})})
     tmp = part.with_suffix('.tmp')
     tmp.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in records), encoding='utf-8')
     tmp.replace(part)
